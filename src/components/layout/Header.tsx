@@ -1,0 +1,136 @@
+import { ChevronDown, UserRound } from 'lucide-react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import FormatSelector, { type CricketFormat } from './FormatSelector'
+import SearchBar from './SearchBar'
+
+interface HeaderProps {
+  pageTitle: string
+  format: CricketFormat
+  onFormatChange: (format: CricketFormat) => void
+}
+
+function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
+  const [searchValue, setSearchValue] = useState('')
+  const [profileOpen, setProfileOpen] = useState(false)
+  const profileRef = useRef<HTMLDivElement>(null)
+  const isPlayerExplorer = pageTitle === 'Player Explorer'
+  const isPlayerProfile = pageTitle === 'Player Profile'
+  const isPlayerComparison = pageTitle === 'Player Comparison'
+  const isPlayerPrediction = pageTitle === 'Performance Prediction'
+  const isHistoricalAnalytics = pageTitle === 'Historical Analytics'
+  const isAboutProject = pageTitle === 'About the Project'
+  const isSamplePage =
+    isPlayerExplorer ||
+    isPlayerProfile ||
+    isPlayerComparison ||
+    isPlayerPrediction ||
+    isHistoricalAnalytics
+
+  useEffect(() => {
+    function dismissProfile(event: PointerEvent) {
+      if (!profileRef.current?.contains(event.target as Node)) {
+        setProfileOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', dismissProfile)
+    return () => document.removeEventListener('pointerdown', dismissProfile)
+  }, [])
+
+  function handleProfileKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'Escape') {
+      setProfileOpen(false)
+    }
+  }
+
+  return (
+    <header className="relative z-10 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-border-subtle bg-white px-6 py-3 max-sm:px-4">
+      <div className="min-w-32">
+        <p className="text-micro tracking-wide text-muted">
+          {isPlayerPrediction ? (
+            <>
+              Overview <span className="px-1 text-stone">›</span> Performance Prediction
+            </>
+          ) : isPlayerProfile ? (
+            <>
+              Overview <span className="px-1 text-stone">›</span> Player Explorer
+              <span className="px-1 text-stone">›</span> Player Profile
+            </>
+          ) : isPlayerComparison ? (
+            <>
+              Overview <span className="px-1 text-stone">›</span> Player Comparison
+            </>
+          ) : isHistoricalAnalytics ? (
+            <>
+              Overview <span className="px-1 text-stone">›</span> Historical Analytics
+            </>
+          ) : (
+            <>
+              BEYOND XI <span className="px-1 text-stone">›</span> {pageTitle}
+            </>
+          )}
+        </p>
+        <h1 className="mt-0.5 font-heading text-title font-semibold leading-tight text-ink">
+          {pageTitle}
+        </h1>
+      </div>
+
+      <div className="flex flex-1 flex-wrap items-center justify-end gap-3">
+        {isAboutProject ? (
+          <span className="rounded-control bg-sand px-2 py-1 text-micro text-muted">
+            Methodology &amp; Scope
+          </span>
+        ) : isSamplePage ? (
+          <span className="rounded-control bg-sand px-2 py-1 text-micro text-muted">
+            {isPlayerPrediction
+              ? 'Development — Model training pending'
+              : isPlayerProfile
+              ? 'Illustrative sample profile'
+              : isHistoricalAnalytics
+              ? 'Illustrative sample dataset'
+              : 'Illustrative sample dataset'}
+          </span>
+        ) : (
+          <>
+            <SearchBar value={searchValue} onChange={setSearchValue} />
+            <FormatSelector value={format} onChange={onFormatChange} />
+          </>
+        )}
+        <div ref={profileRef} className="relative" onKeyDown={handleProfileKeyDown}>
+          <button
+            type="button"
+            aria-expanded={profileOpen}
+            aria-haspopup="dialog"
+            onClick={() => setProfileOpen((open) => !open)}
+            className="control flex h-9 items-center gap-2 px-2 text-caption transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+          >
+            <span className="flex size-6 items-center justify-center rounded bg-forest text-micro font-medium text-white">
+              AR
+            </span>
+            <span className="hidden sm:inline">Analyst</span>
+            <ChevronDown aria-hidden="true" size={13} strokeWidth={1.8} />
+          </button>
+          {profileOpen && (
+            <div
+              role="dialog"
+              aria-label="Analyst profile"
+              className="absolute right-0 top-full mt-2 w-52 rounded-panel border border-border-default bg-white p-4 shadow-popover"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex size-9 items-center justify-center rounded-md bg-forest text-white">
+                  <UserRound aria-hidden="true" size={17} strokeWidth={1.7} />
+                </span>
+                <div>
+                  <p className="text-caption font-medium text-ink">Analyst</p>
+                  <p className="mt-0.5 text-micro text-muted">Cricket Intelligence</p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+  )
+}
+
+export default Header

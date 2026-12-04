@@ -1,0 +1,80 @@
+@theme {
+  --color-forest: #172923;
+  --color-sand: #f2eee3;
+  --color-bronze: #b88a52;
+  --color-sage: #78917b;
+  --color-stone: #d9d2c2;
+  --color-white: #ffffff;
+  --color-olive-slate: #45574d;
+
+  --color-ink: #1d2b25;
+  --color-muted: #637067;
+  --color-subtle: #f7f4ec;
+  --color-border: var(--color-stone);
+  --color-focus: var(--color-sage);
+
+  --font-heading: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --text-micro: 0.625rem;
+  --text-caption: 0.75rem;
+  --text-body: 0.875rem;
+  --text-title: 1.125rem;
+  --text-display: 1.5rem;
+
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-page: 1.25rem;
+  --spacing-card: 1rem;
+  --spacing-section: 1.5rem;
+
+  --radius-control: 0.375rem;
+  --radius-card: 0.5rem;
+  --radius-panel: 0.625rem;
+  --radius-pill: 9999px;
+
+  --border-width-hairline: 1px;
+
+  --shadow-card: 0 1px 2px rgb(23 41 35 / 4%);
+  --shadow-popover: 0 4px 12px rgb(23 41 35 / 8%);
+}
+
+:root {
+  color-scheme: light;
+
+  --surface-canvas: var(--color-sand);
+  --surface-default: var(--color-white);
+  --surface-raised: var(--color-white);
+  --surface-inverse: var(--color-forest);
+
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-olive-slate);
+  --text-tertiary: var(--color-muted);
+  --text-inverse: var(--color-white);
+
+  --border-default: var(--color-stone);
+  --border-subtle: rgb(217 210 194 / 60%);
+
+  --state-hover: var(--color-olive-slate);
+  --state-active: var(--color-forest);
+  --state-selected: var(--color-sand);
+  --state-disabled: var(--color-stone);
+
+  --focus-ring: 0 0 0 3px rgb(120 145 123 / 35%);
+
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background-color: var(--surface-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
