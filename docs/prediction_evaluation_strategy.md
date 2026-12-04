@@ -68,6 +68,14 @@ experiment:
    training rows. Do not fill missing history with a performance zero.
 5. Keep `target_runs` separate as the response variable.
 
+The Random Forest/XGBoost experiment uses only `PREDICTOR_COLUMNS`. Numeric
+historical/context columns are median-imputed with missingness indicators;
+opposition-team and venue fields are treated as categorical, with missing
+categories imputed to a sentinel and one-hot encoded. Imputers and encoders are
+fit on the training partition only. One-hot encoders ignore categories first
+seen in validation/test. Player names and IDs, target values, and all metadata
+keys are excluded from predictors.
+
 ## Evaluation cautions
 
 - The completed-match cutoff used during feature generation is distinct from
