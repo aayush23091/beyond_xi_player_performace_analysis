@@ -1,6 +1,27 @@
 {
   "feature_schema_sha256": "bdabd277b20d246f1b9689d4a9bf17039ee19b9f7eb92c95758657b89ef73dca",
   "feature_schema_version": "prediction_features.v1",
+  "runtime_compatibility": {
+    "status": "workspace_observed_not_deployment_verified",
+    "python": "3.13.5",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "joblib": "1.5.3",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "pyarrow": "26.0.1",
+    "required_checks": [
+      "joblib_load",
+      "model_artifact_sha256",
+      "preprocessor_artifact_sha256",
+      "raw_feature_order",
+      "transformed_feature_width",
+      "prediction",
+      "sparse_matrix_preservation",
+      "shap_additivity"
+    ]
+  },
   "limitations": [
     "Models predict recorded observed batter runs; source data cannot verify full-innings opportunity or censoring.",
     "Models do not use player IDs and have no explicit player-specific embedding/profile.",
@@ -42,6 +63,7 @@
       "model_type": "sklearn.ensemble.RandomForestRegressor",
       "model_version": "2026-12-04",
       "preprocessing_artifact": "data/processed/model_experiments/ml_models/odi/artifacts/preprocessor.joblib",
+      "preprocessing_artifact_sha256": "efc6c3d23b450054edb0fa9eee6c0df7a9a0e18b9783df3a2392901e351674f0",
       "raw_predictor_columns": [
         "innings_number",
         "opposition_team_id",
@@ -107,6 +129,7 @@
       "model_type": "xgboost.XGBRegressor",
       "model_version": "2026-12-04",
       "preprocessing_artifact": "data/processed/model_experiments/ml_models/t20i/artifacts/preprocessor.joblib",
+      "preprocessing_artifact_sha256": "1495df70fefa2ae57ef352bc681b11bebdd816a6a69fc83b11be3dd4e58f0eaf",
       "raw_predictor_columns": [
         "innings_number",
         "opposition_team_id",
@@ -172,6 +195,7 @@
       "model_type": "xgboost.XGBRegressor",
       "model_version": "2026-12-04",
       "preprocessing_artifact": "data/processed/model_experiments/ml_models/test/artifacts/preprocessor.joblib",
+      "preprocessing_artifact_sha256": "437bd37ebfcd7c1ad2fe228fb21a4c50a7f0d9d621ddc3cf95d41054c239a92f",
       "raw_predictor_columns": [
         "innings_number",
         "opposition_team_id",
