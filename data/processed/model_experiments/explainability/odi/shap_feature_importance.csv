@@ -1,0 +1,360 @@
+format,model,rank,feature,mean_absolute_shap,mean_shap
+odi,random_forest,1,numeric__career_average_before,1.365609549546376,-0.021885161439256798
+odi,random_forest,2,numeric__prior_format_balls_faced,1.1492900463905937,-0.1552275588103418
+odi,random_forest,3,numeric__runs_mean_last_10,0.8798475354271591,0.006418201641083647
+odi,random_forest,4,numeric__prior_format_runs,0.7704489734272099,0.08146464480069232
+odi,random_forest,5,numeric__runs_mean_last_5,0.7271920366392776,0.018303748622909437
+odi,random_forest,6,numeric__prior_format_outs,0.668734151102648,-0.09002889911948328
+odi,random_forest,7,numeric__runs_stddev_last_10,0.6454680510202067,0.0029325124280440017
+odi,random_forest,8,numeric__runs_variance_last_10,0.6248743046703169,-0.005737215639774611
+odi,random_forest,9,numeric__runs_stddev_last_5,0.6213433258114187,0.02406363639673633
+odi,random_forest,10,numeric__opposition_runs_mean_before,0.5681432834764816,0.020293809504271225
+odi,random_forest,11,numeric__venue_runs_mean_before,0.5209694077448147,0.026818155520695334
+odi,random_forest,12,numeric__runs_variance_last_5,0.41264808785616897,-0.0365736934484172
+odi,random_forest,13,numeric__prior_runs_last_innings,0.4020805135129498,0.03966497245425026
+odi,random_forest,14,numeric__days_since_previous_same_format_innings,0.33185113673921973,0.014335768600249882
+odi,random_forest,15,numeric__prior_format_innings,0.29104341458873006,-0.08085305790123663
+odi,random_forest,16,numeric__missingindicator_strike_rate_last_10,0.286720878882536,-0.0498978045413901
+odi,random_forest,17,numeric__career_strike_rate_before,0.19342943531451734,0.03934249179920553
+odi,random_forest,18,numeric__strike_rate_last_5,0.19049716708027162,0.016051572830617547
+odi,random_forest,19,numeric__innings_number,0.1474050337396063,-0.0009806628710345687
+odi,random_forest,20,numeric__missingindicator_runs_mean_last_10,0.14655340234461073,-0.05015514139938339
+odi,random_forest,21,numeric__missingindicator_runs_stddev_last_10,0.12918632624455026,-0.04664380843378086
+odi,random_forest,22,numeric__strike_rate_last_10,0.125019797104303,-0.0020981688407221907
+odi,random_forest,23,numeric__missingindicator_runs_mean_last_5,0.11996955967945987,-0.022107771572712313
+odi,random_forest,24,numeric__opposition_innings_before,0.11118163011347491,0.005526481807964441
+odi,random_forest,25,numeric__venue_innings_before,0.1020723806812256,0.012818729231062483
+odi,random_forest,26,numeric__missingindicator_venue_runs_mean_before,0.09719577752648229,0.002993991472604935
+odi,random_forest,27,categorical__opposition_team_id_Australia,0.07042508505479408,0.01967394375946448
+odi,random_forest,28,numeric__missingindicator_career_average_before,0.06891678068579117,0.030198450469257874
+odi,random_forest,29,numeric__missingindicator_runs_variance_last_10,0.06166019859593265,-0.025929774661799257
+odi,random_forest,30,numeric__missingindicator_strike_rate_last_5,0.05978129642262494,-0.01994047057872683
+odi,random_forest,31,categorical__opposition_team_id_Namibia,0.05102125443551392,0.04244217815450937
+odi,random_forest,32,categorical__opposition_team_id_Zimbabwe,0.04856447664797693,-0.01912464020546192
+odi,random_forest,33,numeric__missingindicator_runs_stddev_last_5,0.04856136860798455,-0.006878176614833633
+odi,random_forest,34,numeric__missingindicator_runs_variance_last_5,0.03609474465376904,-0.015181911909864362
+odi,random_forest,35,numeric__missingindicator_opposition_runs_mean_before,0.03375242541960612,0.01137894549162459
+odi,random_forest,36,categorical__opposition_team_id_New Zealand,0.0283597703504718,0.0042600052095438865
+odi,random_forest,37,categorical__opposition_team_id_South Africa,0.028042631680289296,0.004755608036874816
+odi,random_forest,38,categorical__opposition_team_id_Netherlands,0.027080893298370042,0.021363208508583458
+odi,random_forest,39,categorical__opposition_team_id_United States of America,0.026150031753286285,0.02469390484886316
+odi,random_forest,40,categorical__opposition_team_id_Bangladesh,0.024013692540051746,0.0004341857638037109
+odi,random_forest,41,categorical__venue_id_146a8a08,0.023634219280231843,-0.0034954573336959966
+odi,random_forest,42,numeric__missingindicator_career_strike_rate_before,0.018739358963703854,0.010903903918869416
+odi,random_forest,43,"categorical__venue_name_R Premadasa Stadium, Colombo",0.01774781857479879,-0.000314544724059195
+odi,random_forest,44,categorical__opposition_team_id_Sri Lanka,0.01694322939386799,-0.00243363052792778
+odi,random_forest,45,categorical__venue_id_70795294,0.01631958534664293,-0.0009506417187336882
+odi,random_forest,46,categorical__opposition_team_id_England,0.015481817675208709,0.001982795794480994
+odi,random_forest,47,categorical__opposition_team_id_India,0.015312532202632656,0.001616792509475506
+odi,random_forest,48,"categorical__venue_name_Gaddafi Stadium, Lahore",0.013527102105938344,0.003952683689049023
+odi,random_forest,49,categorical__opposition_team_id_Ireland,0.013109962349006209,-0.001726473769366225
+odi,random_forest,50,categorical__venue_id_a167b335,0.013108477488838284,0.003422546785581446
+odi,random_forest,51,categorical__venue_id_fcc90eb2,0.013083648313065691,-0.0023335122804215716
+odi,random_forest,52,"categorical__venue_name_Wanderers Stadium, Johannesburg",0.013081033639026437,-0.0025427636158734655
+odi,random_forest,53,categorical__venue_id_4666efc5,0.012626987184592917,0.004441854123043652
+odi,random_forest,54,categorical__opposition_team_id_Pakistan,0.01251837752042834,-0.0009742338310366743
+odi,random_forest,55,"categorical__venue_name_Queens Sports Club, Bulawayo",0.011744098466757941,-0.007521757102113478
+odi,random_forest,56,categorical__venue_id_81137e75,0.01141731160963419,-0.007442203178985219
+odi,random_forest,57,categorical__opposition_team_id_United Arab Emirates,0.011408771290617285,0.006640464748404897
+odi,random_forest,58,categorical__venue_id_586b8dfc,0.011279895902287649,-0.0023094540847340395
+odi,random_forest,59,categorical__opposition_team_id_Scotland,0.010920133817956094,0.004633441346805649
+odi,random_forest,60,categorical__venue_id_351ac0b1,0.010581731054188895,0.0024044504887644727
+odi,random_forest,61,categorical__opposition_team_id_Canada,0.01057781791199257,0.00615136598013804
+odi,random_forest,62,categorical__opposition_team_id_West Indies,0.0099157843724938,-0.0004705819033408398
+odi,random_forest,63,numeric__missingindicator_days_since_previous_same_format_innings,0.008809086796148615,0.001811348855305456
+odi,random_forest,64,"categorical__venue_name_Shere Bangla National Stadium, Mirpur",0.008802433112418167,0.00015595253326686204
+odi,random_forest,65,categorical__venue_id_189d0732,0.00850939885483264,-0.001087066477102944
+odi,random_forest,66,categorical__venue_id_4bacac99,0.008460025690699412,0.006930387182453535
+odi,random_forest,67,"categorical__venue_name_ICC Academy, Dubai",0.00781584350777328,0.0015430054878093806
+odi,random_forest,68,"categorical__venue_name_SuperSport Park, Centurion",0.007643112894101606,-0.006011481646051483
+odi,random_forest,69,categorical__venue_id_b97da5c8,0.007473773931161902,-0.0039939649730036395
+odi,random_forest,70,"categorical__venue_name_Mangaung Oval, Bloemfontein",0.00724635527624965,-0.002630332064208798
+odi,random_forest,71,categorical__venue_name_The Oval,0.007155659289354793,-0.003820159018813403
+odi,random_forest,72,categorical__venue_name_Sydney Cricket Ground,0.006789040954666666,-0.004739489437562929
+odi,random_forest,73,categorical__venue_name_Harare Sports Club,0.006588570844223644,-0.0008472502378099646
+odi,random_forest,74,numeric__missingindicator_prior_runs_last_innings,0.006483652611699988,-0.004258764502789505
+odi,random_forest,75,categorical__venue_name_Dubai International Cricket Stadium,0.006305658287525143,0.0017476586201810758
+odi,random_forest,76,"categorical__venue_name_Bellerive Oval, Hobart",0.006057257716311352,-0.003168538993714383
+odi,random_forest,77,categorical__venue_name_Headingley,0.005941966911659381,-0.00026680519961294076
+odi,random_forest,78,categorical__venue_name_Rangiri Dambulla International Stadium,0.005906706110284749,0.005359531626017693
+odi,random_forest,79,"categorical__venue_name_The Rose Bowl, Southampton",0.005741224731732986,-0.0023777746019078352
+odi,random_forest,80,"categorical__venue_name_Eden Gardens, Kolkata",0.0056888474958092135,0.0022296054330322355
+odi,random_forest,81,categorical__venue_id_abca06f8,0.005486849343264532,0.0019736764431068075
+odi,random_forest,82,"categorical__venue_name_Maple Leaf North-West Ground, King City",0.005124536500693893,-0.004613779227862196
+odi,random_forest,83,categorical__venue_id_7e0fa9a4,0.0049576546777551946,-0.0009910605629375676
+odi,random_forest,84,categorical__opposition_team_id_Oman,0.004652879655899295,0.0036856662990478943
+odi,random_forest,85,"categorical__venue_name_Seddon Park, Hamilton",0.004643495511913566,-0.0005364983031183345
+odi,random_forest,86,categorical__venue_id_291a7a33,0.0046002657070677,-0.0030477881851287336
+odi,random_forest,87,categorical__venue_id_93304ba7,0.004600240082049233,-0.002227097445700705
+odi,random_forest,88,categorical__venue_id_89068030,0.004458287080826711,-0.0037833450358688977
+odi,random_forest,89,categorical__venue_id_241ce892,0.004454901874305388,-0.0022356393964643407
+odi,random_forest,90,categorical__venue_id_783a2b83,0.0043372696407802235,-0.002080300268339697
+odi,random_forest,91,"categorical__venue_name_National Stadium, Karachi",0.004208944959145034,-0.0040577941948949205
+odi,random_forest,92,"categorical__venue_name_Manuka Oval, Canberra",0.004193476542827823,-0.0016652706606113436
+odi,random_forest,93,categorical__venue_id_dea6641b,0.004071835380303614,0.000994817503992677
+odi,random_forest,94,categorical__venue_id_a0891586,0.004005964951512218,0.0006141720734000451
+odi,random_forest,95,"categorical__venue_name_Sheikh Zayed Stadium, Abu Dhabi",0.0038728482034024125,-0.0002586882896607362
+odi,random_forest,96,categorical__venue_id_a48e1e3a,0.0038267921692325332,-0.0007009644805216294
+odi,random_forest,97,categorical__venue_name_Trent Bridge,0.0037746509721929044,-0.0017011775336184655
+odi,random_forest,98,categorical__opposition_team_id_Nepal,0.0036291894368395425,0.0027347357454147615
+odi,random_forest,99,categorical__venue_id_59c5568b,0.0036284631632152167,0.0036275690522251775
+odi,random_forest,100,"categorical__venue_name_Rajiv Gandhi International Stadium, Uppal",0.003609373249821634,0.0014293212344855465
+odi,random_forest,101,categorical__venue_name_Melbourne Cricket Ground,0.0035755619092271355,-0.00158521517419161
+odi,random_forest,102,"categorical__venue_name_Beausejour Stadium, Gros Islet, St Lucia",0.0035079868471941792,-0.003495366340052095
+odi,random_forest,103,"categorical__venue_name_Eden Park, Auckland",0.0034998225170847557,0.00022842934368683742
+odi,random_forest,104,"categorical__venue_name_Warner Park, St Kitts",0.0034979685621693395,-0.000522959963614246
+odi,random_forest,105,categorical__venue_id_6ab3b11e,0.003442505955501938,-0.0009019312151465667
+odi,random_forest,106,"categorical__venue_name_McLean Park, Napier",0.0034255575140203836,-0.0005134641729383897
+odi,random_forest,107,categorical__venue_id_ada144d6,0.003400953946356836,-0.0010335900428722023
+odi,random_forest,108,categorical__opposition_team_id_Kenya,0.003349240198476135,-0.0024541262715943373
+odi,random_forest,109,"categorical__venue_name_Newlands, Cape Town",0.0033176580100231835,-0.0017870106016703374
+odi,random_forest,110,categorical__venue_id_d2a4ff70,0.003220528955826561,-0.0002006279482988711
+odi,random_forest,111,"categorical__venue_name_St George's Park, Port Elizabeth",0.0032078842250156613,0.001374384162811494
+odi,random_forest,112,categorical__venue_id_6f9052c3,0.0031206238682870203,0.002295220327940611
+odi,random_forest,113,categorical__venue_id_405a8927,0.0031133525445288615,-0.0010880933860633667
+odi,random_forest,114,categorical__venue_id_354f95b9,0.0031126357597331244,0.0008554167512234068
+odi,random_forest,115,categorical__venue_id_3dc422fc,0.0030630242438899223,-0.001926284374415996
+odi,random_forest,116,categorical__venue_id_6802a4ed,0.003030863188963124,0.0022740401687549767
+odi,random_forest,117,categorical__venue_name_Kensington Oval,0.0029997883077773507,0.00035558886374932017
+odi,random_forest,118,categorical__venue_id_a0fc5764,0.0029326498322376996,-0.0008357288917451793
+odi,random_forest,119,categorical__venue_id_b7eee9e3,0.0028421612387873347,-0.0003051899700138107
+odi,random_forest,120,categorical__venue_id_a1d67071,0.002835028597291818,-0.00033836879401828707
+odi,random_forest,121,categorical__venue_id_3198489d,0.0028347180553180596,-0.0018058056202082352
+odi,random_forest,122,categorical__venue_id_12c104c1,0.002782481451996864,0.0002501240675448283
+odi,random_forest,123,"categorical__venue_name_Maharashtra Cricket Association Stadium, Pune",0.0027819232722045583,0.0014683768886734768
+odi,random_forest,124,categorical__venue_id_672f066b,0.002778168161883973,0.0007204633083955743
+odi,random_forest,125,categorical__venue_id_80fc5774,0.002744226130099705,-0.0007618443466475783
+odi,random_forest,126,categorical__venue_id_425055d2,0.0027360668057936775,0.0003926750492428417
+odi,random_forest,127,categorical__venue_id_9eecb9ce,0.002671511818809042,-0.0005680207643352308
+odi,random_forest,128,"categorical__venue_name_Arnos Vale Ground, Kingstown",0.0026036014522090147,0.0025025570714259757
+odi,random_forest,129,"categorical__venue_name_M Chinnaswamy Stadium, Bangalore",0.002596972559998878,-0.0025536204296354495
+odi,random_forest,130,categorical__venue_id_63714fc3,0.0025939775696083734,0.00032315672499114357
+odi,random_forest,131,categorical__venue_name_Pallekele International Cricket Stadium,0.0025847575357858736,-0.0006788900726897635
+odi,random_forest,132,"categorical__venue_name_Clontarf Cricket Club Ground, Dublin",0.00249611928559363,0.00011809526078381959
+odi,random_forest,133,categorical__venue_name_Brisbane Cricket Ground,0.0024315000731065417,7.323555450055945e-05
+odi,random_forest,134,categorical__venue_id_9d8bd95b,0.002431338844947295,-0.0011875815271334582
+odi,random_forest,135,"categorical__venue_name_Kingsmead, Durban",0.002423849524692113,0.0011741566408454138
+odi,random_forest,136,"categorical__venue_name_Sir Vivian Richards Stadium, North Sound, Antigua",0.002418317338745311,-0.00044390825057861403
+odi,random_forest,137,"categorical__venue_name_North West Cricket Stadium, Potchefstroom",0.0023878911761391754,-0.0023477972486787395
+odi,random_forest,138,categorical__venue_id_7152cefb,0.002322214931863854,-0.0009483110357081712
+odi,random_forest,139,categorical__venue_name_Lord's,0.0023200166379435485,-0.00021108259739898303
+odi,random_forest,140,categorical__venue_name_Adelaide Oval,0.002313413827148369,-0.0004064981309794192
+odi,random_forest,141,"categorical__venue_name_Providence Stadium, Guyana",0.002281646775038172,0.0005100230961871626
+odi,random_forest,142,categorical__venue_id_a1af6c3f,0.002256923244313012,-0.000356398331728002
+odi,random_forest,143,"categorical__venue_name_Malahide Cricket Ground, Dublin",0.002189941839056366,-0.0021768761429100197
+odi,random_forest,144,categorical__venue_id_6b2f7c19,0.002145438600390938,7.438839673340824e-05
+odi,random_forest,145,categorical__venue_id_f380dc0d,0.002125228281532226,-0.0011154564670689772
+odi,random_forest,146,"categorical__venue_name_WACA, Perth",0.002093517792114874,-0.0009489523382974159
+odi,random_forest,147,categorical__venue_name_Sharjah Cricket Stadium,0.002090508254020611,-0.0019287320076053992
+odi,random_forest,148,categorical__venue_id_ca92c7ab,0.00206273088627986,-0.0002377054732035074
+odi,random_forest,149,"categorical__venue_name_Sophia Gardens, Cardiff",0.0020446998294957074,-0.0005065418099258244
+odi,random_forest,150,categorical__venue_id_c6e9ea3f,0.0020138236454351173,0.0003624368089230191
+odi,random_forest,151,"categorical__venue_name_Hagley Oval, Christchurch",0.0020118736764795945,-0.00012081758218201777
+odi,random_forest,152,categorical__venue_name_Edgbaston,0.0020080168927931116,-0.0008952389236739065
+odi,random_forest,153,categorical__venue_id_05ceed33,0.0020052951527843397,0.000565607605128787
+odi,random_forest,154,"categorical__venue_name_Queen's Park Oval, Port of Spain, Trinidad",0.0019940975648573794,0.001895403813013825
+odi,random_forest,155,"categorical__venue_name_Green Park, Kanpur",0.0019652034862607283,-0.0019651988435571044
+odi,random_forest,156,categorical__venue_id_eef26f35,0.0019526691930579249,0.00011666290327788312
+odi,random_forest,157,categorical__venue_id_1fdf4def,0.0019365626234083629,0.00048581898195908105
+odi,random_forest,158,categorical__venue_id_f4fe4119,0.0019188672126330146,-0.0013449308875023989
+odi,random_forest,159,categorical__venue_name_MA Chidambaram Stadium,0.001905800205407301,0.00022315858556610474
+odi,random_forest,160,categorical__venue_id_a899c2b7,0.0019013485878670783,-0.0009565559791909804
+odi,random_forest,161,"categorical__venue_name_Wanderers Cricket Ground, Windhoek",0.0018061637182751077,0.0014868606699628506
+odi,random_forest,162,categorical__venue_id_e8345861,0.0018011411981149544,-0.000936046878798589
+odi,random_forest,163,categorical__venue_id_5a985b66,0.0017915142707799845,-0.0017893197116889672
+odi,random_forest,164,categorical__venue_id_25b64fb5,0.0017673749058425947,-0.0008984859408690428
+odi,random_forest,165,categorical__venue_id_deae8c56,0.0017660466429825572,-0.0009001212079363785
+odi,random_forest,166,categorical__venue_id_9dd68e5f,0.001748619359293651,-0.0017423461262598603
+odi,random_forest,167,categorical__venue_id_9a7cfff8,0.0017241340175445507,-0.0010037496350821247
+odi,random_forest,168,categorical__venue_id_a656b2cd,0.001702328717085154,-0.0009700989464367483
+odi,random_forest,169,categorical__venue_id_a682fc55,0.0016952612203648013,-0.0011144209204763673
+odi,random_forest,170,categorical__venue_id_441641a6,0.0016927603106387482,-5.899704476901442e-05
+odi,random_forest,171,"categorical__venue_name_Civil Service Cricket Club, Stormont, Belfast",0.001683943823166575,0.0014367831903814793
+odi,random_forest,172,"categorical__venue_name_Vidarbha Cricket Association Stadium, Jamtha, Nagpur",0.001680726227251521,-0.0003549561116098837
+odi,random_forest,173,"categorical__venue_name_JSCA International Stadium Complex, Ranchi",0.0016565052641456036,-0.0003125135668205277
+odi,random_forest,174,"categorical__venue_name_Bay Oval, Mount Maunganui",0.0016313535442084156,8.218385223665555e-05
+odi,random_forest,175,categorical__venue_id_d2fdb0fb,0.0015879798324931742,0.0009043740384417747
+odi,random_forest,176,categorical__venue_id_044780b6,0.0015745111817526858,-0.0015603328021593836
+odi,random_forest,177,categorical__venue_id_58512cad,0.0015528767230784798,-0.0007002015329900818
+odi,random_forest,178,"categorical__venue_name_Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",0.001499254660114487,-0.001351767231654604
+odi,random_forest,179,categorical__venue_id_5094a793,0.001480635621107022,0.00028829427699415334
+odi,random_forest,180,"categorical__venue_name_Sawai Mansingh Stadium, Jaipur",0.0014752592772987623,-0.001458584927484199
+odi,random_forest,181,categorical__venue_id_2fa1bb17,0.0014292484964239227,-0.0002142770110891243
+odi,random_forest,182,categorical__venue_id_c3607be2,0.0014024035915421325,-0.0011578019089632768
+odi,random_forest,183,categorical__venue_id_6b0a6071,0.0013985594371862602,-0.0005165888852960908
+odi,random_forest,184,categorical__venue_id_afed0e37,0.0013810951279100317,-0.0006890319651895765
+odi,random_forest,185,categorical__venue_id_d9627581,0.0013654324849402505,-0.00014058257651449927
+odi,random_forest,186,"categorical__venue_name_Saxton Oval, Nelson",0.00133244236864479,-0.0006040204748334439
+odi,random_forest,187,categorical__venue_id_024d9dc3,0.0013171317280651132,-0.001026568774769037
+odi,random_forest,188,"categorical__venue_name_Kinrara Academy Oval, Kuala Lumpur",0.0012487027281108,0.0012487027281107978
+odi,random_forest,189,"categorical__venue_name_Punjab Cricket Association Stadium, Mohali, Chandigarh",0.0012213514526705357,-0.0011627642647688856
+odi,random_forest,190,"categorical__venue_name_Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam",0.0012164116522444212,-0.0004701914521427248
+odi,random_forest,191,categorical__venue_id_67e29339,0.0012141801257407252,0.0006925148115110912
+odi,random_forest,192,"categorical__venue_name_Reliance Stadium, Vadodara",0.0012046726829397164,-0.0012034662349169696
+odi,random_forest,193,categorical__venue_id_9e236baa,0.001203440801000675,0.0006445078116948743
+odi,random_forest,194,categorical__venue_id_cc767911,0.0011780883659604764,-0.0003850547605191947
+odi,random_forest,195,categorical__venue_id_0443d94f,0.0011496421724676116,-0.0002559675249967955
+odi,random_forest,196,"categorical__venue_name_Gymkhana Club Ground, Nairobi",0.0011489894129255768,0.00024797420224387896
+odi,random_forest,197,categorical__venue_id_2a20f4bc,0.0011236627617625334,-0.000251359734004691
+odi,random_forest,198,"categorical__venue_name_Westpac Stadium, Wellington",0.001104876639119724,0.000781512421524374
+odi,random_forest,199,"categorical__venue_name_Senwes Park, Potchefstroom",0.0010993334761690396,0.00025827424980229995
+odi,random_forest,200,categorical__opposition_team_id_Bermuda,0.001094918844345352,-0.001087279022802472
+odi,random_forest,201,"categorical__venue_name_Sardar Patel Stadium, Motera, Ahmedabad",0.0010715172416034925,-0.0010465227744020874
+odi,random_forest,202,categorical__venue_id_01a4fdb1,0.0010517644928039677,-0.0002579778709661563
+odi,random_forest,203,categorical__venue_id_b4715b8e,0.0010272494237693755,-0.0010221380565800754
+odi,random_forest,204,"categorical__venue_name_Zahur Ahmed Chowdhury Stadium, Chittagong",0.0009810959915363482,0.0006823967358532439
+odi,random_forest,205,categorical__venue_name_Sabina Park,0.0009718575214926335,0.00018994661425999535
+odi,random_forest,206,categorical__opposition_team_id_Papua New Guinea,0.0009592639593155657,-0.0009589315971255919
+odi,random_forest,207,categorical__venue_id_61e72dcd,0.0009524598533004747,0.0003516768453163542
+odi,random_forest,208,"categorical__venue_name_Khan Shaheb Osman Ali Stadium, Fatullah",0.0009428948625999538,-0.0009427265639186197
+odi,random_forest,209,"categorical__venue_name_Wankhede Stadium, Mumbai",0.0009388461399927676,9.595917355762027e-05
+odi,random_forest,210,categorical__venue_id_cc5717a5,0.0009279057260467111,-0.00028410315016859405
+odi,random_forest,211,categorical__venue_id_72923025,0.0009136392227882785,-0.0003352452191989455
+odi,random_forest,212,"categorical__venue_name_AMI Stadium, Christchurch",0.0009110342696040322,-0.0009018118736077205
+odi,random_forest,213,categorical__venue_id_8d1d7db9,0.0008855401614688605,0.000849015792030848
+odi,random_forest,214,categorical__venue_id_64e8f8d7,0.0008780042893749006,-0.000378132914348233
+odi,random_forest,215,"categorical__venue_name_Buffalo Park, East London",0.0008759201163544906,-0.0008134479098026039
+odi,random_forest,216,categorical__venue_id_8243d26f,0.00087564528942172,-0.000535278583341976
+odi,random_forest,217,"categorical__venue_name_National Cricket Stadium, St George's, Grenada",0.000873313767757038,0.0003665060469149436
+odi,random_forest,218,categorical__venue_id_132928e2,0.0008688463638298416,-0.00016889976624072023
+odi,random_forest,219,"categorical__venue_name_University Oval, Dunedin",0.0008686101845140472,-8.821338209331096e-05
+odi,random_forest,220,"categorical__venue_name_Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium, Visakhapatnam",0.0008569449723616743,-0.0008567940752527577
+odi,random_forest,221,"categorical__venue_name_Riverside Ground, Chester-le-Street",0.0008559757097812866,-0.00010706784748341912
+odi,random_forest,222,categorical__venue_id_6a2a3465,0.0008293495833278626,-0.0008290372528719263
+odi,random_forest,223,categorical__venue_name_Sinhalese Sports Club Ground,0.0008284185167025934,-0.0008252475497091384
+odi,random_forest,224,categorical__venue_id_2592a1a2,0.0008136671452839421,-0.0008136579576290113
+odi,random_forest,225,"categorical__venue_name_Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh",0.0007845688210317863,0.00012614324963149793
+odi,random_forest,226,"categorical__venue_name_Barabati Stadium, Cuttack",0.0007745192112830249,-0.00016398267220340233
+odi,random_forest,227,"categorical__venue_name_Windsor Park, Roseau",0.000769008539391355,-0.0006840625019244785
+odi,random_forest,228,categorical__venue_id_23d8819f,0.0007660193485952224,4.670821110496163e-05
+odi,random_forest,229,categorical__venue_id_97ce693c,0.000716508031282331,0.00044885928365822963
+odi,random_forest,230,"categorical__venue_name_Himachal Pradesh Cricket Association Stadium, Dharamsala",0.0006995539137878294,-0.0002783376501389783
+odi,random_forest,231,"categorical__venue_name_Madhavrao Scindia Cricket Ground, Rajkot",0.000693963110627244,-0.0006939574648330844
+odi,random_forest,232,"categorical__venue_name_Holkar Cricket Stadium, Indore",0.00065186494259354,5.5918931948006934e-05
+odi,random_forest,233,categorical__venue_name_Old Trafford,0.000633165674210138,0.00043114563679097777
+odi,random_forest,234,categorical__venue_id_c3e37c1f,0.0006196701277463907,-0.0005066090547688587
+odi,random_forest,235,categorical__venue_id_3b6df8ab,0.0006120143114682283,-0.0006120021044421369
+odi,random_forest,236,categorical__venue_name_Rawalpindi Cricket Stadium,0.0006034427515047316,0.0001987476137641826
+odi,random_forest,237,"categorical__venue_name_Boland Park, Paarl",0.0005901495370402221,-0.000200128175646963
+odi,random_forest,238,"categorical__venue_name_VRA Ground, Amstelveen",0.0005813106267927726,-0.00023308557036042795
+odi,random_forest,239,"categorical__venue_name_Grange Cricket Club Ground, Raeburn Place, Edinburgh",0.0005458623772747261,-0.0005266463231234961
+odi,random_forest,240,"categorical__venue_name_Old Hararians, Harare",0.0005392827899284581,-0.0005392827899284565
+odi,random_forest,241,"categorical__venue_name_Brabourne Stadium, Mumbai",0.000519879279045652,0.000488344748880034
+odi,random_forest,242,categorical__venue_id_eadbad25,0.0005149188643465506,-0.00050451995916693
+odi,random_forest,243,"categorical__venue_name_Willowmoore Park, Benoni",0.0005057124073042635,5.157083492034893e-05
+odi,random_forest,244,categorical__opposition_team_id_Asia XI,0.000503304776228423,0.0005033047762284218
+odi,random_forest,245,categorical__venue_id_8e7cb417,0.0005028636178320303,0.0003138573620286609
+odi,random_forest,246,categorical__venue_id_be2a1b44,0.000499796246453113,-0.000499796246453114
+odi,random_forest,247,categorical__venue_id_5e7136c5,0.0004667370474589182,9.087567428865116e-05
+odi,random_forest,248,categorical__opposition_team_id_ICC World XI,0.0004549434988741695,-0.00045494349887417095
+odi,random_forest,249,"categorical__venue_name_Feroz Shah Kotla, Delhi",0.0004333125289319385,1.1319053224473082e-05
+odi,random_forest,250,categorical__venue_id_6cbe6b49,0.00042120493923293795,-0.00013800013413477297
+odi,random_forest,251,categorical__venue_id_dab94618,0.0004142580812417674,0.0001159775932990562
+odi,random_forest,252,categorical__venue_id_bf040d61,0.00040928286577821964,0.000347587542675595
+odi,random_forest,253,"categorical__venue_name_Captain Roop Singh Stadium, Gwalior",0.0004043988218737836,-0.0004043988218737816
+odi,random_forest,254,"categorical__venue_name_County Ground, Bristol",0.0003688666045316748,-0.00021314625512028213
+odi,random_forest,255,categorical__venue_id_5c9da760,0.000366171517874991,-0.00036458749932105383
+odi,random_forest,256,categorical__venue_name_Multan Cricket Stadium,0.000360231413951897,-0.00024319391435647262
+odi,random_forest,257,categorical__venue_id_f2b98fd6,0.00035666926198221847,0.0003266570511951986
+odi,random_forest,258,categorical__venue_id_73bb627b,0.0003505380782240394,0.0002813939125358961
+odi,random_forest,259,"categorical__venue_name_Telstra Dome, Melbourne",0.00034929259462983177,0.0003492925946298298
+odi,random_forest,260,"categorical__venue_name_Iqbal Stadium, Faisalabad",0.00033614493166328485,1.6405996880159038e-05
+odi,random_forest,261,"categorical__venue_name_Bert Sutcliffe Oval, Lincoln",0.00031477353497487616,-0.0002919913789537868
+odi,random_forest,262,"categorical__venue_name_Basin Reserve, Wellington",0.0003003422921901754,-5.7927057848280056e-05
+odi,random_forest,263,"categorical__venue_name_Sportpark Het Schootsveld, Deventer",0.0003000686246650053,-0.00030006862466500485
+odi,random_forest,264,categorical__venue_id_b1f9d65d,0.0002995172228751876,-0.00027968767643277186
+odi,random_forest,265,"categorical__venue_name_Mission Road Ground, Mong Kok, Hong Kong",0.00026852566460362564,-0.000254001101272148
+odi,random_forest,266,categorical__venue_id_1b74c7ea,0.00026798970124245137,-0.00026798970124245164
+odi,random_forest,267,"categorical__venue_name_The County Ground, Taunton",0.0002640425959829307,-0.00026404259598293166
+odi,random_forest,268,categorical__opposition_team_id_Hong Kong,0.0002582165507234949,-0.00025484478627805086
+odi,random_forest,269,"categorical__venue_name_Keenan Stadium, Jamshedpur",0.0002553029480844741,-0.0002553029480844747
+odi,random_forest,270,categorical__venue_id_6bfc6938,0.0002547082537351705,-4.292340226703345e-05
+odi,random_forest,271,"categorical__venue_name_Nahar Singh Stadium, Faridabad",0.00022885575022696915,0.00022885575022696996
+odi,random_forest,272,"categorical__venue_name_Shaheed Chandu Stadium, Bogra",0.00022800238633753875,0.0002280023863375401
+odi,random_forest,273,categorical__venue_id_50039b09,0.00022259753908302843,-0.00022259753908302979
+odi,random_forest,274,categorical__venue_id_dfed09f0,0.00022225455316188936,-0.00022174337882333692
+odi,random_forest,275,categorical__venue_id_cc221190,0.000209875378909308,-0.000194195530809687
+odi,random_forest,276,categorical__venue_name_Chittagong Stadium,0.0002082923699889925,-0.0001805987177686359
+odi,random_forest,277,categorical__venue_id_76b33ab4,0.00020387343696048326,0.00020387343696048614
+odi,random_forest,278,"categorical__venue_name_Arbab Niaz Stadium, Peshawar",0.0002024206197106907,-0.00018835896807436488
+odi,random_forest,279,categorical__venue_id_477f1ae2,0.00019849126733346962,-0.0001903956127188931
+odi,random_forest,280,categorical__venue_id_044842ae,0.00019829651824026492,-0.00019829651824026525
+odi,random_forest,281,"categorical__venue_name_Cobham Oval (New), Whangarei",0.00019356054347807118,-0.0001932539789749939
+odi,random_forest,282,"categorical__venue_name_Ruaraka Sports Club Ground, Nairobi",0.0001759999914396372,-0.0001759999914396374
+odi,random_forest,283,"categorical__venue_name_Jade Stadium, Christchurch",0.00017131396400130812,-0.00015426918252332182
+odi,random_forest,284,categorical__venue_id_cce804bb,0.00017093238610191462,-0.000155006416272623
+odi,random_forest,285,categorical__venue_id_4414dcff,0.00016656076437191668,-0.00016656076437192183
+odi,random_forest,286,categorical__venue_id_db68cea3,0.00015819231624101434,-0.00015819231624101794
+odi,random_forest,287,categorical__venue_name_Queenstown Events Centre,0.0001486918311261327,0.00010567003190774196
+odi,random_forest,288,categorical__venue_id_72c91202,0.00014606182962833924,-0.0001460618296283398
+odi,random_forest,289,"categorical__venue_name_Nehru Stadium, Fatorda, Margao",0.00014233801497521927,-0.00014233801497522014
+odi,random_forest,290,"categorical__venue_name_Diamond Oval, Kimberley",0.00013485756342668657,4.146969980314695e-05
+odi,random_forest,291,categorical__venue_id_62097f9d,0.00012942716366051956,0.00012942716366051924
+odi,random_forest,292,"categorical__venue_name_Bangabandhu National Stadium, Dhaka",0.00012811810943703277,0.00012811810943702968
+odi,random_forest,293,categorical__venue_id_aee522f9,0.00012097595758232742,-8.39985715718504e-05
+odi,random_forest,294,categorical__venue_id_9a0e6fdf,0.0001175415672943616,-0.00011754156729435913
+odi,random_forest,295,"categorical__venue_name_Mannofield Park, Aberdeen",0.00010724780040593703,-0.00010498841325979115
+odi,random_forest,296,"categorical__venue_name_Marrara Cricket Ground, Darwin",6.1009843786207746e-05,6.063568236296405e-05
+odi,random_forest,297,categorical__venue_id_bd7cf747,3.0444191323867267e-05,3.044419132386682e-05
+odi,random_forest,298,categorical__venue_id_92dc91a4,2.658274746546475e-05,2.6582747465464555e-05
+odi,random_forest,299,"categorical__venue_name_Jaffery Sports Club Ground, Nairobi",2.2220457956200638e-05,2.222045795620075e-05
+odi,random_forest,300,categorical__venue_id_993ce27b,0.0,0.0
+odi,random_forest,301,categorical__venue_id_a5199fe6,0.0,0.0
+odi,random_forest,302,"categorical__venue_name_Carisbrook, Dunedin",0.0,0.0
+odi,random_forest,303,"categorical__venue_name_Cambusdoon New Ground, Ayr",0.0,0.0
+odi,random_forest,304,"categorical__venue_name_Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",0.0,0.0
+odi,random_forest,305,categorical__venue_id_b46ed39f,0.0,0.0
+odi,random_forest,306,categorical__venue_id_a44b2e74,0.0,0.0
+odi,random_forest,307,categorical__venue_id_a09dc076,0.0,0.0
+odi,random_forest,308,"categorical__venue_name_Bundaberg Rum Stadium, Cairns",0.0,0.0
+odi,random_forest,309,"categorical__venue_name_City Oval, Pietermaritzburg",0.0,0.0
+odi,random_forest,310,categorical__venue_id_c4f77dc5,0.0,0.0
+odi,random_forest,311,categorical__venue_id_ba1305a8,0.0,0.0
+odi,random_forest,312,categorical__venue_id_f5913055,0.0,0.0
+odi,random_forest,313,"categorical__venue_name_Titwood, Glasgow",0.0,0.0
+odi,random_forest,314,categorical__venue_name_Bulawayo Athletic Club,0.0,0.0
+odi,random_forest,315,"categorical__venue_name_Bready Cricket Club, Magheramason",0.0,0.0
+odi,random_forest,316,"categorical__venue_name_Bir Shrestha Shahid Ruhul Amin Stadium, Chittagong",0.0,0.0
+odi,random_forest,317,"categorical__venue_name_Barsapara Cricket Stadium, Guwahati",0.0,0.0
+odi,random_forest,318,"categorical__venue_name_Antigua Recreation Ground, St John's",0.0,0.0
+odi,random_forest,319,"categorical__venue_name_Vidarbha Cricket Association Ground, Nagpur",0.0,0.0
+odi,random_forest,320,"categorical__venue_name_Toronto Cricket, Skating and Curling Club",0.0,0.0
+odi,random_forest,321,"categorical__venue_name_Affies Park, Windhoek",0.0,0.0
+odi,random_forest,322,categorical__venue_id_b2797cc7,0.0,0.0
+odi,random_forest,323,categorical__venue_id_e3543cd1,0.0,0.0
+odi,random_forest,324,categorical__venue_id_e542d88c,0.0,0.0
+odi,random_forest,325,categorical__venue_id_d5289528,0.0,0.0
+odi,random_forest,326,categorical__venue_id_7ec079d9,0.0,0.0
+odi,random_forest,327,categorical__venue_id_833af9c5,0.0,0.0
+odi,random_forest,328,categorical__venue_id_3562399b,0.0,0.0
+odi,random_forest,329,categorical__venue_id_2e3b883d,0.0,0.0
+odi,random_forest,330,categorical__venue_id_467bfb75,0.0,0.0
+odi,random_forest,331,categorical__venue_id_5bbd83c0,0.0,0.0
+odi,random_forest,332,categorical__venue_id_60ce0fe1,0.0,0.0
+odi,random_forest,333,"categorical__venue_name_Maharani Usharaje Trust Cricket Ground, Indore",0.0,0.0
+odi,random_forest,334,"categorical__venue_name_M Chinnaswamy Stadium, Bengaluru",0.0,0.0
+odi,random_forest,335,"categorical__venue_name_Lal Bahadur Shastri Stadium, Hyderabad, Deccan",0.0,0.0
+odi,random_forest,336,categorical__venue_id_829f2233,0.0,0.0
+odi,random_forest,337,"categorical__venue_name_Greenfield International Stadium, Thiruvananthapuram",0.0,0.0
+odi,random_forest,338,categorical__venue_name_Galle International Stadium,0.0,0.0
+odi,random_forest,339,categorical__venue_id_7fc5a5e5,0.0,0.0
+odi,random_forest,340,categorical__venue_id_8732bcd1,0.0,0.0
+odi,random_forest,341,categorical__venue_id_1b07faf3,0.0,0.0
+odi,random_forest,342,categorical__venue_name_Mombasa Sports Club Ground,0.0,0.0
+odi,random_forest,343,categorical__venue_id_05b1646a,0.0,0.0
+odi,random_forest,344,"categorical__venue_name_Nehru Stadium, Pune",0.0,0.0
+odi,random_forest,345,"categorical__venue_name_Niaz Stadium, Hyderabad, Sind",0.0,0.0
+odi,random_forest,346,categorical__venue_name_Perth Stadium,0.0,0.0
+odi,random_forest,347,"categorical__venue_name_P Saravanamuttu Stadium, Colombo",0.0,0.0
+odi,random_forest,348,"categorical__venue_name_Narayanganj Osmani Stadium, Fatullah",0.0,0.0
+odi,random_forest,349,categorical__venue_id_163af78d,0.0,0.0
+odi,random_forest,350,"categorical__venue_name_Nehru Stadium, Guwahati",0.0,0.0
+odi,random_forest,351,categorical__opposition_team_id_Africa XI,0.0,0.0
+odi,random_forest,352,"categorical__venue_name_Sector 16 Stadium, Chandigarh",0.0,0.0
+odi,random_forest,353,"categorical__venue_name_Saurashtra Cricket Association Stadium, Rajkot",0.0,0.0
+odi,random_forest,354,"categorical__venue_name_Nehru Stadium, Kochi",0.0,0.0
+odi,random_forest,355,"categorical__venue_name_St Lawrence Ground, Canterbury",0.0,0.0
+odi,random_forest,356,categorical__venue_name_Sylhet International Cricket Stadium,0.0,0.0
+odi,random_forest,357,categorical__venue_name_Sheikhupura Stadium,0.0,0.0
+odi,random_forest,358,"categorical__venue_name_Sheikh Abu Naser Stadium, Khulna",0.0,0.0
+odi,random_forest,359,"categorical__venue_name_Zahur Ahmed Chowdhury Stadium, Chattogram",0.0,0.0

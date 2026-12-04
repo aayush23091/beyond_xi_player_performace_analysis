@@ -1,0 +1,544 @@
+format,model,rank,feature,mean_absolute_shap,mean_shap
+t20i,xgboost,1,numeric__prior_format_runs,2.6052447249868598,0.7297512467681134
+t20i,xgboost,2,numeric__career_average_before,0.9716501965394865,-0.1762209715055629
+t20i,xgboost,3,numeric__runs_mean_last_5,0.8047861170241732,-0.07799073168874016
+t20i,xgboost,4,numeric__runs_mean_last_10,0.778537846929568,-0.13467903231959255
+t20i,xgboost,5,numeric__prior_runs_last_innings,0.593781095886368,0.05888119635620177
+t20i,xgboost,6,numeric__prior_format_innings,0.42125811240977196,-0.2706291351620131
+t20i,xgboost,7,numeric__prior_format_balls_faced,0.4088182063291349,0.20386894015254112
+t20i,xgboost,8,numeric__innings_number,0.3690180838800032,0.010544087332040812
+t20i,xgboost,9,numeric__opposition_runs_mean_before,0.3395025191870593,-0.05664266647242214
+t20i,xgboost,10,numeric__prior_format_outs,0.328255805005389,0.13981216310715314
+t20i,xgboost,11,numeric__runs_stddev_last_10,0.285192810781669,-0.032841551343053804
+t20i,xgboost,12,numeric__career_strike_rate_before,0.25667442378090227,-0.01877683045607374
+t20i,xgboost,13,numeric__venue_runs_mean_before,0.2262706469115991,0.002742139648833675
+t20i,xgboost,14,numeric__runs_stddev_last_5,0.22573194906198904,0.009846820424044403
+t20i,xgboost,15,numeric__strike_rate_last_10,0.12453461389113908,-0.022788482522642237
+t20i,xgboost,16,numeric__days_since_previous_same_format_innings,0.10026905879363443,0.003331478399697134
+t20i,xgboost,17,numeric__strike_rate_last_5,0.09848949256711292,-0.0527251248633051
+t20i,xgboost,18,categorical__opposition_team_id_Uganda,0.07059253249790137,0.012894421140912816
+t20i,xgboost,19,numeric__venue_innings_before,0.06548505341613453,-0.0030538795021684464
+t20i,xgboost,20,categorical__venue_id_8755e10d,0.05991008591664435,-0.023319375447221163
+t20i,xgboost,21,categorical__opposition_team_id_Bulgaria,0.04723152392114003,0.009902646618537944
+t20i,xgboost,22,numeric__runs_variance_last_10,0.04607634846577911,-0.008509265498460181
+t20i,xgboost,23,numeric__opposition_innings_before,0.03349308097540847,0.017090633509266442
+t20i,xgboost,24,categorical__opposition_team_id_Gibraltar,0.03156890022026909,-0.0023401002312821925
+t20i,xgboost,25,numeric__runs_variance_last_5,0.023530858936787784,0.00043596520820542373
+t20i,xgboost,26,categorical__venue_id_d6b79871,0.023499187515055767,0.002119849452023219
+t20i,xgboost,27,categorical__venue_id_4d54f272,0.02245459494848153,-0.009054388304208048
+t20i,xgboost,28,categorical__venue_id_fcc90eb2,0.021460569235699452,-0.01738279353270851
+t20i,xgboost,29,categorical__venue_id_7abed07e,0.017062856141640614,0.0007071029438785539
+t20i,xgboost,30,categorical__venue_id_9e236baa,0.01703218970096386,0.012676837763516035
+t20i,xgboost,31,categorical__venue_id_7ea7a26b,0.016531765456809865,-0.007196040900299326
+t20i,xgboost,32,categorical__opposition_team_id_Singapore,0.016303551602464234,0.0002818047410111701
+t20i,xgboost,33,categorical__opposition_team_id_Mongolia,0.015021887396066509,0.0013196067925626172
+t20i,xgboost,34,categorical__venue_id_a1d67071,0.013281138687580208,-0.0023606401376907865
+t20i,xgboost,35,categorical__venue_id_8d502474,0.012969450303532689,0.012969450303532689
+t20i,xgboost,36,categorical__opposition_team_id_Seychelles,0.010140145405886218,0.0013122915468888798
+t20i,xgboost,37,categorical__opposition_team_id_Ivory Coast,0.00956369214879638,0.006516974775514289
+t20i,xgboost,38,categorical__opposition_team_id_Nigeria,0.008745320457377406,-0.00023106935888828523
+t20i,xgboost,39,categorical__opposition_team_id_Gambia,0.007825604942868944,0.003162907909584047
+t20i,xgboost,40,categorical__venue_id_ba05ccb6,0.006488890994594946,0.004893352507344177
+t20i,xgboost,41,categorical__opposition_team_id_Zimbabwe,0.006339188298935164,-0.0011145028550296737
+t20i,xgboost,42,categorical__opposition_team_id_Malta,0.006251831390399193,0.000956128527384236
+t20i,xgboost,43,categorical__venue_id_3dc422fc,0.005969381327238101,-0.0037229331160260315
+t20i,xgboost,44,categorical__opposition_team_id_Maldives,0.005597339034903976,-0.000979535591642067
+t20i,xgboost,45,categorical__venue_id_70795294,0.005241494390403307,-0.005241494390403307
+t20i,xgboost,46,categorical__venue_id_01a4fdb1,0.005139422161199626,0.005139422161199626
+t20i,xgboost,47,categorical__opposition_team_id_Luxembourg,0.00493155362184583,0.0003790855260652626
+t20i,xgboost,48,categorical__venue_id_a48e1e3a,0.004876992254171702,0.0037651627045353466
+t20i,xgboost,49,categorical__venue_id_6056f871,0.004675588403133745,-0.0027577188428005526
+t20i,xgboost,50,categorical__venue_id_61e72dcd,0.004567887512984662,0.0013700684038014674
+t20i,xgboost,51,categorical__opposition_team_id_Austria,0.004449380666226882,0.0030577461815784733
+t20i,xgboost,52,"categorical__venue_name_Bayuemas Oval, Kuala Lumpur",0.004444364550607559,-0.001873173862729609
+t20i,xgboost,53,categorical__venue_name_MA Chidambaram Stadium,0.004344061863671544,0.003763592446742885
+t20i,xgboost,54,categorical__venue_id_221a9746,0.004186833796282341,7.682626825589024e-05
+t20i,xgboost,55,categorical__venue_id_e5f21392,0.004167728643973129,0.0020025598976714533
+t20i,xgboost,56,categorical__venue_id_6b0a6071,0.004071060737167887,0.003435732069482388
+t20i,xgboost,57,categorical__venue_name_Tikkurila Cricket Ground,0.003976864976926182,-0.0016992888385074715
+t20i,xgboost,58,"categorical__venue_name_Tafawa Balewa Square Cricket Oval, Lagos",0.0039481388359017796,0.0008163114828058106
+t20i,xgboost,59,categorical__venue_id_d55d0c88,0.003928210525762811,0.002513243387820891
+t20i,xgboost,60,categorical__venue_id_5e5dc235,0.003899076799041891,-0.003899076799041891
+t20i,xgboost,61,categorical__opposition_team_id_Serbia,0.003647522413347666,0.0002756159762833806
+t20i,xgboost,62,categorical__opposition_team_id_Nepal,0.003601481986369009,0.001305457423968418
+t20i,xgboost,63,"categorical__venue_name_Seddon Park, Hamilton",0.0035575305181277375,-0.0006359905664712267
+t20i,xgboost,64,categorical__opposition_team_id_Jersey,0.003536518078021457,0.0005580717922117497
+t20i,xgboost,65,categorical__venue_name_Marsa Sports Club,0.003386353737221051,-0.001013118724918461
+t20i,xgboost,66,categorical__venue_id_bf040d61,0.0031954082727963275,-0.0031902324352238902
+t20i,xgboost,67,categorical__venue_id_64e8f8d7,0.0030882308622980307,0.0016495859976488735
+t20i,xgboost,68,categorical__venue_id_a0fc5764,0.0029938391992722596,0.000762296843504703
+t20i,xgboost,69,categorical__venue_id_46eb19b0,0.0029849200799000066,0.0029849200799000066
+t20i,xgboost,70,categorical__venue_id_8243d26f,0.0028781304205827583,0.0013681608518479114
+t20i,xgboost,71,"categorical__venue_name_YSD-UKM Cricket Oval, Bangi",0.002867511706615765,-0.0009662388965153851
+t20i,xgboost,72,categorical__opposition_team_id_West Indies,0.0027730486073474243,-0.0010196256224734807
+t20i,xgboost,73,categorical__venue_id_93304ba7,0.002757659201860858,-0.0013443688668479093
+t20i,xgboost,74,categorical__opposition_team_id_Finland,0.0027562923884336937,0.0014795031217421173
+t20i,xgboost,75,"categorical__venue_name_Yeonhui Cricket Ground, Incheon",0.0024705881147163797,-3.9159161713253325e-05
+t20i,xgboost,76,categorical__venue_name_Arun Jaitley Stadium,0.002360570245485159,0.0018812016116537633
+t20i,xgboost,77,categorical__opposition_team_id_Japan,0.0023289182888038217,-0.0006132178310364046
+t20i,xgboost,78,categorical__venue_id_5094a793,0.0022483851598665734,0.000677908221863685
+t20i,xgboost,79,categorical__opposition_team_id_Tanzania,0.002243670612178963,0.0004969941233413675
+t20i,xgboost,80,categorical__opposition_team_id_Ghana,0.0021500787706081243,0.00045345302631158847
+t20i,xgboost,81,categorical__venue_id_eef26f35,0.0020494163290984647,0.0011186747041381396
+t20i,xgboost,82,categorical__venue_id_4666efc5,0.001979207578277463,-0.0006699335850196842
+t20i,xgboost,83,categorical__opposition_team_id_Portugal,0.0019788819826136394,0.00018080162284444748
+t20i,xgboost,84,categorical__opposition_team_id_Bhutan,0.001946376200960233,0.0004787225377417848
+t20i,xgboost,85,categorical__venue_id_9e8be504,0.0019129366859619436,-0.0019123225571311788
+t20i,xgboost,86,categorical__venue_id_7ec079d9,0.0018056290172905481,-0.00036799150031810435
+t20i,xgboost,87,"categorical__venue_name_Scott Page Field, Vinor",0.0017788960381704374,0.0003298832948715886
+t20i,xgboost,88,categorical__opposition_team_id_Pakistan,0.001733401650062036,0.0006463551453312038
+t20i,xgboost,89,categorical__opposition_team_id_South Korea,0.0017120462592663194,0.0007268469630291528
+t20i,xgboost,90,"categorical__venue_name_SuperSport Park, Centurion",0.0016524013748000343,-0.0009949555012288686
+t20i,xgboost,91,"categorical__venue_name_Wanderers Stadium, Johannesburg",0.0016141220910972935,-0.001351784772310327
+t20i,xgboost,92,categorical__opposition_team_id_Scotland,0.0016011335038173178,-0.0005895724324595523
+t20i,xgboost,93,categorical__opposition_team_id_Philippines,0.001460958808033818,0.0002981408940383353
+t20i,xgboost,94,categorical__venue_id_0f38bf18,0.0014447380055047931,0.0014447380055047931
+t20i,xgboost,95,categorical__venue_id_ff265dbf,0.0014229042327694016,-0.00018964147620215832
+t20i,xgboost,96,categorical__venue_id_12c104c1,0.0014102301785084046,-0.0014102301785084046
+t20i,xgboost,97,categorical__venue_id_59c5568b,0.0013884190860950683,0.0013853266283425654
+t20i,xgboost,98,categorical__venue_id_058a1066,0.0013875512695265542,0.0007901621795294462
+t20i,xgboost,99,categorical__venue_id_cf00ffeb,0.0013776911819525588,0.00040742723259205074
+t20i,xgboost,100,categorical__venue_id_a899c2b7,0.0013735002174992512,-0.0013714050902149091
+t20i,xgboost,101,categorical__opposition_team_id_Bangladesh,0.0013668947677797324,-0.0008323171836038839
+t20i,xgboost,102,categorical__opposition_team_id_Myanmar,0.0013659653436493744,-0.00042442886173520443
+t20i,xgboost,103,categorical__opposition_team_id_China,0.0013296429155200587,0.0004082827429092716
+t20i,xgboost,104,categorical__venue_id_144d015c,0.0013265299800814738,-0.0013265299800814738
+t20i,xgboost,105,categorical__opposition_team_id_Panama,0.0012903054752478197,5.7419553748669816e-05
+t20i,xgboost,106,categorical__opposition_team_id_England,0.001241133486466797,-0.0003249218022318368
+t20i,xgboost,107,categorical__venue_name_Sylhet International Cricket Stadium,0.0012400389486818925,-0.0012400389486818925
+t20i,xgboost,108,categorical__venue_id_a2a2eb9b,0.0012250404038769357,0.0012250339485765217
+t20i,xgboost,109,categorical__opposition_team_id_New Zealand,0.0012226966600446191,-0.00036337919080169843
+t20i,xgboost,110,categorical__venue_id_354f95b9,0.0011844953129738311,0.00029301120729289284
+t20i,xgboost,111,numeric__missingindicator_opposition_runs_mean_before,0.001120033352430687,0.000372504723617646
+t20i,xgboost,112,categorical__venue_id_ca92c7ab,0.0011097146138469365,-0.0010990926832222473
+t20i,xgboost,113,categorical__venue_id_4bacac99,0.0011022267793830186,-0.0003229604782308447
+t20i,xgboost,114,categorical__venue_id_674d6da8,0.001101631160343158,-0.001101631160343158
+t20i,xgboost,115,categorical__venue_id_3f003d1a,0.0010629745169574254,0.0010607119294259678
+t20i,xgboost,116,categorical__opposition_team_id_Spain,0.0010505906478029906,0.00012889633179525935
+t20i,xgboost,117,categorical__venue_id_fcb438b3,0.0009964300698218952,-0.0009945440088608521
+t20i,xgboost,118,categorical__opposition_team_id_Rwanda,0.000995999330444172,-0.00010116585316990006
+t20i,xgboost,119,categorical__opposition_team_id_Czech Republic,0.000979065102417814,-7.33307642978603e-05
+t20i,xgboost,120,categorical__venue_id_a167b335,0.0009457192499212296,0.0008135887402407526
+t20i,xgboost,121,numeric__missingindicator_venue_runs_mean_before,0.0009222280789393932,-0.00040899195373810947
+t20i,xgboost,122,categorical__venue_id_cba466b0,0.0009142346501396194,-0.00010432271454119952
+t20i,xgboost,123,"categorical__venue_name_Newlands, Cape Town",0.0009101762914505051,-0.0009100988294698176
+t20i,xgboost,124,categorical__opposition_team_id_Croatia,0.000891686132483978,0.0002486913799495058
+t20i,xgboost,125,categorical__venue_id_6802a4ed,0.0008778629052585453,0.0008778629052585453
+t20i,xgboost,126,categorical__venue_id_1ddfa01c,0.0008707602250829369,0.00083739031807313
+t20i,xgboost,127,categorical__venue_id_425055d2,0.0007774964050523901,0.00019193866660922984
+t20i,xgboost,128,"categorical__venue_name_Nassau County International Cricket Stadium, New York",0.0007422967574854173,0.0007420103287188701
+t20i,xgboost,129,numeric__missingindicator_runs_mean_last_5,0.0007218810851350685,-0.000618572063739689
+t20i,xgboost,130,categorical__venue_id_59af6dc1,0.0006997431209407047,1.100044998560483e-05
+t20i,xgboost,131,"categorical__venue_name_Providence Stadium, Guyana",0.0006955607292287282,0.0006955607292287282
+t20i,xgboost,132,categorical__opposition_team_id_Namibia,0.0006803778682542042,3.390647149863615e-05
+t20i,xgboost,133,"categorical__venue_name_Vassil Levski National Sports Academy, Sofia",0.0006578021037290912,-0.0006578021037290912
+t20i,xgboost,134,categorical__venue_id_f5913055,0.0006565163495777006,-0.0006565163495777006
+t20i,xgboost,135,categorical__opposition_team_id_Papua New Guinea,0.0006554905482134904,0.00013132154444458008
+t20i,xgboost,136,categorical__venue_id_dea6641b,0.0006377409945566294,0.0003377242034930128
+t20i,xgboost,137,categorical__opposition_team_id_Sri Lanka,0.0006217493331386488,-4.3723452808337505e-05
+t20i,xgboost,138,categorical__venue_id_7d0ce327,0.0005738744166204573,-0.0005738744166204573
+t20i,xgboost,139,categorical__venue_id_4e37a018,0.0005479388359570331,-0.0005479388359570331
+t20i,xgboost,140,"categorical__venue_name_National Stadium, Karachi",0.0005326722280484761,-0.0005301175669165317
+t20i,xgboost,141,categorical__venue_id_8d94c440,0.0005288084654398332,0.00014789215080662934
+t20i,xgboost,142,categorical__venue_id_aee522f9,0.0004747898254255344,-0.0004747426132106091
+t20i,xgboost,143,"categorical__venue_name_Tribhuvan University International Cricket Ground, Kirtipur",0.0004583395887212781,-0.0002625974903564018
+t20i,xgboost,144,categorical__opposition_team_id_Estonia,0.000436656542341005,-3.999050675036007e-05
+t20i,xgboost,145,"categorical__venue_name_Maple Leaf North-West Ground, King City",0.00043291601892664545,0.00043272510522830124
+t20i,xgboost,146,categorical__venue_id_5485390b,0.00042511552680700226,0.0004249439764890187
+t20i,xgboost,147,categorical__opposition_team_id_Saudi Arabia,0.0004172711734224689,-0.00016162778756550114
+t20i,xgboost,148,"categorical__venue_name_GMHBA Stadium, South Geelong, Victoria",0.0004152837155266297,0.0004152837155266297
+t20i,xgboost,149,"categorical__venue_name_Sir Vivian Richards Stadium, North Sound, Antigua",0.0004144419514465375,0.0004144419514465375
+t20i,xgboost,150,categorical__venue_id_a0891586,0.000408467270293578,-0.00022471664387788931
+t20i,xgboost,151,categorical__venue_name_Kensington Oval,0.00040648618453994264,0.0004058242956444497
+t20i,xgboost,152,categorical__venue_id_97ce693c,0.00038196555144594664,-0.0003800494966584018
+t20i,xgboost,153,categorical__venue_name_Harare Sports Club,0.00037199527556949986,-0.00013058577777301533
+t20i,xgboost,154,categorical__venue_id_6ab3b11e,0.0003715474457246611,-0.0003715474457246611
+t20i,xgboost,155,categorical__venue_id_ada144d6,0.00036675371924547616,0.00036675371924547616
+t20i,xgboost,156,categorical__venue_id_46d73339,0.0003649942856190549,-5.480623324261404e-05
+t20i,xgboost,157,"categorical__venue_name_Vidarbha Cricket Association Stadium, Jamtha, Nagpur",0.0003624560305724064,0.00010503217072143542
+t20i,xgboost,158,categorical__venue_id_0c1f648d,0.0003606082881794112,0.0003606082881794112
+t20i,xgboost,159,categorical__opposition_team_id_Argentina,0.00034582663663373464,8.391462217024036e-05
+t20i,xgboost,160,categorical__venue_id_9a0e6fdf,0.00034321529659010573,-0.00034321529659010573
+t20i,xgboost,161,categorical__opposition_team_id_Ireland,0.00034295698914878626,-0.00013276134228261012
+t20i,xgboost,162,categorical__opposition_team_id_United Arab Emirates,0.000334379388666094,-0.00019081739575164806
+t20i,xgboost,163,categorical__opposition_team_id_Australia,0.0003250359923493495,0.00021545538553478975
+t20i,xgboost,164,categorical__venue_id_0b786e7b,0.0003066349825596562,-0.0003066349825596562
+t20i,xgboost,165,categorical__venue_id_a656b2cd,0.0003009269556172216,-0.0003009269556172216
+t20i,xgboost,166,categorical__opposition_team_id_India,0.00029913525435891844,7.912567785886501e-05
+t20i,xgboost,167,categorical__opposition_team_id_Thailand,0.0002915987790822627,6.0536571519448586e-05
+t20i,xgboost,168,categorical__venue_id_9d8bd95b,0.00027612147807431814,-0.00027612147807431814
+t20i,xgboost,169,categorical__venue_id_586b8dfc,0.00026349659617561316,-0.0001388184632327314
+t20i,xgboost,170,"categorical__venue_name_Gaddafi Stadium, Lahore",0.0002624549540174174,-9.173087467251797e-05
+t20i,xgboost,171,categorical__venue_id_044780b6,0.00024099846794515116,-0.00024099846794515116
+t20i,xgboost,172,"categorical__venue_name_AMI Stadium, Christchurch",0.0002372383524968237,-0.0002288264029415822
+t20i,xgboost,173,numeric__missingindicator_career_average_before,0.00023158397188852148,5.4903062247325905e-05
+t20i,xgboost,174,categorical__venue_id_660368d7,0.00022675926350592293,-0.00022658303587850376
+t20i,xgboost,175,categorical__venue_id_34f4a4a5,0.0002264896444697701,-0.00022166591901917986
+t20i,xgboost,176,"categorical__venue_name_Ruaraka Sports Club Ground, Nairobi",0.00022585213516216373,-0.00022585213516216373
+t20i,xgboost,177,"categorical__venue_name_Grange Cricket Club Ground, Raeburn Place, Edinburgh",0.0002174734923465004,-0.0002174734923465004
+t20i,xgboost,178,categorical__venue_id_23d8819f,0.00021260987639088282,-0.00010465636498369085
+t20i,xgboost,179,categorical__venue_id_abca06f8,0.0002121717391083356,0.0002121717391083356
+t20i,xgboost,180,categorical__venue_id_d175a899,0.00020984517405680625,-0.00020984517405680625
+t20i,xgboost,181,"categorical__venue_name_Westpac Stadium, Wellington",0.0002091527282935337,-0.0002091527282935337
+t20i,xgboost,182,categorical__opposition_team_id_Vanuatu,0.000200163801829495,-1.9322341770582608e-05
+t20i,xgboost,183,"categorical__venue_name_Sky Stadium, Wellington",0.0001986657553024831,-0.0001986657553024831
+t20i,xgboost,184,categorical__venue_id_405a8927,0.0001854236256447309,-0.00018519856702160786
+t20i,xgboost,185,categorical__venue_id_c2d746b5,0.00017130689912500647,0.00015980613745007755
+t20i,xgboost,186,categorical__opposition_team_id_Indonesia,0.00016630789860945551,-2.709503429445973e-06
+t20i,xgboost,187,categorical__venue_id_5ea0ad95,0.00016264575897277403,-0.00016264575897277403
+t20i,xgboost,188,categorical__venue_id_c6e9ea3f,0.00016092412699878774,-0.00016092412699878774
+t20i,xgboost,189,categorical__venue_id_3b0e922b,0.00015811225865097972,-0.00015811225865097972
+t20i,xgboost,190,categorical__opposition_team_id_France,0.00014327425460486143,0.00013804047366849885
+t20i,xgboost,191,categorical__venue_name_Zhejiang University of Technology Cricket Field,0.0001299262944596397,-0.0001299262944596397
+t20i,xgboost,192,"categorical__venue_name_Beausejour Stadium, Gros Islet, St Lucia",0.00012818483370795076,-0.00012818483370795076
+t20i,xgboost,193,categorical__venue_id_27885932,0.0001210875380719237,-0.0001210875380719237
+t20i,xgboost,194,categorical__opposition_team_id_ICC World XI,0.00010714135316980091,-0.00010714135316980091
+t20i,xgboost,195,categorical__venue_id_63714fc3,0.00010374114796073506,-9.553826816454852e-05
+t20i,xgboost,196,"categorical__venue_name_Willowmoore Park, Benoni",9.117596667996743e-05,-9.117596667996743e-05
+t20i,xgboost,197,categorical__opposition_team_id_Malaysia,6.43782268465788e-05,5.856022365049935e-05
+t20i,xgboost,198,categorical__venue_name_La Manga Club Bottom Ground,6.110761421175087e-05,-6.110761421175087e-05
+t20i,xgboost,199,categorical__opposition_team_id_Greece,5.818994825675239e-05,-5.6350747014486836e-05
+t20i,xgboost,200,numeric__missingindicator_runs_variance_last_10,0.0,0.0
+t20i,xgboost,201,numeric__missingindicator_strike_rate_last_5,0.0,0.0
+t20i,xgboost,202,numeric__missingindicator_strike_rate_last_10,0.0,0.0
+t20i,xgboost,203,numeric__missingindicator_career_strike_rate_before,0.0,0.0
+t20i,xgboost,204,categorical__venue_name_The Oval,0.0,0.0
+t20i,xgboost,205,"categorical__venue_name_The Rose Bowl, Southampton",0.0,0.0
+t20i,xgboost,206,"categorical__venue_name_Tony Ireland Stadium, Townsville",0.0,0.0
+t20i,xgboost,207,categorical__venue_name_Trent Bridge,0.0,0.0
+t20i,xgboost,208,"categorical__venue_name_Wankhede Stadium, Mumbai",0.0,0.0
+t20i,xgboost,209,"categorical__venue_name_Warner Park, St Kitts",0.0,0.0
+t20i,xgboost,210,"categorical__venue_name_West End Park International Cricket Stadium, Doha",0.0,0.0
+t20i,xgboost,211,"categorical__venue_name_Achimota Senior Secondary School B Field, Accra",0.0,0.0
+t20i,xgboost,212,categorical__venue_name_Adelaide Oval,0.0,0.0
+t20i,xgboost,213,categorical__venue_name_Al Amerat Cricket Ground Oman Cricket (Ministry Turf 1),0.0,0.0
+t20i,xgboost,214,categorical__venue_name_Al Amerat Cricket Ground Oman Cricket (Ministry Turf 2),0.0,0.0
+t20i,xgboost,215,"categorical__venue_name_Amini Park, Port Moresby",0.0,0.0
+t20i,xgboost,216,"categorical__venue_name_Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam",0.0,0.0
+t20i,xgboost,217,"categorical__venue_name_Arnos Vale Ground, Kingstown",0.0,0.0
+t20i,xgboost,218,"categorical__venue_name_Barabati Stadium, Cuttack",0.0,0.0
+t20i,xgboost,219,"categorical__venue_name_Barsapara Cricket Stadium, Guwahati",0.0,0.0
+t20i,xgboost,220,"categorical__venue_name_Bay Oval, Mount Maunganui",0.0,0.0
+t20i,xgboost,221,categorical__venue_name_Bayer Uerdingen Cricket Ground,0.0,0.0
+t20i,xgboost,222,"categorical__venue_name_Belgrano Athletic Club Ground, Buenos Aires",0.0,0.0
+t20i,xgboost,223,"categorical__venue_name_Bellerive Oval, Hobart",0.0,0.0
+t20i,xgboost,224,"categorical__venue_name_Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow",0.0,0.0
+t20i,xgboost,225,"categorical__venue_name_Boland Park, Paarl",0.0,0.0
+t20i,xgboost,226,categorical__venue_id_d2a4ff70,0.0,0.0
+t20i,xgboost,227,categorical__venue_id_d2fdb0fb,0.0,0.0
+t20i,xgboost,228,categorical__venue_id_d9627581,0.0,0.0
+t20i,xgboost,229,categorical__venue_id_dddf4293,0.0,0.0
+t20i,xgboost,230,categorical__venue_id_deae8c56,0.0,0.0
+t20i,xgboost,231,categorical__venue_id_dff861a2,0.0,0.0
+t20i,xgboost,232,categorical__venue_id_e74170c2,0.0,0.0
+t20i,xgboost,233,categorical__venue_id_e8345861,0.0,0.0
+t20i,xgboost,234,categorical__venue_id_ed4e4230,0.0,0.0
+t20i,xgboost,235,categorical__venue_id_eeb3829d,0.0,0.0
+t20i,xgboost,236,categorical__venue_id_f2b98fd6,0.0,0.0
+t20i,xgboost,237,categorical__venue_id_f380dc0d,0.0,0.0
+t20i,xgboost,238,categorical__venue_id_f4fe4119,0.0,0.0
+t20i,xgboost,239,categorical__venue_id_f7d98265,0.0,0.0
+t20i,xgboost,240,"categorical__venue_name_ANZ Stadium, Sydney",0.0,0.0
+t20i,xgboost,241,"categorical__venue_name_Achimota Senior Secondary School A Field, Accra",0.0,0.0
+t20i,xgboost,242,"categorical__venue_name_Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",0.0,0.0
+t20i,xgboost,243,"categorical__venue_name_Desert Springs Cricket Ground, Almeria",0.0,0.0
+t20i,xgboost,244,"categorical__venue_name_Diamond Oval, Kimberley",0.0,0.0
+t20i,xgboost,245,categorical__venue_name_Dreux Sport Cricket Club,0.0,0.0
+t20i,xgboost,246,categorical__venue_id_b85aecf4,0.0,0.0
+t20i,xgboost,247,categorical__venue_id_b97da5c8,0.0,0.0
+t20i,xgboost,248,categorical__venue_id_ba1305a8,0.0,0.0
+t20i,xgboost,249,categorical__venue_id_c132f7e3,0.0,0.0
+t20i,xgboost,250,categorical__venue_id_c3e37c1f,0.0,0.0
+t20i,xgboost,251,categorical__venue_id_c4f77dc5,0.0,0.0
+t20i,xgboost,252,categorical__venue_id_c8d6aa78,0.0,0.0
+t20i,xgboost,253,categorical__venue_id_caa8e206,0.0,0.0
+t20i,xgboost,254,categorical__venue_id_cc221190,0.0,0.0
+t20i,xgboost,255,categorical__venue_id_cc5717a5,0.0,0.0
+t20i,xgboost,256,categorical__venue_id_cc767911,0.0,0.0
+t20i,xgboost,257,categorical__venue_id_d0c6b84d,0.0,0.0
+t20i,xgboost,258,categorical__venue_id_b4715b8e,0.0,0.0
+t20i,xgboost,259,categorical__venue_id_b5eabfb5,0.0,0.0
+t20i,xgboost,260,categorical__venue_id_b6c32272,0.0,0.0
+t20i,xgboost,261,categorical__venue_id_b7eee9e3,0.0,0.0
+t20i,xgboost,262,"categorical__venue_name_Brabourne Stadium, Mumbai",0.0,0.0
+t20i,xgboost,263,"categorical__venue_name_Bready Cricket Club, Magheramason",0.0,0.0
+t20i,xgboost,264,"categorical__venue_name_Brian Lara Stadium, Tarouba, Trinidad",0.0,0.0
+t20i,xgboost,265,categorical__venue_name_Brisbane Cricket Ground,0.0,0.0
+t20i,xgboost,266,"categorical__venue_name_Buffalo Park, East London",0.0,0.0
+t20i,xgboost,267,categorical__venue_name_Bulawayo Athletic Club,0.0,0.0
+t20i,xgboost,268,"categorical__venue_name_Central Broward Regional Park Stadium Turf Ground, Lauderhill",0.0,0.0
+t20i,xgboost,269,"categorical__venue_name_Civil Service Cricket Club, Stormont, Belfast",0.0,0.0
+t20i,xgboost,270,"categorical__venue_name_Clontarf Cricket Club Ground, Dublin",0.0,0.0
+t20i,xgboost,271,"categorical__venue_name_College Field, St Peter Port",0.0,0.0
+t20i,xgboost,272,"categorical__venue_name_Coolidge Cricket Ground, Antigua",0.0,0.0
+t20i,xgboost,273,"categorical__venue_name_County Ground, Bristol",0.0,0.0
+t20i,xgboost,274,categorical__venue_name_Entebbe Cricket Oval,0.0,0.0
+t20i,xgboost,275,"categorical__venue_name_Europa Sports Complex, Gibraltar",0.0,0.0
+t20i,xgboost,276,"categorical__venue_name_Faleata Oval No 2, Apia",0.0,0.0
+t20i,xgboost,277,"categorical__venue_name_Feroz Shah Kotla, Delhi",0.0,0.0
+t20i,xgboost,278,"categorical__venue_name_GB Oval, Szodliget",0.0,0.0
+t20i,xgboost,279,categorical__venue_name_Gahanga International Cricket Stadium,0.0,0.0
+t20i,xgboost,280,categorical__venue_name_Gelephu International Cricket Ground,0.0,0.0
+t20i,xgboost,281,"categorical__venue_name_Goldenacre, Edinburgh",0.0,0.0
+t20i,xgboost,282,"categorical__venue_name_Grand Prairie Stadium, Dallas",0.0,0.0
+t20i,xgboost,283,categorical__venue_id_a51b401a,0.0,0.0
+t20i,xgboost,284,categorical__venue_id_a682fc55,0.0,0.0
+t20i,xgboost,285,categorical__venue_id_aa30d19d,0.0,0.0
+t20i,xgboost,286,categorical__venue_id_aeb7f2e0,0.0,0.0
+t20i,xgboost,287,categorical__venue_id_afb9268b,0.0,0.0
+t20i,xgboost,288,categorical__venue_id_afed0e37,0.0,0.0
+t20i,xgboost,289,categorical__venue_id_b3914591,0.0,0.0
+t20i,xgboost,290,categorical__venue_id_8d1d7db9,0.0,0.0
+t20i,xgboost,291,categorical__venue_id_8e7cb417,0.0,0.0
+t20i,xgboost,292,categorical__venue_id_99d3ce22,0.0,0.0
+t20i,xgboost,293,categorical__venue_id_9a7cfff8,0.0,0.0
+t20i,xgboost,294,categorical__venue_id_9bc15c48,0.0,0.0
+t20i,xgboost,295,categorical__venue_id_9dd68e5f,0.0,0.0
+t20i,xgboost,296,categorical__venue_id_9eecb9ce,0.0,0.0
+t20i,xgboost,297,categorical__venue_id_9efd3a92,0.0,0.0
+t20i,xgboost,298,categorical__venue_id_9f610f1e,0.0,0.0
+t20i,xgboost,299,categorical__venue_id_a1af6c3f,0.0,0.0
+t20i,xgboost,300,categorical__venue_id_a44b2e74,0.0,0.0
+t20i,xgboost,301,categorical__venue_id_a5199fe6,0.0,0.0
+t20i,xgboost,302,categorical__venue_name_Dubai International Cricket Stadium,0.0,0.0
+t20i,xgboost,303,"categorical__venue_name_Eden Gardens, Kolkata",0.0,0.0
+t20i,xgboost,304,"categorical__venue_name_Eden Park, Auckland",0.0,0.0
+t20i,xgboost,305,categorical__venue_name_Edgbaston,0.0,0.0
+t20i,xgboost,306,"categorical__venue_name_Indian Association Ground, Singapore",0.0,0.0
+t20i,xgboost,307,categorical__venue_id_6cbe6b49,0.0,0.0
+t20i,xgboost,308,categorical__venue_id_6e5b41b7,0.0,0.0
+t20i,xgboost,309,categorical__venue_id_6f9052c3,0.0,0.0
+t20i,xgboost,310,categorical__venue_id_7152cefb,0.0,0.0
+t20i,xgboost,311,categorical__venue_id_72923025,0.0,0.0
+t20i,xgboost,312,categorical__venue_id_741a8499,0.0,0.0
+t20i,xgboost,313,categorical__venue_id_7514f831,0.0,0.0
+t20i,xgboost,314,categorical__venue_id_781303a2,0.0,0.0
+t20i,xgboost,315,categorical__venue_id_783a2b83,0.0,0.0
+t20i,xgboost,316,categorical__venue_id_7e0fa9a4,0.0,0.0
+t20i,xgboost,317,categorical__venue_id_80fc5774,0.0,0.0
+t20i,xgboost,318,categorical__venue_id_81137e75,0.0,0.0
+t20i,xgboost,319,categorical__venue_id_8357eaa5,0.0,0.0
+t20i,xgboost,320,categorical__venue_id_8783ce1a,0.0,0.0
+t20i,xgboost,321,categorical__venue_id_89068030,0.0,0.0
+t20i,xgboost,322,categorical__venue_id_6aeca24b,0.0,0.0
+t20i,xgboost,323,categorical__venue_id_6b2f7c19,0.0,0.0
+t20i,xgboost,324,"categorical__venue_name_Green Park, Kanpur",0.0,0.0
+t20i,xgboost,325,"categorical__venue_name_Greenfield International Stadium, Thiruvananthapuram",0.0,0.0
+t20i,xgboost,326,"categorical__venue_name_Guernsey Rovers Athletic Club Ground, Port Soif",0.0,0.0
+t20i,xgboost,327,"categorical__venue_name_Gymkhana Club Ground, Dar-es-Salaam",0.0,0.0
+t20i,xgboost,328,"categorical__venue_name_Gymkhana Club Ground, Nairobi",0.0,0.0
+t20i,xgboost,329,"categorical__venue_name_Hagley Oval, Christchurch",0.0,0.0
+t20i,xgboost,330,"categorical__venue_name_Happy Valley Ground, Episkopi",0.0,0.0
+t20i,xgboost,331,"categorical__venue_name_Hazelaarweg, Rotterdam",0.0,0.0
+t20i,xgboost,332,categorical__venue_name_Headingley,0.0,0.0
+t20i,xgboost,333,"categorical__venue_name_Himachal Pradesh Cricket Association Stadium, Dharamsala",0.0,0.0
+t20i,xgboost,334,"categorical__venue_name_Holkar Cricket Stadium, Indore",0.0,0.0
+t20i,xgboost,335,"categorical__venue_name_Hurlingham Club Ground, Buenos Aires",0.0,0.0
+t20i,xgboost,336,"categorical__venue_name_ICC Academy Ground No 2, Dubai",0.0,0.0
+t20i,xgboost,337,"categorical__venue_name_ICC Academy, Dubai",0.0,0.0
+t20i,xgboost,338,categorical__venue_name_Kerava National Cricket Ground,0.0,0.0
+t20i,xgboost,339,"categorical__venue_name_Khan Shaheb Osman Ali Stadium, Fatullah",0.0,0.0
+t20i,xgboost,340,"categorical__venue_name_King George V Sports Ground, Castel",0.0,0.0
+t20i,xgboost,341,"categorical__venue_name_Kingsmead, Durban",0.0,0.0
+t20i,xgboost,342,"categorical__venue_name_Kinrara Academy Oval, Kuala Lumpur",0.0,0.0
+t20i,xgboost,343,"categorical__venue_name_Kyambogo Cricket Oval, Kampala",0.0,0.0
+t20i,xgboost,344,categorical__venue_name_La Manga Club Top Ground,0.0,0.0
+t20i,xgboost,345,"categorical__venue_name_Lisicji Jarak Cricket Ground, Belgrade",0.0,0.0
+t20i,xgboost,346,categorical__venue_name_Lord's,0.0,0.0
+t20i,xgboost,347,"categorical__venue_name_Los Reyes Polo Club, Alajuela",0.0,0.0
+t20i,xgboost,348,"categorical__venue_name_Lugogo Cricket Oval, Kampala",0.0,0.0
+t20i,xgboost,349,categorical__venue_id_672f066b,0.0,0.0
+t20i,xgboost,350,categorical__venue_id_67e29339,0.0,0.0
+t20i,xgboost,351,categorical__venue_id_6a2a3465,0.0,0.0
+t20i,xgboost,352,categorical__venue_id_3fe8d9bf,0.0,0.0
+t20i,xgboost,353,categorical__venue_id_4003ef9a,0.0,0.0
+t20i,xgboost,354,categorical__venue_id_40ba2a7e,0.0,0.0
+t20i,xgboost,355,categorical__venue_id_42fac2bc,0.0,0.0
+t20i,xgboost,356,categorical__venue_id_4414dcff,0.0,0.0
+t20i,xgboost,357,categorical__venue_id_441641a6,0.0,0.0
+t20i,xgboost,358,categorical__venue_id_4af8b62f,0.0,0.0
+t20i,xgboost,359,categorical__venue_id_54faa0f3,0.0,0.0
+t20i,xgboost,360,categorical__venue_id_55e73e73,0.0,0.0
+t20i,xgboost,361,categorical__venue_id_58512cad,0.0,0.0
+t20i,xgboost,362,categorical__venue_id_5a985b66,0.0,0.0
+t20i,xgboost,363,categorical__venue_id_5c006b8f,0.0,0.0
+t20i,xgboost,364,categorical__venue_id_5d785c7e,0.0,0.0
+t20i,xgboost,365,"categorical__venue_name_Integrated Polytechnic Regional Centre, Kigali",0.0,0.0
+t20i,xgboost,366,"categorical__venue_name_JSCA International Stadium Complex, Ranchi",0.0,0.0
+t20i,xgboost,367,categorical__venue_name_Jinja Cricket Ground,0.0,0.0
+t20i,xgboost,368,"categorical__venue_name_Mladost Cricket Ground, Zagreb",0.0,0.0
+t20i,xgboost,369,categorical__venue_id_1fdf4def,0.0,0.0
+t20i,xgboost,370,categorical__venue_id_241ce892,0.0,0.0
+t20i,xgboost,371,categorical__venue_id_2474c719,0.0,0.0
+t20i,xgboost,372,categorical__venue_id_25b64fb5,0.0,0.0
+t20i,xgboost,373,numeric__missingindicator_prior_runs_last_innings,0.0,0.0
+t20i,xgboost,374,categorical__venue_id_291a7a33,0.0,0.0
+t20i,xgboost,375,categorical__venue_id_2a20f4bc,0.0,0.0
+t20i,xgboost,376,categorical__venue_id_2c7e2200,0.0,0.0
+t20i,xgboost,377,categorical__venue_id_2fa1bb17,0.0,0.0
+t20i,xgboost,378,categorical__venue_id_3198489d,0.0,0.0
+t20i,xgboost,379,categorical__venue_id_351ac0b1,0.0,0.0
+t20i,xgboost,380,categorical__venue_id_35d10c8a,0.0,0.0
+t20i,xgboost,381,categorical__venue_id_36c9939a,0.0,0.0
+t20i,xgboost,382,categorical__venue_id_394fe4d6,0.0,0.0
+t20i,xgboost,383,categorical__venue_id_3e6561e3,0.0,0.0
+t20i,xgboost,384,categorical__venue_id_163af78d,0.0,0.0
+t20i,xgboost,385,categorical__venue_id_189d0732,0.0,0.0
+t20i,xgboost,386,categorical__venue_id_1b07faf3,0.0,0.0
+t20i,xgboost,387,categorical__venue_id_1dc9ff53,0.0,0.0
+t20i,xgboost,388,"categorical__venue_name_M Chinnaswamy Stadium, Bangalore",0.0,0.0
+t20i,xgboost,389,"categorical__venue_name_M Chinnaswamy Stadium, Bengaluru",0.0,0.0
+t20i,xgboost,390,"categorical__venue_name_Maharashtra Cricket Association Stadium, Pune",0.0,0.0
+t20i,xgboost,391,"categorical__venue_name_Mahinda Rajapaksa International Cricket Stadium, Sooriyawewa, Hambantota",0.0,0.0
+t20i,xgboost,392,"categorical__venue_name_Malahide Cricket Ground, Dublin",0.0,0.0
+t20i,xgboost,393,"categorical__venue_name_Mangaung Oval, Bloemfontein",0.0,0.0
+t20i,xgboost,394,"categorical__venue_name_Manuka Oval, Canberra",0.0,0.0
+t20i,xgboost,395,"categorical__venue_name_McLean Park, Napier",0.0,0.0
+t20i,xgboost,396,"categorical__venue_name_Meersen, Gent",0.0,0.0
+t20i,xgboost,397,categorical__venue_name_Melbourne Cricket Ground,0.0,0.0
+t20i,xgboost,398,"categorical__venue_name_Metricon Stadium, Carrara",0.0,0.0
+t20i,xgboost,399,"categorical__venue_name_Mission Road Ground, Mong Kok, Hong Kong",0.0,0.0
+t20i,xgboost,400,"categorical__venue_name_Narendra Modi Stadium, Ahmedabad",0.0,0.0
+t20i,xgboost,401,"categorical__venue_name_National Cricket Stadium, St George's, Grenada",0.0,0.0
+t20i,xgboost,402,"categorical__venue_name_National Stadium, Hamilton",0.0,0.0
+t20i,xgboost,403,"categorical__venue_name_Nigeria Cricket Federation Oval 1, Abuja",0.0,0.0
+t20i,xgboost,404,"categorical__venue_name_Nigeria Cricket Federation Oval 2, Abuja",0.0,0.0
+t20i,xgboost,405,categorical__venue_name_Old Trafford,0.0,0.0
+t20i,xgboost,406,"categorical__venue_name_P Saravanamuttu Stadium, Colombo",0.0,0.0
+t20i,xgboost,407,categorical__venue_name_Pallekele International Cricket Stadium,0.0,0.0
+t20i,xgboost,408,categorical__venue_name_Perth Stadium,0.0,0.0
+t20i,xgboost,409,categorical__venue_id_0ca53d3b,0.0,0.0
+t20i,xgboost,410,categorical__venue_id_0d32af46,0.0,0.0
+t20i,xgboost,411,categorical__venue_id_0fe8f9ef,0.0,0.0
+t20i,xgboost,412,categorical__venue_id_132928e2,0.0,0.0
+t20i,xgboost,413,categorical__venue_id_13328e0d,0.0,0.0
+t20i,xgboost,414,categorical__venue_id_1361477c,0.0,0.0
+t20i,xgboost,415,categorical__venue_id_146a8a08,0.0,0.0
+t20i,xgboost,416,categorical__opposition_team_id_Suriname,0.0,0.0
+t20i,xgboost,417,categorical__opposition_team_id_Swaziland,0.0,0.0
+t20i,xgboost,418,categorical__opposition_team_id_Sweden,0.0,0.0
+t20i,xgboost,419,categorical__opposition_team_id_Switzerland,0.0,0.0
+t20i,xgboost,420,categorical__opposition_team_id_Turkey,0.0,0.0
+t20i,xgboost,421,categorical__opposition_team_id_United States of America,0.0,0.0
+t20i,xgboost,422,categorical__venue_id_01de6f86,0.0,0.0
+t20i,xgboost,423,categorical__venue_id_024d9dc3,0.0,0.0
+t20i,xgboost,424,categorical__venue_id_0443d94f,0.0,0.0
+t20i,xgboost,425,categorical__venue_id_044842ae,0.0,0.0
+t20i,xgboost,426,categorical__venue_id_05ceed33,0.0,0.0
+t20i,xgboost,427,categorical__venue_id_095126d9,0.0,0.0
+t20i,xgboost,428,"categorical__venue_name_Moara Vlasiei Cricket Ground, Ilfov County",0.0,0.0
+t20i,xgboost,429,categorical__venue_name_Mombasa Sports Club Ground,0.0,0.0
+t20i,xgboost,430,"categorical__venue_name_Moses Mabhida Stadium, Durban",0.0,0.0
+t20i,xgboost,431,categorical__venue_name_Mulpani Cricket Ground,0.0,0.0
+t20i,xgboost,432,"categorical__venue_name_Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh",0.0,0.0
+t20i,xgboost,433,"categorical__venue_name_Punjab Cricket Association Stadium, Mohali, Chandigarh",0.0,0.0
+t20i,xgboost,434,"categorical__venue_name_Queen's Park Oval, Port of Spain, Trinidad",0.0,0.0
+t20i,xgboost,435,"categorical__venue_name_Queens Sports Club, Bulawayo",0.0,0.0
+t20i,xgboost,436,categorical__venue_name_Queenstown Events Centre,0.0,0.0
+t20i,xgboost,437,"categorical__venue_name_R Premadasa Stadium, Colombo",0.0,0.0
+t20i,xgboost,438,"categorical__venue_name_Rajiv Gandhi International Stadium, Uppal",0.0,0.0
+t20i,xgboost,439,categorical__venue_name_Rangiri Dambulla International Stadium,0.0,0.0
+t20i,xgboost,440,categorical__venue_name_Rawalpindi Cricket Stadium,0.0,0.0
+t20i,xgboost,441,"categorical__venue_name_Riverside Ground, Chester-le-Street",0.0,0.0
+t20i,xgboost,442,categorical__venue_name_Roma Cricket Ground,0.0,0.0
+t20i,xgboost,443,"categorical__venue_name_Royal Brussels Cricket Club Ground, Waterloo",0.0,0.0
+t20i,xgboost,444,categorical__opposition_team_id_Sierra Leone,0.0,0.0
+t20i,xgboost,445,categorical__opposition_team_id_Slovenia,0.0,0.0
+t20i,xgboost,446,categorical__opposition_team_id_South Africa,0.0,0.0
+t20i,xgboost,447,categorical__opposition_team_id_St Helena,0.0,0.0
+t20i,xgboost,448,categorical__opposition_team_id_Kenya,0.0,0.0
+t20i,xgboost,449,categorical__opposition_team_id_Kuwait,0.0,0.0
+t20i,xgboost,450,categorical__opposition_team_id_Lesotho,0.0,0.0
+t20i,xgboost,451,categorical__opposition_team_id_Malawi,0.0,0.0
+t20i,xgboost,452,numeric__missingindicator_runs_mean_last_10,0.0,0.0
+t20i,xgboost,453,categorical__opposition_team_id_Mali,0.0,0.0
+t20i,xgboost,454,categorical__opposition_team_id_Mexico,0.0,0.0
+t20i,xgboost,455,categorical__opposition_team_id_Mozambique,0.0,0.0
+t20i,xgboost,456,categorical__opposition_team_id_Netherlands,0.0,0.0
+t20i,xgboost,457,categorical__opposition_team_id_Norway,0.0,0.0
+t20i,xgboost,458,categorical__opposition_team_id_Oman,0.0,0.0
+t20i,xgboost,459,categorical__opposition_team_id_Qatar,0.0,0.0
+t20i,xgboost,460,categorical__opposition_team_id_Romania,0.0,0.0
+t20i,xgboost,461,categorical__opposition_team_id_Samoa,0.0,0.0
+t20i,xgboost,462,"categorical__venue_name_Pierre Werner Cricket Ground, Walferdange",0.0,0.0
+t20i,xgboost,463,"categorical__venue_name_Prairie View Cricket Complex, Houston",0.0,0.0
+t20i,xgboost,464,categorical__opposition_team_id_Israel,0.0,0.0
+t20i,xgboost,465,categorical__opposition_team_id_Italy,0.0,0.0
+t20i,xgboost,466,categorical__venue_name_Sabina Park,0.0,0.0
+t20i,xgboost,467,categorical__venue_name_Sano International Cricket Ground,0.0,0.0
+t20i,xgboost,468,categorical__venue_name_Santarem Cricket Ground,0.0,0.0
+t20i,xgboost,469,categorical__venue_name_Sao Fernando Polo and Cricket Club,0.0,0.0
+t20i,xgboost,470,"categorical__venue_name_Sardar Patel Stadium, Motera, Ahmedabad",0.0,0.0
+t20i,xgboost,471,"categorical__venue_name_Saurashtra Cricket Association Stadium, Rajkot",0.0,0.0
+t20i,xgboost,472,"categorical__venue_name_Sawai Mansingh Stadium, Jaipur",0.0,0.0
+t20i,xgboost,473,"categorical__venue_name_Saxton Oval, Nelson",0.0,0.0
+t20i,xgboost,474,"categorical__venue_name_Selangor Turf Club, Kuala Lumpur",0.0,0.0
+t20i,xgboost,475,"categorical__venue_name_Senwes Park, Potchefstroom",0.0,0.0
+t20i,xgboost,476,"categorical__venue_name_Shaheed Veer Narayan Singh International Stadium, Raipur",0.0,0.0
+t20i,xgboost,477,categorical__venue_name_Sharjah Cricket Stadium,0.0,0.0
+t20i,xgboost,478,"categorical__venue_name_Sheikh Abu Naser Stadium, Khulna",0.0,0.0
+t20i,xgboost,479,"categorical__venue_name_Sheikh Zayed Stadium Nursery 1, Abu Dhabi",0.0,0.0
+t20i,xgboost,480,"categorical__venue_name_St Albans Club, Buenos Aires",0.0,0.0
+t20i,xgboost,481,"categorical__venue_name_St George's College Ground, Buenos Aires",0.0,0.0
+t20i,xgboost,482,categorical__opposition_team_id_Cook Islands,0.0,0.0
+t20i,xgboost,483,categorical__opposition_team_id_Costa Rica,0.0,0.0
+t20i,xgboost,484,categorical__opposition_team_id_Cyprus,0.0,0.0
+t20i,xgboost,485,categorical__opposition_team_id_Denmark,0.0,0.0
+t20i,xgboost,486,categorical__opposition_team_id_Eswatini,0.0,0.0
+t20i,xgboost,487,categorical__opposition_team_id_Fiji,0.0,0.0
+t20i,xgboost,488,categorical__opposition_team_id_Germany,0.0,0.0
+t20i,xgboost,489,numeric__missingindicator_runs_stddev_last_5,0.0,0.0
+t20i,xgboost,490,categorical__opposition_team_id_Guernsey,0.0,0.0
+t20i,xgboost,491,categorical__opposition_team_id_Hong Kong,0.0,0.0
+t20i,xgboost,492,categorical__opposition_team_id_Hungary,0.0,0.0
+t20i,xgboost,493,numeric__missingindicator_runs_variance_last_5,0.0,0.0
+t20i,xgboost,494,categorical__opposition_team_id_Iran,0.0,0.0
+t20i,xgboost,495,categorical__opposition_team_id_Isle of Man,0.0,0.0
+t20i,xgboost,496,categorical__opposition_team_id_Cameroon,0.0,0.0
+t20i,xgboost,497,categorical__opposition_team_id_Canada,0.0,0.0
+t20i,xgboost,498,categorical__opposition_team_id_Cayman Islands,0.0,0.0
+t20i,xgboost,499,categorical__opposition_team_id_Chile,0.0,0.0
+t20i,xgboost,500,"categorical__venue_name_Sheikh Zayed Stadium Nursery 2, Abu Dhabi",0.0,0.0
+t20i,xgboost,501,"categorical__venue_name_Sheikh Zayed Stadium, Abu Dhabi",0.0,0.0
+t20i,xgboost,502,"categorical__venue_name_Shere Bangla National Stadium, Mirpur",0.0,0.0
+t20i,xgboost,503,"categorical__venue_name_Shrimant Madhavrao Scindia Cricket Stadium, Gwalior",0.0,0.0
+t20i,xgboost,504,"categorical__venue_name_Sikh Union Club Ground, Nairobi",0.0,0.0
+t20i,xgboost,505,"categorical__venue_name_Simar Cricket Ground, Rome",0.0,0.0
+t20i,xgboost,506,"categorical__venue_name_Simonds Stadium, South Geelong, Victoria",0.0,0.0
+t20i,xgboost,507,"categorical__venue_name_Solvangs Park, Glostrup",0.0,0.0
+t20i,xgboost,508,"categorical__venue_name_Sophia Gardens, Cardiff",0.0,0.0
+t20i,xgboost,509,"categorical__venue_name_Sportpark Het Schootsveld, Deventer",0.0,0.0
+t20i,xgboost,510,"categorical__venue_name_Sportpark Maarschalkerweerd, Utrecht",0.0,0.0
+t20i,xgboost,511,"categorical__venue_name_Sportpark Westvliet, The Hague",0.0,0.0
+t20i,xgboost,512,"categorical__venue_name_St George's Park, Port Elizabeth",0.0,0.0
+t20i,xgboost,513,"categorical__venue_name_Subrata Roy Sahara Stadium, Pune",0.0,0.0
+t20i,xgboost,514,"categorical__venue_name_Svanholm Park, Brondby",0.0,0.0
+t20i,xgboost,515,categorical__venue_name_Sydney Cricket Ground,0.0,0.0
+t20i,xgboost,516,"categorical__venue_name_TCA Oval, Blantyre",0.0,0.0
+t20i,xgboost,517,"categorical__venue_name_Terdthai Cricket Ground, Bangkok",0.0,0.0
+t20i,xgboost,518,"categorical__venue_name_The County Ground, Taunton",0.0,0.0
+t20i,xgboost,519,"categorical__venue_name_WACA, Perth",0.0,0.0
+t20i,xgboost,520,categorical__opposition_team_id_Bahamas,0.0,0.0
+t20i,xgboost,521,categorical__opposition_team_id_Bahrain,0.0,0.0
+t20i,xgboost,522,categorical__opposition_team_id_Belgium,0.0,0.0
+t20i,xgboost,523,categorical__opposition_team_id_Belize,0.0,0.0
+t20i,xgboost,524,categorical__opposition_team_id_Bermuda,0.0,0.0
+t20i,xgboost,525,categorical__opposition_team_id_Botswana,0.0,0.0
+t20i,xgboost,526,categorical__opposition_team_id_Brazil,0.0,0.0
+t20i,xgboost,527,categorical__opposition_team_id_Cambodia,0.0,0.0
+t20i,xgboost,528,"categorical__venue_name_Zahur Ahmed Chowdhury Stadium, Chittagong",0.0,0.0
+t20i,xgboost,529,"categorical__venue_name_Zahur Ahmed Chowdhury Stadium, Chattogram",0.0,0.0
+t20i,xgboost,530,"categorical__venue_name_Windsor Park, Roseau",0.0,0.0
+t20i,xgboost,531,numeric__missingindicator_runs_stddev_last_10,0.0,0.0
+t20i,xgboost,532,"categorical__venue_name_White Hill Field, Sandys Parish",0.0,0.0
+t20i,xgboost,533,"categorical__venue_name_Udayana Cricket Ground, Bali",0.0,0.0
+t20i,xgboost,534,"categorical__venue_name_United Cricket Club Ground, Windhoek",0.0,0.0
+t20i,xgboost,535,"categorical__venue_name_University Oval, Dunedin",0.0,0.0
+t20i,xgboost,536,categorical__venue_name_University of Dar-es-Salaam Ground 1,0.0,0.0
+t20i,xgboost,537,categorical__venue_name_University of Doha for Science and Technology,0.0,0.0
+t20i,xgboost,538,categorical__venue_name_University of Lagos Cricket Oval,0.0,0.0
+t20i,xgboost,539,"categorical__venue_name_VRA Ground, Amstelveen",0.0,0.0
+t20i,xgboost,540,categorical__venue_name_Vanuatu Cricket Ground,0.0,0.0
+t20i,xgboost,541,"categorical__venue_name_Wanderers Cricket Ground, Windhoek",0.0,0.0
+t20i,xgboost,542,numeric__missingindicator_days_since_previous_same_format_innings,0.0,0.0
+t20i,xgboost,543,"categorical__venue_name_St George's Park, Gqeberha",0.0,0.0

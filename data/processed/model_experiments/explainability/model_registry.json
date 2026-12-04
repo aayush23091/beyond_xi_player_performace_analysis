@@ -1,0 +1,209 @@
+{
+  "feature_schema_sha256": "bdabd277b20d246f1b9689d4a9bf17039ee19b9f7eb92c95758657b89ef73dca",
+  "feature_schema_version": "prediction_features.v1",
+  "limitations": [
+    "Models predict recorded observed batter runs; source data cannot verify full-innings opportunity or censoring.",
+    "Models do not use player IDs and have no explicit player-specific embedding/profile.",
+    "SHAP attributions describe fitted-model associations and are not causal effects.",
+    "Performance is evaluated on one saved chronological test partition; subgroup results are descriptive and not paired significance tests.",
+    "Same-date source match ordering has no precise within-day timestamp."
+  ],
+  "registry_version": 1,
+  "selected_models": {
+    "odi": {
+      "artifact": "data/processed/model_experiments/ml_models/odi/artifacts/random_forest.joblib",
+      "artifact_sha256": "c28381931fb2b26eb2804bdaea0bdd0e6c242ab3a7569cc06543b2b135eac917",
+      "configuration": "data/processed/model_experiments/ml_models/odi/artifacts/random_forest_configuration.json",
+      "evaluation": {
+        "mae": 19.168082528507675,
+        "observations": 7164,
+        "prediction_coverage_pct": 100.0,
+        "r2": 0.11703564890431417,
+        "rmse": 26.42359678265411,
+        "rolling10_coverage_pct": 71.52428810720268,
+        "rolling10_paired_mae_improvement_pct": 2.382779245309579,
+        "rolling10_paired_observations": 5124,
+        "rolling10_paired_r2_difference": 0.053883520900376736,
+        "rolling10_paired_rmse_improvement_pct": 2.9090885728664615,
+        "shap_max_abs_additivity_residual": 7.105427357601002e-14,
+        "test_period": {
+          "end": "2026-12-01",
+          "start": "2023-08-31"
+        }
+      },
+      "feature_schema_version": "prediction_features.v1",
+      "known_limitations": [
+        "Models predict recorded observed batter runs; source data cannot verify full-innings opportunity or censoring.",
+        "Models do not use player IDs and have no explicit player-specific embedding/profile.",
+        "SHAP attributions describe fitted-model associations and are not causal effects.",
+        "Performance is evaluated on one saved chronological test partition; subgroup results are descriptive and not paired significance tests.",
+        "Same-date source match ordering has no precise within-day timestamp."
+      ],
+      "model_type": "sklearn.ensemble.RandomForestRegressor",
+      "model_version": "2026-12-04",
+      "preprocessing_artifact": "data/processed/model_experiments/ml_models/odi/artifacts/preprocessor.joblib",
+      "raw_predictor_columns": [
+        "innings_number",
+        "opposition_team_id",
+        "venue_id",
+        "venue_name",
+        "prior_format_innings",
+        "prior_format_runs",
+        "prior_format_outs",
+        "prior_format_balls_faced",
+        "prior_runs_last_innings",
+        "runs_mean_last_5",
+        "runs_mean_last_10",
+        "runs_stddev_last_5",
+        "runs_variance_last_5",
+        "runs_stddev_last_10",
+        "runs_variance_last_10",
+        "strike_rate_last_5",
+        "strike_rate_last_10",
+        "career_average_before",
+        "career_strike_rate_before",
+        "opposition_innings_before",
+        "opposition_runs_mean_before",
+        "venue_innings_before",
+        "venue_runs_mean_before",
+        "days_since_previous_same_format_innings"
+      ],
+      "training_period": {
+        "end": "2019-08-14",
+        "matches": 1838,
+        "start": "2002-06-27"
+      },
+      "transformed_feature_count": 359
+    },
+    "t20i": {
+      "artifact": "data/processed/model_experiments/ml_models/t20i/artifacts/xgboost.joblib",
+      "artifact_sha256": "6ff3e5c13c53f3902f310e0aae3766ef08aaa28ae739948485fe0ad4f6ec019b",
+      "configuration": "data/processed/model_experiments/ml_models/t20i/artifacts/xgboost_configuration.json",
+      "evaluation": {
+        "mae": 12.750287787644695,
+        "observations": 8959,
+        "prediction_coverage_pct": 100.0,
+        "r2": 0.13497088185387096,
+        "rmse": 17.86645417717542,
+        "rolling10_coverage_pct": 64.60542471257953,
+        "rolling10_paired_mae_improvement_pct": 0.7695242057311428,
+        "rolling10_paired_observations": 5788,
+        "rolling10_paired_r2_difference": 0.05428183373941653,
+        "rolling10_paired_rmse_improvement_pct": 2.948677764070968,
+        "shap_max_abs_additivity_residual": 2.453992965456564e-05,
+        "test_period": {
+          "end": "2026-12-02",
+          "start": "2026-01-07"
+        }
+      },
+      "feature_schema_version": "prediction_features.v1",
+      "known_limitations": [
+        "Models predict recorded observed batter runs; source data cannot verify full-innings opportunity or censoring.",
+        "Models do not use player IDs and have no explicit player-specific embedding/profile.",
+        "SHAP attributions describe fitted-model associations and are not causal effects.",
+        "Performance is evaluated on one saved chronological test partition; subgroup results are descriptive and not paired significance tests.",
+        "Same-date source match ordering has no precise within-day timestamp."
+      ],
+      "model_type": "xgboost.XGBRegressor",
+      "model_version": "2026-12-04",
+      "preprocessing_artifact": "data/processed/model_experiments/ml_models/t20i/artifacts/preprocessor.joblib",
+      "raw_predictor_columns": [
+        "innings_number",
+        "opposition_team_id",
+        "venue_id",
+        "venue_name",
+        "prior_format_innings",
+        "prior_format_runs",
+        "prior_format_outs",
+        "prior_format_balls_faced",
+        "prior_runs_last_innings",
+        "runs_mean_last_5",
+        "runs_mean_last_10",
+        "runs_stddev_last_5",
+        "runs_variance_last_5",
+        "runs_stddev_last_10",
+        "runs_variance_last_10",
+        "strike_rate_last_5",
+        "strike_rate_last_10",
+        "career_average_before",
+        "career_strike_rate_before",
+        "opposition_innings_before",
+        "opposition_runs_mean_before",
+        "venue_innings_before",
+        "venue_runs_mean_before",
+        "days_since_previous_same_format_innings"
+      ],
+      "training_period": {
+        "end": "2024-12-15",
+        "matches": 2562,
+        "start": "2005-02-17"
+      },
+      "transformed_feature_count": 543
+    },
+    "test": {
+      "artifact": "data/processed/model_experiments/ml_models/test/artifacts/xgboost.joblib",
+      "artifact_sha256": "309d76163fabca442aeb679444f83aaf37256b94e23862828f2280a1232a06d3",
+      "configuration": "data/processed/model_experiments/ml_models/test/artifacts/xgboost_configuration.json",
+      "evaluation": {
+        "mae": 21.950487995671804,
+        "observations": 5186,
+        "prediction_coverage_pct": 100.0,
+        "r2": 0.08964034819668576,
+        "rmse": 32.122169272417864,
+        "rolling10_coverage_pct": 79.34824527574239,
+        "rolling10_paired_mae_improvement_pct": 2.472580050318406,
+        "rolling10_paired_observations": 4115,
+        "rolling10_paired_r2_difference": 0.08132863630781861,
+        "rolling10_paired_rmse_improvement_pct": 4.204600254769396,
+        "shap_max_abs_additivity_residual": 3.451385418884456e-05,
+        "test_period": {
+          "end": "2026-11-27",
+          "start": "2023-06-01"
+        }
+      },
+      "feature_schema_version": "prediction_features.v1",
+      "known_limitations": [
+        "Models predict recorded observed batter runs; source data cannot verify full-innings opportunity or censoring.",
+        "Models do not use player IDs and have no explicit player-specific embedding/profile.",
+        "SHAP attributions describe fitted-model associations and are not causal effects.",
+        "Performance is evaluated on one saved chronological test partition; subgroup results are descriptive and not paired significance tests.",
+        "Same-date source match ordering has no precise within-day timestamp."
+      ],
+      "model_type": "xgboost.XGBRegressor",
+      "model_version": "2026-12-04",
+      "preprocessing_artifact": "data/processed/model_experiments/ml_models/test/artifacts/preprocessor.joblib",
+      "raw_predictor_columns": [
+        "innings_number",
+        "opposition_team_id",
+        "venue_id",
+        "venue_name",
+        "prior_format_innings",
+        "prior_format_runs",
+        "prior_format_outs",
+        "prior_format_balls_faced",
+        "prior_runs_last_innings",
+        "runs_mean_last_5",
+        "runs_mean_last_10",
+        "runs_stddev_last_5",
+        "runs_variance_last_5",
+        "runs_stddev_last_10",
+        "runs_variance_last_10",
+        "strike_rate_last_5",
+        "strike_rate_last_10",
+        "career_average_before",
+        "career_strike_rate_before",
+        "opposition_innings_before",
+        "opposition_runs_mean_before",
+        "venue_innings_before",
+        "venue_runs_mean_before",
+        "days_since_previous_same_format_innings"
+      ],
+      "training_period": {
+        "end": "2019-10-10",
+        "matches": 634,
+        "start": "2001-12-19"
+      },
+      "transformed_feature_count": 225
+    }
+  }
+}

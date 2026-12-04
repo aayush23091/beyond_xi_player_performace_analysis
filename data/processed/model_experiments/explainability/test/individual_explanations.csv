@@ -1,0 +1,676 @@
+format,model,example,match_id,player_id,match_start_date,target_runs,prediction,expected_value,feature,transformed_feature_value,shap_value,effect_vs_expected
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__innings_number,1.0,5.199949741363525,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__venue_runs_mean_before,82.0,3.966224431991577,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_Zimbabwe,1.0,3.8156518936157227,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__runs_stddev_last_5,53.902133538478786,1.8740812540054321,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__runs_mean_last_5,40.4,1.6630187034606934,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__career_average_before,26.2,-1.1564403772354126,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__opposition_runs_mean_before,82.0,1.0343972444534302,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__prior_runs_last_innings,147.0,0.9761738181114197,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__runs_mean_last_10,41.9,0.9514124393463135,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__runs_stddev_last_10,45.31544990397866,0.8306846022605896,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__venue_innings_before,2.0,0.42830690741539,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__opposition_innings_before,2.0,0.3541829586029053,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_Bangladesh,0.0,-0.3278287351131439,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__career_strike_rate_before,48.48858729179519,-0.320000022649765,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__runs_variance_last_5,2905.4399999999996,0.2849518656730652,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__days_since_previous_same_format_innings,8.0,0.19858038425445557,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_81137e75,1.0,0.1768418401479721,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__strike_rate_last_10,56.54520917678813,-0.14982987940311432,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__prior_format_outs,30.0,0.14922979474067688,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__prior_format_innings,33.0,0.1390429437160492,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_b46ed39f,0.0,-0.07752292603254318,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_eadbad25,0.0,-0.06419737637042999,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_South Africa,0.0,-0.060807351022958755,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__strike_rate_last_5,55.342465753424655,-0.060066960752010345,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__prior_format_balls_faced,1621.0,0.05952146276831627,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__prior_format_runs,786.0,0.05905202031135559,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_Australia,0.0,0.0558963380753994,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_6b0a6071,0.0,-0.0475165918469429,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_1fdf4def,0.0,-0.046994201838970184,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Queens Sports Club, Bulawayo",1.0,0.04338269308209419,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_dab94618,0.0,-0.03831128403544426,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_Sri Lanka,0.0,-0.035299912095069885,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_3198489d,0.0,-0.03180696815252304,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_fcc90eb2,0.0,0.02833007462322712,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__runs_variance_last_10,2053.49,0.02830837480723858,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_70795294,0.0,-0.027712281793355942,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_7e0fa9a4,0.0,0.023588530719280243,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_89068030,0.0,-0.02224567160010338,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_MA Chidambaram Stadium,0.0,-0.012424265965819359,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_WACA, Perth",0.0,-0.01229644101113081,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Antigua Recreation Ground, St John's",0.0,-0.009919373318552971,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Sabina Park,0.0,0.009471932426095009,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_National Stadium, Karachi",0.0,-0.008958762511610985,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_ada144d6,0.0,-0.008701791055500507,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_9a7cfff8,0.0,0.008221877738833427,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_cc767911,0.0,-0.00768787506967783,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Sinhalese Sports Club Ground,0.0,-0.007480952888727188,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_189d0732,0.0,-0.006187921855598688,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_044842ae,0.0,-0.006088771391659975,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_993ce27b,0.0,-0.005542305763810873,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_c6e9ea3f,0.0,0.005332114174962044,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_West Indies,0.0,-0.003516284516081214,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_3dc422fc,0.0,0.0029841004870831966,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Punjab Cricket Association Stadium, Mohali, Chandigarh",0.0,-0.0028830463998019695,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_425055d2,0.0,-0.0028755536768585443,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_97ce693c,0.0,-0.0026865059044212103,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Wanderers Stadium, Johannesburg",0.0,0.0024404621217399836,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_cc5717a5,0.0,-0.002281403634697199,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_ca92c7ab,0.0,-0.002135457703843713,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_dea6641b,0.0,-0.0021205716766417027,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_Pakistan,0.0,0.0019974280148744583,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Zahur Ahmed Chowdhury Stadium, Chittagong",0.0,-0.001606722129508853,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_India,0.0,0.0015590282855555415,increases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_4666efc5,0.0,-0.0014802396763116121,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_a48e1e3a,0.0,-0.0014615703839808702,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_8d1d7db9,0.0,-0.0011154785752296448,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_c3607be2,0.0,-0.0010736610274761915,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_b97da5c8,0.0,-0.0009478548308834434,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_241ce892,0.0,-0.0007288344204425812,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_25b64fb5,0.0,-0.0005360793438740075,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_586b8dfc,0.0,-0.0005231100367382169,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_McLean Park, Napier",0.0,-0.0004941147053614259,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Brabourne Stadium, Mumbai",0.0,-0.000491917657200247,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_d9627581,0.0,-0.00048605373012833297,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_dfed09f0,0.0,-0.00038616449455730617,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Sheikh Zayed Stadium, Abu Dhabi",0.0,-0.00034714528010226786,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_England,0.0,-0.0003023846074938774,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Sardar Patel Stadium, Motera, Ahmedabad",0.0,-0.00027562453760765493,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Iqbal Stadium, Faisalabad",0.0,-0.0002525204326957464,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_6f9052c3,0.0,-0.00024853000650182366,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_64e8f8d7,0.0,-0.00024290659348480403,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_a167b335,0.0,-0.00022779745631851256,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_a899c2b7,0.0,-0.00018172682030126452,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Vidarbha Cricket Association Ground, Nagpur",0.0,-0.00017330783884972334,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_b1f9d65d,0.0,-0.00012650103599298745,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_2e3b883d,0.0,-0.00010054902668343857,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Bir Shrestha Shahid Ruhul Amin Stadium, Chittagong",0.0,-9.401543502463028e-05,decreases prediction
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_St George's Park, Port Elizabeth",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Sylhet International Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_University Oval, Dunedin",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Trent Bridge,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_The Rose Bowl, Southampton",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_The Oval,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Shere Bangla National Stadium, Mirpur",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_SuperSport Park, Centurion",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Sydney Cricket Ground,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Zahur Ahmed Chowdhury Stadium, Chattogram",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_eef26f35,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_f4fe4119,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_f5913055,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Adelaide Oval,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Bangabandhu National Stadium, Dhaka",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Asgiriya Stadium, Kandy",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Arnos Vale Ground, Kingstown",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Beausejour Stadium, Gros Islet, St Lucia",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Bellerive Oval, Hobart",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Basin Reserve, Wellington",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Eden Gardens, Kolkata",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Dubai International Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Chittagong Stadium,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Brisbane Cricket Ground,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Gaddafi Stadium, Lahore",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Galle International Stadium,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Green Park, Kanpur",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Hagley Oval, Christchurch",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Harare Sports Club,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Eden Park, Auckland",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Edgbaston,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Feroz Shah Kotla, Delhi",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Himachal Pradesh Cricket Association Stadium, Dharamsala",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Headingley,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Holkar Cricket Stadium, Indore",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Lord's,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Khan Shaheb Osman Ali Stadium, Fatullah",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Kensington Oval,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Jade Stadium, Christchurch",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_JSCA International Stadium Complex, Ranchi",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Queen's Park Oval, Port of Spain, Trinidad",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Perth Stadium,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Providence Stadium, Guyana",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_National Cricket Stadium, St George's, Grenada",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Newlands, Cape Town",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Kingsmead, Durban",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_M Chinnaswamy Stadium, Bangalore",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_M Chinnaswamy Stadium, Bengaluru",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Marrara Cricket Ground, Darwin",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Maharashtra Cricket Association Stadium, Pune",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Malahide Cricket Ground, Dublin",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Mangaung Oval, Bloemfontein",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Manuka Oval, Canberra",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Narayanganj Osmani Stadium, Fatullah",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Multan Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Melbourne Cricket Ground,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_R Premadasa Stadium, Colombo",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_P Saravanamuttu Stadium, Colombo",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Pallekele International Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Old Trafford,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Sheikh Abu Naser Stadium, Khulna",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Sir Vivian Richards Stadium, North Sound, Antigua",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Sophia Gardens, Cardiff",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Shaheed Chandu Stadium, Bogra",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Sharjah Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Seddon Park, Hamilton",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Senwes Park, Potchefstroom",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Saurashtra Cricket Association Stadium, Rajkot",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Riverside Ground, Chester-le-Street",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_name_Rawalpindi Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Rajiv Gandhi International Stadium, Uppal",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Vidarbha Cricket Association Stadium, Jamtha, Nagpur",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Windsor Park, Roseau",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Warner Park, St Kitts",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,"categorical__venue_name_Wankhede Stadium, Mumbai",0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_351ac0b1,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_5c9da760,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_59c5568b,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_5094a793,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_6a2a3465,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_672f066b,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_63714fc3,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_783a2b83,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_7152cefb,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_73bb627b,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_76b33ab4,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_6b2f7c19,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_93304ba7,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_80fc5774,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_b7eee9e3,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_d2a4ff70,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_deae8c56,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_e8345861,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_d2fdb0fb,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_b4715b8e,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_a656b2cd,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_a682fc55,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_a1af6c3f,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_a1d67071,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_a0fc5764,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_9eecb9ce,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_9e236baa,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_9dd68e5f,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_ba1305a8,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_354f95b9,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_405a8927,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_4414dcff,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_441641a6,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_01a4fdb1,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_Ireland,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_2fa1bb17,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_291a7a33,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_2a20f4bc,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_163af78d,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_18758283,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_146a8a08,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_12c104c1,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_0443d94f,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__venue_id_024d9dc3,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_opposition_runs_mean_before,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_venue_runs_mean_before,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_days_since_previous_same_format_innings,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_ICC World XI,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,categorical__opposition_team_id_New Zealand,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_runs_mean_last_5,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_prior_runs_last_innings,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_runs_mean_last_10,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_career_average_before,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_strike_rate_last_10,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_career_strike_rate_before,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_strike_rate_last_5,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_runs_variance_last_10,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_runs_stddev_last_10,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_runs_variance_last_5,0.0,0.0,no change
+test,xgboost,largest_underprediction,1478864,c96f6ac5,2025-07-06,367.0,47.49147033691406,27.702924728393555,numeric__missingindicator_runs_stddev_last_5,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_Bangladesh,1.0,15.550982475280762,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__career_average_before,41.03968253968254,8.728924751281738,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__prior_format_balls_faced,10971.0,8.59648609161377,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__innings_number,2.0,4.897248268127441,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__prior_format_runs,5171.0,4.202082633972168,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__opposition_runs_mean_before,68.63636363636364,2.237761974334717,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__runs_mean_last_10,32.9,1.5273370742797852,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__prior_format_innings,132.0,-0.9674277901649475,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__prior_runs_last_innings,0.0,-0.8565986156463623,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__strike_rate_last_5,38.328530259366,0.8519964814186096,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__runs_mean_last_5,26.6,0.7734054923057556,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__career_strike_rate_before,47.1333515632121,-0.2835526764392853,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__venue_innings_before,0.0,-0.28032276034355164,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_South Africa,0.0,0.23481616377830505,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__runs_stddev_last_10,27.031278179176063,0.14218741655349731,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__opposition_innings_before,11.0,-0.12461160868406296,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_425055d2,0.0,0.12138741463422775,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__runs_variance_last_5,481.84,-0.10686323791742325,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__prior_format_outs,126.0,0.09700407832860947,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_Zimbabwe,0.0,-0.09243100136518478,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_Australia,0.0,0.0896739661693573,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__strike_rate_last_10,44.579945799457995,-0.05314378812909126,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_70795294,0.0,-0.044782206416130066,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_eadbad25,0.0,-0.03679536655545235,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__runs_stddev_last_5,21.9508541975022,-0.03332114592194557,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_c6e9ea3f,0.0,0.032192081212997437,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_fcc90eb2,0.0,0.027514666318893433,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_9a7cfff8,0.0,0.026796415448188782,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_b46ed39f,0.0,-0.02384975180029869,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_6b0a6071,0.0,-0.02374541200697422,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__days_since_previous_same_format_innings,8.0,0.0226124320179224,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_3198489d,0.0,-0.01772760972380638,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_ada144d6,0.0,-0.016984378919005394,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_993ce27b,0.0,-0.014934355393052101,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_89068030,0.0,-0.012038588523864746,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Sabina Park,0.0,0.011710964143276215,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__runs_variance_last_10,730.6899999999999,-0.011216685175895691,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_189d0732,0.0,-0.00814756192266941,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_West Indies,0.0,0.0078099253587424755,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_cc767911,0.0,-0.00768787506967783,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_dab94618,0.0,-0.007579609751701355,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_National Stadium, Karachi",0.0,-0.006896878592669964,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Antigua Recreation Ground, St John's",0.0,-0.006732461042702198,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_Sri Lanka,0.0,-0.006212010979652405,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_044842ae,0.0,-0.006102364044636488,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Wanderers Stadium, Johannesburg",0.0,0.0059494259767234325,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_4666efc5,0.0,-0.0057344576343894005,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__venue_runs_mean_before,27.875,-0.004984267055988312,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_ca92c7ab,0.0,-0.004343009553849697,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_81137e75,0.0,-0.004310602322220802,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_1fdf4def,0.0,-0.0042053149081766605,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_dea6641b,0.0,-0.004155708476901054,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Zahur Ahmed Chowdhury Stadium, Chittagong",0.0,-0.003866248531267047,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Sinhalese Sports Club Ground,0.0,-0.0037503584753721952,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Punjab Cricket Association Stadium, Mohali, Chandigarh",0.0,-0.003707157913595438,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_MA Chidambaram Stadium,0.0,-0.00335820484906435,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_97ce693c,0.0,-0.0030063434969633818,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_India,0.0,0.0028286087326705456,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_8d1d7db9,0.0,-0.002722438657656312,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_7e0fa9a4,0.0,0.0026504877023398876,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_d9627581,0.0,-0.002014692174270749,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_3dc422fc,0.0,0.0018126735230907798,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_c3607be2,0.0,-0.0015154361026361585,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_a167b335,1.0,0.0014662983594462276,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Brabourne Stadium, Mumbai",0.0,-0.0012935878476127982,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_Pakistan,0.0,0.0012262517120689154,increases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_b1f9d65d,0.0,-0.0011040091048926115,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_a48e1e3a,0.0,-0.0010427869856357574,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_cc5717a5,0.0,-0.000989655265584588,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_McLean Park, Napier",0.0,-0.0009423507726751268,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_25b64fb5,0.0,-0.0006483759498223662,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_586b8dfc,0.0,-0.0006107878871262074,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_dfed09f0,0.0,-0.00044059098581783473,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_WACA, Perth",0.0,-0.0004025340895168483,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Sheikh Zayed Stadium, Abu Dhabi",0.0,-0.00034714528010226786,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_b97da5c8,0.0,-0.00031489896355196834,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_England,0.0,-0.0003023846074938774,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_241ce892,0.0,-0.00030232861172407866,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_6f9052c3,0.0,-0.0002641335304360837,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Iqbal Stadium, Faisalabad",0.0,-0.0002525204326957464,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_64e8f8d7,0.0,-0.00024290659348480403,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_a899c2b7,0.0,-0.00018172682030126452,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Sardar Patel Stadium, Motera, Ahmedabad",0.0,-0.00017674379341769964,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Queens Sports Club, Bulawayo",0.0,-0.00017051906615961343,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Vidarbha Cricket Association Ground, Nagpur",0.0,-0.00017022434622049332,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_2e3b883d,0.0,-0.00010054902668343857,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Bir Shrestha Shahid Ruhul Amin Stadium, Chittagong",0.0,-9.401543502463028e-05,decreases prediction
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_St George's Park, Port Elizabeth",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Sylhet International Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_University Oval, Dunedin",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Trent Bridge,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_The Rose Bowl, Southampton",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_The Oval,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Shere Bangla National Stadium, Mirpur",1.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_SuperSport Park, Centurion",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Sydney Cricket Ground,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Zahur Ahmed Chowdhury Stadium, Chattogram",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_eef26f35,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_f4fe4119,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_f5913055,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Adelaide Oval,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Bangabandhu National Stadium, Dhaka",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Asgiriya Stadium, Kandy",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Arnos Vale Ground, Kingstown",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Beausejour Stadium, Gros Islet, St Lucia",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Bellerive Oval, Hobart",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Basin Reserve, Wellington",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Eden Gardens, Kolkata",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Dubai International Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Chittagong Stadium,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Brisbane Cricket Ground,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Gaddafi Stadium, Lahore",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Galle International Stadium,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Green Park, Kanpur",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Hagley Oval, Christchurch",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Harare Sports Club,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Eden Park, Auckland",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Edgbaston,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Feroz Shah Kotla, Delhi",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Himachal Pradesh Cricket Association Stadium, Dharamsala",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Headingley,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Holkar Cricket Stadium, Indore",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Lord's,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Khan Shaheb Osman Ali Stadium, Fatullah",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Kensington Oval,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Jade Stadium, Christchurch",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_JSCA International Stadium Complex, Ranchi",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Queen's Park Oval, Port of Spain, Trinidad",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Perth Stadium,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Providence Stadium, Guyana",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_National Cricket Stadium, St George's, Grenada",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Newlands, Cape Town",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Kingsmead, Durban",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_M Chinnaswamy Stadium, Bangalore",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_M Chinnaswamy Stadium, Bengaluru",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Marrara Cricket Ground, Darwin",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Maharashtra Cricket Association Stadium, Pune",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Malahide Cricket Ground, Dublin",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Mangaung Oval, Bloemfontein",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Manuka Oval, Canberra",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Narayanganj Osmani Stadium, Fatullah",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Multan Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Melbourne Cricket Ground,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_R Premadasa Stadium, Colombo",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_P Saravanamuttu Stadium, Colombo",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Pallekele International Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Old Trafford,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Sheikh Abu Naser Stadium, Khulna",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Sir Vivian Richards Stadium, North Sound, Antigua",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Sophia Gardens, Cardiff",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Shaheed Chandu Stadium, Bogra",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Sharjah Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Seddon Park, Hamilton",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Senwes Park, Potchefstroom",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Saurashtra Cricket Association Stadium, Rajkot",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Riverside Ground, Chester-le-Street",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_name_Rawalpindi Cricket Stadium,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Rajiv Gandhi International Stadium, Uppal",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Vidarbha Cricket Association Stadium, Jamtha, Nagpur",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Windsor Park, Roseau",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Warner Park, St Kitts",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,"categorical__venue_name_Wankhede Stadium, Mumbai",0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_351ac0b1,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_5c9da760,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_59c5568b,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_5094a793,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_6a2a3465,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_672f066b,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_63714fc3,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_783a2b83,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_7152cefb,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_73bb627b,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_76b33ab4,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_6b2f7c19,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_93304ba7,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_80fc5774,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_b7eee9e3,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_d2a4ff70,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_deae8c56,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_e8345861,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_d2fdb0fb,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_b4715b8e,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_a656b2cd,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_a682fc55,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_a1af6c3f,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_a1d67071,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_a0fc5764,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_9eecb9ce,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_9e236baa,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_9dd68e5f,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_ba1305a8,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_354f95b9,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_405a8927,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_4414dcff,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_441641a6,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_01a4fdb1,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_Ireland,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_2fa1bb17,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_291a7a33,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_2a20f4bc,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_163af78d,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_18758283,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_146a8a08,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_12c104c1,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_0443d94f,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__venue_id_024d9dc3,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_opposition_runs_mean_before,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_venue_runs_mean_before,1.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_days_since_previous_same_format_innings,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_ICC World XI,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,categorical__opposition_team_id_New Zealand,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_runs_mean_last_5,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_prior_runs_last_innings,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_runs_mean_last_10,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_career_average_before,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_strike_rate_last_10,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_career_strike_rate_before,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_strike_rate_last_5,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_runs_variance_last_10,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_runs_stddev_last_10,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_runs_variance_last_5,0.0,0.0,no change
+test,xgboost,largest_overprediction,1395704,e824e6ee,2023-12-06,4.0,72.78703308105469,27.702924728393555,numeric__missingindicator_runs_stddev_last_5,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__career_average_before,55.254777070063696,6.825559616088867,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__prior_format_innings,174.0,-4.58751106262207,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__innings_number,3.0,-3.575390577316284,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__prior_format_outs,157.0,-2.793114185333252,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__prior_format_runs,8675.0,2.66707444190979,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__runs_mean_last_10,55.1,1.8324980735778809,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__prior_format_balls_faced,16862.0,1.8073279857635498,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__venue_runs_mean_before,43.5,1.524689793586731,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__runs_stddev_last_5,53.31566373965535,1.463232398033142,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__venue_innings_before,16.0,1.305405616760254,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__days_since_previous_same_format_innings,8.0,0.6179392337799072,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__prior_runs_last_innings,9.0,0.5260123610496521,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_Bangladesh,0.0,-0.47661447525024414,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__runs_mean_last_5,58.8,0.2919260263442993,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__runs_variance_last_5,2842.56,0.27900809049606323,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_South Africa,0.0,0.23287518322467804,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_Australia,1.0,-0.21084128320217133,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__strike_rate_last_10,51.16063138347261,-0.14017613232135773,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__runs_variance_last_10,2629.09,-0.12134756147861481,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__runs_stddev_last_10,51.27465260730686,0.1041296049952507,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_Zimbabwe,0.0,-0.09191741794347763,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__opposition_innings_before,20.0,-0.09070467948913574,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__career_strike_rate_before,51.44704068319298,-0.07916895300149918,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_b46ed39f,0.0,-0.06831742078065872,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_Sri Lanka,0.0,-0.06668946892023087,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_eadbad25,0.0,-0.04817524924874306,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_c6e9ea3f,0.0,0.046594344079494476,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_3198489d,0.0,-0.03801380842924118,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_70795294,0.0,-0.0323270820081234,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_993ce27b,0.0,-0.027444366365671158,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_dab94618,0.0,-0.021440409123897552,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_9a7cfff8,0.0,0.021100301295518875,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_6b0a6071,0.0,-0.017725512385368347,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_044842ae,0.0,-0.016868889331817627,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__opposition_runs_mean_before,35.4,0.014183051884174347,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_7e0fa9a4,0.0,0.014047524891793728,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_ada144d6,0.0,-0.013557991944253445,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_189d0732,0.0,-0.01275547780096531,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Antigua Recreation Ground, St John's",0.0,-0.012719443067908287,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Sabina Park,0.0,0.012309128418564796,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_fcc90eb2,0.0,0.011735672131180763,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_1fdf4def,0.0,-0.011330180801451206,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__strike_rate_last_5,56.4299424184261,-0.009313341230154037,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_dea6641b,0.0,-0.007136502768844366,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_a48e1e3a,0.0,-0.0069017172791063786,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_National Stadium, Karachi",0.0,-0.006676733493804932,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Wanderers Stadium, Johannesburg",0.0,0.0059494259767234325,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_4666efc5,0.0,-0.0057344576343894005,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_89068030,0.0,-0.00454556941986084,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_2e3b883d,0.0,-0.004439982585608959,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_ca92c7ab,0.0,-0.004343009553849697,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_81137e75,0.0,-0.004310602322220802,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_McLean Park, Napier",0.0,-0.0039018290117383003,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Zahur Ahmed Chowdhury Stadium, Chittagong",0.0,-0.003866248531267047,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Sinhalese Sports Club Ground,0.0,-0.0037503584753721952,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Punjab Cricket Association Stadium, Mohali, Chandigarh",0.0,-0.0032895607873797417,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_97ce693c,0.0,-0.0030281469225883484,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_3dc422fc,0.0,0.0029841004870831966,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_MA Chidambaram Stadium,0.0,-0.0029417071491479874,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_8d1d7db9,0.0,-0.0028790978249162436,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_India,0.0,0.0028286087326705456,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_d9627581,0.0,-0.002014692174270749,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_425055d2,0.0,0.0016846462385728955,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_c3607be2,0.0,-0.0014979762490838766,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_cc5717a5,0.0,-0.0014922735281288624,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_West Indies,0.0,0.0014625457115471363,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Sheikh Zayed Stadium, Abu Dhabi",0.0,-0.0014519158285111189,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Brabourne Stadium, Mumbai",0.0,-0.0012935878476127982,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_Pakistan,0.0,0.0010737674310803413,increases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_cc767911,0.0,-0.0007619701791554689,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_586b8dfc,0.0,-0.0006581705529242754,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_25b64fb5,0.0,-0.0006483759498223662,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Iqbal Stadium, Faisalabad",0.0,-0.0006191712454892695,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_dfed09f0,0.0,-0.00042376440251246095,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_b97da5c8,0.0,-0.00042129214853048325,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_WACA, Perth",0.0,-0.0004025340895168483,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_England,0.0,-0.0003023846074938774,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Sardar Patel Stadium, Motera, Ahmedabad",0.0,-0.00027562453760765493,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_6f9052c3,0.0,-0.0002641335304360837,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_64e8f8d7,0.0,-0.00024290659348480403,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_a899c2b7,0.0,-0.00018172682030126452,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_241ce892,0.0,-0.00017647648928686976,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_b1f9d65d,0.0,-0.00017591843788977712,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Vidarbha Cricket Association Ground, Nagpur",0.0,-0.00017330783884972334,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Queens Sports Club, Bulawayo",0.0,-0.00017051906615961343,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_a167b335,0.0,-9.521420724922791e-05,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Bir Shrestha Shahid Ruhul Amin Stadium, Chittagong",0.0,-9.401543502463028e-05,decreases prediction
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_St George's Park, Port Elizabeth",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Sylhet International Cricket Stadium,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_University Oval, Dunedin",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Trent Bridge,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_The Rose Bowl, Southampton",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_The Oval,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Shere Bangla National Stadium, Mirpur",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_SuperSport Park, Centurion",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Sydney Cricket Ground,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Zahur Ahmed Chowdhury Stadium, Chattogram",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_eef26f35,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_f4fe4119,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_f5913055,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Adelaide Oval,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Andhra Cricket Association-Visakhapatnam District Cricket Association Stadium, Visakhapatnam",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Bangabandhu National Stadium, Dhaka",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Asgiriya Stadium, Kandy",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Arnos Vale Ground, Kingstown",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Beausejour Stadium, Gros Islet, St Lucia",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Bellerive Oval, Hobart",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Basin Reserve, Wellington",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Eden Gardens, Kolkata",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Dubai International Cricket Stadium,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Darren Sammy National Cricket Stadium, Gros Islet, St Lucia",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Chittagong Stadium,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Brisbane Cricket Ground,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Gaddafi Stadium, Lahore",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Galle International Stadium,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Green Park, Kanpur",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Hagley Oval, Christchurch",1.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Harare Sports Club,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Eden Park, Auckland",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Edgbaston,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Feroz Shah Kotla, Delhi",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Himachal Pradesh Cricket Association Stadium, Dharamsala",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Headingley,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Holkar Cricket Stadium, Indore",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Lord's,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Khan Shaheb Osman Ali Stadium, Fatullah",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Kensington Oval,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Jade Stadium, Christchurch",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_JSCA International Stadium Complex, Ranchi",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Queen's Park Oval, Port of Spain, Trinidad",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Perth Stadium,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Providence Stadium, Guyana",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_National Cricket Stadium, St George's, Grenada",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Newlands, Cape Town",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Kingsmead, Durban",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_M Chinnaswamy Stadium, Bangalore",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_M Chinnaswamy Stadium, Bengaluru",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Marrara Cricket Ground, Darwin",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Maharashtra Cricket Association Stadium, Pune",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Malahide Cricket Ground, Dublin",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Mangaung Oval, Bloemfontein",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Manuka Oval, Canberra",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Narayanganj Osmani Stadium, Fatullah",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Multan Cricket Stadium,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Melbourne Cricket Ground,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_R Premadasa Stadium, Colombo",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_P Saravanamuttu Stadium, Colombo",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Pallekele International Cricket Stadium,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Old Trafford,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Sheikh Abu Naser Stadium, Khulna",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Sir Vivian Richards Stadium, North Sound, Antigua",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Sophia Gardens, Cardiff",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Shaheed Chandu Stadium, Bogra",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Sharjah Cricket Stadium,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Seddon Park, Hamilton",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Senwes Park, Potchefstroom",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Saurashtra Cricket Association Stadium, Rajkot",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Riverside Ground, Chester-le-Street",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_name_Rawalpindi Cricket Stadium,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Rajiv Gandhi International Stadium, Uppal",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Vidarbha Cricket Association Stadium, Jamtha, Nagpur",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Windsor Park, Roseau",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Warner Park, St Kitts",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,"categorical__venue_name_Wankhede Stadium, Mumbai",0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_351ac0b1,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_5c9da760,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_59c5568b,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_5094a793,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_6a2a3465,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_672f066b,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_63714fc3,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_783a2b83,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_7152cefb,1.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_73bb627b,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_76b33ab4,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_6b2f7c19,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_93304ba7,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_80fc5774,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_b7eee9e3,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_d2a4ff70,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_deae8c56,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_e8345861,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_d2fdb0fb,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_b4715b8e,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_a656b2cd,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_a682fc55,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_a1af6c3f,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_a1d67071,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_a0fc5764,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_9eecb9ce,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_9e236baa,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_9dd68e5f,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_ba1305a8,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_354f95b9,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_405a8927,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_4414dcff,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_441641a6,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_01a4fdb1,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_Ireland,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_2fa1bb17,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_291a7a33,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_2a20f4bc,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_163af78d,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_18758283,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_146a8a08,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_12c104c1,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_0443d94f,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__venue_id_024d9dc3,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_opposition_runs_mean_before,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_venue_runs_mean_before,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_days_since_previous_same_format_innings,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_ICC World XI,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,categorical__opposition_team_id_New Zealand,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_runs_mean_last_5,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_prior_runs_last_innings,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_runs_mean_last_10,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_career_average_before,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_strike_rate_last_10,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_career_strike_rate_before,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_strike_rate_last_5,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_runs_variance_last_10,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_runs_stddev_last_10,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_runs_variance_last_5,0.0,0.0,no change
+test,xgboost,median_absolute_error,1388227,d027ba9f,2024-03-08,51.0,34.671504974365234,27.702924728393555,numeric__missingindicator_runs_stddev_last_5,0.0,0.0,no change

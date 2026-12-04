@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 /data/processed/
+# Version explainability outputs while keeping other processed data ignored.
+!/data/processed/
+/data/processed/*
+!/data/processed/model_experiments/
+/data/processed/model_experiments/*
+!/data/processed/model_experiments/explainability/
 
 # Editor directories and files
 .vscode/*
