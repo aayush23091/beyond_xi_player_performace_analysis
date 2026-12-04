@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useSearchParams } from 'react-router-dom'
 import DashboardLayout from './layouts/DashboardLayout'
 import OverviewPage from './pages/Overview/OverviewPage'
 import PlayerComparisonPage from './pages/PlayerComparison/PlayerComparisonPage'
@@ -9,6 +9,7 @@ import HistoricalAnalyticsPage from './pages/HistoricalAnalytics/HistoricalAnaly
 import { players } from './pages/PlayerExplorer/playerData'
 import AboutProjectPage from './pages/AboutProject/AboutProjectPage'
 import LandingPage from './pages/Landing/LandingPage'
+import NotFoundPage from './pages/NotFound/NotFoundPage'
 
 function DashboardApp() {
   const [searchParams] = useSearchParams()
@@ -56,7 +57,7 @@ function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/dashboard" element={<DashboardApp />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   )
