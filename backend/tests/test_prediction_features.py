@@ -479,6 +479,101 @@ def test_missing_historical_dates_are_excluded_from_history():
         shutil.rmtree(Path(catalog._root), ignore_errors=True)
 
 
+def test_malformed_historical_match_is_excluded():
+    """A match whose end_date precedes its start_date must not contribute to
+    any historical feature, even though its end_date passes the strict cutoff
+    against the prediction match start date."""
+    tables = {
+        "matches": [
+            match_row("malformed", dates=["2020-01-05", "2020-01-04"]),
+            match_row("valid", dates=["2020-01-10"]),
+        ],
+        "innings": [
+            innings_row("malformed", 0),
+            innings_row("valid", 0),
+        ],
+        "deliveries": [
+            delivery_row("malformed", 0, batter_id="player-1", batter_runs=999, extras_json=None),
+            delivery_row("valid", 0, batter_id="player-1", batter_runs=42, extras_json=None),
+        ],
+        "wickets": [
+            wicket_row("malformed", 0),
+            wicket_row("valid", 0),
+        ],
+    }
+    catalog, _ = load_catalog(tables)
+    try:
+        result = PredictionFeatureBuilder(catalog).build_features(
+            standard_context(match_start_date=date(2020, 2, 1))
+        )
+        features = result.features
+        # Only the valid match contributes; the 999-run malformed match is
+        # excluded entirely.
+        assert features["prior_format_innings"] == 1
+        assert features["prior_format_runs"] == 42
+        assert features["prior_format_outs"] == 1
+        assert features["prior_format_balls_faced"] == 1
+        assert features["prior_runs_last_innings"] == 42
+        assert features["career_average_before"] == 42.0
+        assert features["opposition_innings_before"] == 1
+        assert features["venue_innings_before"] == 1
+        assert features["days_since_previous_same_format_innings"] == (
+            date(2020, 2, 1) - date(2020, 1, 10)
+        ).days
+    finally:
+        shutil.rmtree(Path(catalog._root), ignore_errors=True)
+
+
+def test_malformed_match_cannot_contaminate_any_statistic():
+    """A malformed historical match must leave no trace in runs, outs,
+    balls faced, rolling statistics, career statistics, opposition statistics,
+    or venue statistics."""
+    tables = {
+        "matches": [
+            match_row("malformed", dates=["2020-01-05", "2020-01-04"], venue_id="v-1", venue="Ground One"),
+            match_row("valid", dates=["2020-01-10"], venue_id="v-1", venue="Ground One"),
+        ],
+        "innings": [
+            innings_row("malformed", 0),
+            innings_row("valid", 0),
+        ],
+        "deliveries": [
+            delivery_row("malformed", 0, batter_id="player-1", batter_runs=999, extras_json=None),
+            delivery_row("valid", 0, batter_id="player-1", batter_runs=42, extras_json=None),
+        ],
+        "wickets": [
+            wicket_row("malformed", 0),
+            wicket_row("valid", 0),
+        ],
+    }
+    catalog, _ = load_catalog(tables)
+    try:
+        result = PredictionFeatureBuilder(catalog).build_features(
+            standard_context(match_start_date=date(2020, 2, 1), venue_id="v-1", venue_name="Ground One")
+        )
+        features = result.features
+        assert features["prior_format_innings"] == 1
+        assert features["prior_format_runs"] == 42
+        assert features["prior_format_outs"] == 1
+        assert features["prior_format_balls_faced"] == 1
+        assert features["runs_mean_last_5"] is None
+        assert features["runs_mean_last_10"] is None
+        assert features["runs_stddev_last_5"] is None
+        assert features["runs_variance_last_5"] is None
+        assert features["runs_stddev_last_10"] is None
+        assert features["runs_variance_last_10"] is None
+        assert features["strike_rate_last_5"] is None
+        assert features["strike_rate_last_10"] is None
+        assert features["career_average_before"] == 42.0
+        assert features["career_strike_rate_before"] == 4200.0
+        assert features["opposition_innings_before"] == 1
+        assert features["opposition_runs_mean_before"] == 42.0
+        assert features["venue_innings_before"] == 1
+        assert features["venue_runs_mean_before"] == 42.0
+    finally:
+        shutil.rmtree(Path(catalog._root), ignore_errors=True)
+
+
 def test_cold_start_player_with_no_history():
     catalog, _ = load_catalog(build_ten_innings_sample())
     try:

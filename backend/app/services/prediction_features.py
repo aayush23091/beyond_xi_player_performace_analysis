@@ -432,6 +432,11 @@ class PredictionFeatureBuilder:
             start_date, end_date = _source_dates(match)
             if start_date is None or end_date is None:
                 continue
+            if end_date < start_date:
+                # Malformed historical match: its end precedes its start, so it
+                # cannot represent a completed innings window. Exclude it from
+                # every historical feature while keeping the strict cutoff.
+                continue
             if not agg["runs_complete"]:
                 continue
             eligible.append(
