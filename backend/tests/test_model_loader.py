@@ -13,7 +13,7 @@ from scipy import sparse
 from sklearn.ensemble import RandomForestRegressor
 from xgboost import XGBRegressor
 
-from app.core.config import Settings
+from app.core.config import PROJECT_ROOT, Settings
 from app.data.model_loader import (
     ModelRegistry,
     ModelRegistryError,
@@ -22,6 +22,7 @@ from app.data.model_loader import (
     UnsafePathError,
     LoadedArtifacts,
     ModelMetadata,
+    SUPPORTED_MODEL_CLASSES,
     _compute_sha256,
     _resolve_safe_path,
     _validate_registry_structure,
@@ -547,6 +548,261 @@ def test_model_registry_list_formats():
 
         model_registry.load()
         assert model_registry.list_formats() == ("test", "odi", "t20i")
+
+
+def test_ml_artifact_root_default_is_project_root():
+    settings = Settings(
+        mongodb_uri="mongodb://localhost:27017",
+        mongodb_database="test",
+    )
+    assert settings.ml_artifact_root == PROJECT_ROOT
+
+
+def test_ml_artifact_root_env_override(monkeypatch: pytest.MonkeyPatch):
+    custom = Path(tempfile.mkdtemp()) / "custom" / "artifacts"
+    monkeypatch.setenv("ML_ARTIFACT_ROOT", str(custom))
+    settings = Settings(
+        mongodb_uri="mongodb://localhost:27017",
+        mongodb_database="test",
+    )
+    assert settings.ml_artifact_root == custom
+
+
+def test_real_artifacts_resolve_under_default_root():
+    settings = Settings(
+        mongodb_uri="mongodb://localhost:27017",
+        mongodb_database="test",
+    )
+    expected = {
+        "odi/model": PROJECT_ROOT
+        / "data"
+        / "processed"
+        / "model_experiments"
+        / "ml_models"
+        / "odi"
+        / "artifacts"
+        / "random_forest.joblib",
+        "odi/preprocessor": PROJECT_ROOT
+        / "data"
+        / "processed"
+        / "model_experiments"
+        / "ml_models"
+        / "odi"
+        / "artifacts"
+        / "preprocessor.joblib",
+        "t20i/model": PROJECT_ROOT
+        / "data"
+        / "processed"
+        / "model_experiments"
+        / "ml_models"
+        / "t20i"
+        / "artifacts"
+        / "xgboost.joblib",
+        "t20i/preprocessor": PROJECT_ROOT
+        / "data"
+        / "processed"
+        / "model_experiments"
+        / "ml_models"
+        / "t20i"
+        / "artifacts"
+        / "preprocessor.joblib",
+        "test/model": PROJECT_ROOT
+        / "data"
+        / "processed"
+        / "model_experiments"
+        / "ml_models"
+        / "test"
+        / "artifacts"
+        / "xgboost.joblib",
+        "test/preprocessor": PROJECT_ROOT
+        / "data"
+        / "processed"
+        / "model_experiments"
+        / "ml_models"
+        / "test"
+        / "artifacts"
+        / "preprocessor.joblib",
+    }
+    relative = {
+        "odi/model": "data/processed/model_experiments/ml_models/odi/artifacts/random_forest.joblib",
+        "odi/preprocessor": "data/processed/model_experiments/ml_models/odi/artifacts/preprocessor.joblib",
+        "t20i/model": "data/processed/model_experiments/ml_models/t20i/artifacts/xgboost.joblib",
+        "t20i/preprocessor": "data/processed/model_experiments/ml_models/t20i/artifacts/preprocessor.joblib",
+        "test/model": "data/processed/model_experiments/ml_models/test/artifacts/xgboost.joblib",
+        "test/preprocessor": "data/processed/model_experiments/ml_models/test/artifacts/preprocessor.joblib",
+    }
+    for label in expected:
+        resolved = _resolve_safe_path(settings.ml_artifact_root, relative[label])
+        assert resolved == expected[label], f"{label}: {resolved} != {expected[label]}"
+        assert resolved.exists(), f"{label}: resolved artifact does not exist: {resolved}"
+
+
+def test_real_artifacts_checksums_match_registry():
+    import json
+
+    registry_path = (
+        PROJECT_ROOT
+        / "data"
+        / "processed"
+        / "model_experiments"
+        / "explainability"
+        / "model_registry.json"
+    )
+    with registry_path.open("r") as f:
+        registry = json.load(f)
+    selected = registry["selected_models"]
+    resolved = _verify_checksums(PROJECT_ROOT, selected)
+    assert set(resolved.keys()) == {"odi", "t20i", "test"}
+    for fmt, (model_path, preproc_path) in resolved.items():
+        assert model_path.exists()
+        assert preproc_path.exists()
+
+
+def test_loaded_model_type_validation_accepts_sklearn_actual_module():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        artifact_root = Path(tmpdir)
+        model_path = artifact_root / "odi" / "artifacts" / "model.joblib"
+        preproc_path = artifact_root / "odi" / "artifacts" / "preprocessor.joblib"
+        model_path.parent.mkdir(parents=True)
+        joblib.dump(RandomForestRegressor(n_estimators=5, random_state=42), model_path)
+        joblib.dump(DummyPreprocessor(), preproc_path)
+        registry = _make_test_registry(artifact_root, formats=["odi"])
+        # Registry strings use the historical module path; the installed sklearn
+        # loads RandomForestRegressor from sklearn.ensemble._forest instead.
+        registry["selected_models"]["odi"]["model_type"] = (
+            "sklearn.ensemble.RandomForestRegressor"
+        )
+        registry_path = artifact_root / "model_registry.json"
+        with registry_path.open("w") as f:
+            json.dump(registry, f)
+
+        settings = Settings(
+            mongodb_uri="mongodb://localhost:27017",
+            mongodb_database="test",
+            beyond_xi_env="test",
+            ml_artifact_root=artifact_root,
+            model_registry_path=registry_path,
+        )
+        model_registry = ModelRegistry(settings)
+        model_registry.load()
+        assert model_registry.get_artifacts("odi").model is not None
+
+
+def test_loaded_model_type_validation_accepts_xgboost_actual_module():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        artifact_root = Path(tmpdir)
+        model_path = artifact_root / "test" / "artifacts" / "model.joblib"
+        preproc_path = artifact_root / "test" / "artifacts" / "preprocessor.joblib"
+        model_path.parent.mkdir(parents=True)
+        joblib.dump(XGBRegressor(n_estimators=5, random_state=42, verbosity=0), model_path)
+        joblib.dump(DummyPreprocessor(), preproc_path)
+        registry = _make_test_registry(artifact_root, formats=["test"])
+        registry["selected_models"]["test"]["model_type"] = "xgboost.XGBRegressor"
+        registry_path = artifact_root / "model_registry.json"
+        with registry_path.open("w") as f:
+            json.dump(registry, f)
+
+        settings = Settings(
+            mongodb_uri="mongodb://localhost:27017",
+            mongodb_database="test",
+            beyond_xi_env="test",
+            ml_artifact_root=artifact_root,
+            model_registry_path=registry_path,
+        )
+        model_registry = ModelRegistry(settings)
+        model_registry.load()
+        assert model_registry.get_artifacts("test").model is not None
+
+
+def test_loaded_model_type_validation_rejects_unexpected_module():
+    class RandomForestRegressor:  # wrong module, right class name
+        def predict(self, X):
+            return np.zeros((1,))
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        artifact_root = Path(tmpdir)
+        model_path = artifact_root / "odi" / "artifacts" / "model.joblib"
+        preproc_path = artifact_root / "odi" / "artifacts" / "preprocessor.joblib"
+        model_path.parent.mkdir(parents=True)
+        joblib.dump(RandomForestRegressor(), model_path)
+        joblib.dump(DummyPreprocessor(), preproc_path)
+        registry = _make_test_registry(artifact_root, formats=["odi"])
+        registry_path = artifact_root / "model_registry.json"
+        with registry_path.open("w") as f:
+            json.dump(registry, f)
+
+        settings = Settings(
+            mongodb_uri="mongodb://localhost:27017",
+            mongodb_database="test",
+            beyond_xi_env="test",
+            ml_artifact_root=artifact_root,
+            model_registry_path=registry_path,
+        )
+        model_registry = ModelRegistry(settings)
+        with pytest.raises(ArtifactLoadError, match="not an allowed implementation module"):
+            model_registry.load()
+
+
+def test_loaded_model_type_validation_rejects_wrong_class_name():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        artifact_root = Path(tmpdir)
+        model_path = artifact_root / "odi" / "artifacts" / "model.joblib"
+        preproc_path = artifact_root / "odi" / "artifacts" / "preprocessor.joblib"
+        model_path.parent.mkdir(parents=True)
+        joblib.dump(XGBRegressor(n_estimators=5, random_state=42, verbosity=0), model_path)
+        joblib.dump(DummyPreprocessor(), preproc_path)
+        registry = _make_test_registry(artifact_root, formats=["odi"])
+        registry["selected_models"]["odi"]["model_type"] = (
+            "sklearn.ensemble.RandomForestRegressor"
+        )
+        registry_path = artifact_root / "model_registry.json"
+        with registry_path.open("w") as f:
+            json.dump(registry, f)
+
+        settings = Settings(
+            mongodb_uri="mongodb://localhost:27017",
+            mongodb_database="test",
+            beyond_xi_env="test",
+            ml_artifact_root=artifact_root,
+            model_registry_path=registry_path,
+        )
+        model_registry = ModelRegistry(settings)
+        with pytest.raises(ArtifactLoadError, match="does not match registry"):
+            model_registry.load()
+
+
+def test_loaded_model_type_validation_rejects_wrong_estimator_type():
+    class NotARegressor:
+        def predict(self, X):
+            return np.zeros((1,))
+
+    original_base = SUPPORTED_MODEL_CLASSES["RandomForestRegressor"]["base_type"]
+    SUPPORTED_MODEL_CLASSES["RandomForestRegressor"]["base_type"] = NotARegressor
+    try:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            artifact_root = Path(tmpdir)
+            model_path = artifact_root / "odi" / "artifacts" / "model.joblib"
+            preproc_path = artifact_root / "odi" / "artifacts" / "preprocessor.joblib"
+            model_path.parent.mkdir(parents=True)
+            joblib.dump(RandomForestRegressor(n_estimators=5, random_state=42), model_path)
+            joblib.dump(DummyPreprocessor(), preproc_path)
+            registry = _make_test_registry(artifact_root, formats=["odi"])
+            registry_path = artifact_root / "model_registry.json"
+            with registry_path.open("w") as f:
+                json.dump(registry, f)
+
+            settings = Settings(
+                mongodb_uri="mongodb://localhost:27017",
+                mongodb_database="test",
+                beyond_xi_env="test",
+                ml_artifact_root=artifact_root,
+                model_registry_path=registry_path,
+            )
+            model_registry = ModelRegistry(settings)
+            with pytest.raises(ArtifactLoadError, match="is not an instance of"):
+                model_registry.load()
+    finally:
+        SUPPORTED_MODEL_CLASSES["RandomForestRegressor"]["base_type"] = original_base
 
 
 def test_model_metadata_fields():

@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
     log_level: str = "INFO"
     mongodb_server_selection_timeout_ms: int = 5000
-    ml_artifact_root: Path = PROJECT_ROOT / "data" / "processed" / "model_experiments"
+    ml_artifact_root: Path = PROJECT_ROOT
     model_registry_path: Path = (
         PROJECT_ROOT
         / "data"

@@ -10,6 +10,7 @@ from typing import Any
 import joblib
 import numpy as np
 from scipy import sparse
+from sklearn.base import RegressorMixin
 
 from app.core.config import Settings
 
@@ -24,6 +25,17 @@ EXPECTED_REGISTRY_VERSION = 1
 SUPPORTED_MODEL_TYPES = {
     "sklearn.ensemble.RandomForestRegressor",
     "xgboost.XGBRegressor",
+}
+
+SUPPORTED_MODEL_CLASSES = {
+    "RandomForestRegressor": {
+        "allowed_modules": {"sklearn.ensemble", "sklearn.ensemble._forest"},
+        "base_type": RegressorMixin,
+    },
+    "XGBRegressor": {
+        "allowed_modules": {"xgboost.sklearn"},
+        "base_type": RegressorMixin,
+    },
 }
 
 
@@ -218,11 +230,32 @@ def _load_artifacts(
         except Exception as e:
             raise ArtifactLoadError(f"Format {fmt}: failed to load artifacts: {e}") from e
 
-        model_type_name = f"{type(model).__module__}.{type(model).__name__}"
-        if model_type_name != entry["model_type"]:
+        model_type_entry = entry["model_type"]
+        expected_class_name = model_type_entry.rsplit(".", 1)[-1]
+        class_spec = SUPPORTED_MODEL_CLASSES.get(expected_class_name)
+        if class_spec is None:
             raise ArtifactLoadError(
-                f"Format {fmt}: loaded model type '{model_type_name}' does not match "
-                f"registry '{entry['model_type']}'"
+                f"Format {fmt}: unsupported model type '{model_type_entry}'"
+            )
+
+        loaded_class_name = type(model).__name__
+        loaded_module = type(model).__module__
+        model_type_name = f"{loaded_module}.{loaded_class_name}"
+
+        if loaded_class_name != expected_class_name:
+            raise ArtifactLoadError(
+                f"Format {fmt}: loaded model class '{loaded_class_name}' does not match "
+                f"registry class '{expected_class_name}'"
+            )
+        if loaded_module not in class_spec["allowed_modules"]:
+            raise ArtifactLoadError(
+                f"Format {fmt}: loaded model module '{loaded_module}' is not an allowed "
+                f"implementation module for '{expected_class_name}'"
+            )
+        if not isinstance(model, class_spec["base_type"]):
+            raise ArtifactLoadError(
+                f"Format {fmt}: loaded model is not an instance of "
+                f"{class_spec['base_type'].__name__}"
             )
 
         loaded[fmt] = LoadedArtifacts(
