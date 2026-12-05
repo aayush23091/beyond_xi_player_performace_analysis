@@ -7,6 +7,7 @@ from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = BACKEND_ROOT.parent
 
 
 class Settings(BaseSettings):
@@ -22,6 +23,15 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
     log_level: str = "INFO"
     mongodb_server_selection_timeout_ms: int = 5000
+    ml_artifact_root: Path = PROJECT_ROOT / "data" / "processed" / "model_experiments"
+    model_registry_path: Path = (
+        PROJECT_ROOT
+        / "data"
+        / "processed"
+        / "model_experiments"
+        / "explainability"
+        / "model_registry.json"
+    )
 
     @property
     def cors_origin_list(self) -> list[str]:

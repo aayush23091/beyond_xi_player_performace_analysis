@@ -19,6 +19,7 @@ from app.db.mongodb import (
     initialize_mongodb,
     verify_startup_connection,
 )
+from app.services.model_registry import get_model_registry_service
 
 logger = logging.getLogger(__name__)
 
@@ -30,6 +31,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         await initialize_mongodb(app, resolved_settings)
+        model_service = get_model_registry_service()
         try:
             try:
                 await verify_startup_connection(app)
@@ -38,8 +40,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     "MongoDB startup connectivity check failed (%s)",
                     type(error).__name__,
                 )
+
+            try:
+                model_service.initialize(resolved_settings)
+                logger.info("Model registry initialized successfully")
+            except Exception as error:
+                logger.error(
+                    "Model registry initialization failed (%s)", type(error).__name__
+                )
+                if resolved_settings.beyond_xi_env == "production":
+                    raise
+                logger.warning("Continuing startup without model registry (non-production)")
+
             yield
         finally:
+            model_service.shutdown()
             await close_mongodb(app)
 
     application = FastAPI(
