@@ -32,6 +32,9 @@ class Settings(BaseSettings):
         / "explainability"
         / "model_registry.json"
     )
+    cricsheet_data_root: Path = (
+        PROJECT_ROOT / "data" / "processed" / "cricsheet"
+    )
 
     @property
     def cors_origin_list(self) -> list[str]:
