@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pymongo.errors import PyMongoError
 
 from app.api.routes.health import router as health_router
+from app.api.routes.players import router as players_router
 from app.core.config import Settings
 from app.core.logging import configure_logging
 from app.db.mongodb import (
@@ -53,6 +54,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["*"],
     )
     application.include_router(health_router, prefix="/api/v1")
+    application.include_router(players_router, prefix="/api/v1")
     return application
 
 

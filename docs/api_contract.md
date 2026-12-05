@@ -65,8 +65,9 @@ come from `/meta`.
   missing for future/unresolved context and is then passed as null.
 - Player aliases: `source_names` contains preserved source spellings.
   `display_name` is the deterministic lexicographically smallest alias after
-  case-folding, with original spelling as the tie-breaker. Never merge,
-  autocomplete, or identify players by name alone.
+  case-folding, with original spelling as the tie-breaker. It is not stored in
+  the imported registry and is not returned by the Milestone 1 Players API.
+  Never merge, autocomplete, or identify players by name alone.
 - Player country/nationality and player role are not present in the checked-in
   player registry and are not valid filters until an authoritative enrichment
   source is approved.
@@ -129,13 +130,9 @@ aggregation; do not imply the formats are directly comparable.
 
 | Name | Type / allowed values | Validation |
 | --- | --- | --- |
-| `q` | optional string | Trim; reject/limit excessively long input (maximum 100 characters) |
-| `format` | optional `test`, `odi`, `t20i` | Filter to observed format statistics |
-| `stat_view` | `batting` (default), `bowling` | Determines displayed statistic fields |
-| `sort_by` | `player_name`, `matches`, `runs`, `batting_average`, `bowling_average` | Null rates sort last; name tie-break deterministic |
-| `sort_order` | `asc` or `desc` | Default `asc` for name and `desc` for numeric fields |
-| `page` | integer, default 1 | At least 1 |
-| `page_size` | integer, default 10 | 1–100 |
+| `q` | optional string | Trimmed; case-insensitive substring search across `source_names`; maximum 100 characters |
+| `limit` | integer, default 20 | 1–100 |
+| `offset` | integer, default 0 | At least 0 |
 
 Country and role filters shown by the current UI are intentionally not part of
 the usable contract: the available player/match schemas contain no such
@@ -143,52 +140,37 @@ attributes. Do not accept a guessed country/role mapping. The UI will need
 approved enrichment or those filters must be removed/disabled in a later
 frontend task.
 
-**Response fields:** `items` containing `player_id`, `source_names`,
-`display_name`, `formats`
-observed in `player_format_statistics`, `matches`, `batting_runs`,
-`batting_average`, `batting_strike_rate`, `bowling_average`, and
-`bowling_economy_rate` where those source statistics exist; plus `page`,
-`page_size`, `total_items`, and `total_pages`. A format filter returns values
-for that format, otherwise the contract must clearly define career aggregation.
-The statistics fields are sourced from the derived-statistics schema; missing
-or incomplete values remain null.
+**Response fields:** `items` containing the imported `player_id` and preserved
+`source_names`, plus `total_items`, `limit`, and `offset`. Items are ordered by
+`player_id` ascending. MongoDB `_id` and import-only metadata are not returned.
+This milestone does not include player statistics; those require a separate
+statistics API backed by the derived-statistics collection.
 
-**Errors:** `422` invalid paging/filter/sort; `500`, `503`.
+**Errors:** `422` invalid query or pagination; `503` player data unavailable.
 
-**Consumer:** Explorer list/grid and player selectors. Search matches exact
-source names; canonical display-name selection is a product rule still to be
-decided.
+**Consumer:** Explorer list/grid and player selectors. Search matches source
+names and aliases by substring.
 
 ## `GET /api/v1/players/{player_id}`
 
 **Path:** `player_id`, exact source registry ID.
 
-**Query:** optional `format=all|test|odi|t20i`; default `all`.
+**Query:** none.
 
-Register the static `/api/v1/players/compare` route before this dynamic
-`/{player_id}` route so the word `compare` is not interpreted as a player ID.
+**Response fields:** the imported `player_id` and preserved `source_names`.
+The registry does not contain biography or statistics fields; these are not
+returned by this milestone's player detail endpoint.
 
-**Response fields:** `player_id`, `source_names`, `display_name`, `formats`,
-selected format
-summary (using only available fields from `player_career_statistics` or
-`player_format_statistics`), `format_breakdown` from format-level statistics,
-`yearly_statistics` from `player_yearly_statistics` (year and supported
-batting/bowling aggregates), and `recent_innings` if loaded from source
-innings/delivery data (match ID, format, date, innings number, observed
-batting runs, and not-out status only if correctly derived). Historical
-statistics must include completeness semantics where source output provides
-them.
+Player role, country, batting hand, venue pitch, strengths/weaknesses, and
+other prose insights are not source data. Do not return those as factual
+profile fields. A profile request returns `404` when `player_id` is absent and
+`503` if the required source data cannot be read.
 
-Home/away split is not available because the source has no reliable home/away
-field. Player role, country, batting hand, venue pitch, strengths/weaknesses,
-and other prose insights are not source data. Do not return those as factual
-profile fields. A profile request may return `404` when `player_id` is absent;
-return `503` if the required source data cannot be read.
+**Validation:** `player_id` is an exact source ID; no name-based matching is
+performed.
 
-**Validation:** format is an exact enum; unknown identifiers return `404`.
-
-**Consumer:** Profile summary cards, trend, format breakdown, recent form,
-bowling metrics. The screen currently calls these illustrative sample values.
+**Consumer:** Player Profile can use the registry identity and aliases. Profile
+statistics are outside this milestone.
 
 ## `GET /api/v1/players/compare`
 
