@@ -49,3 +49,14 @@ async def get_player(
         {"player_id": player_id},
         PLAYER_PROJECTION,
     )
+
+
+async def player_exists(
+    database: AsyncDatabase[dict[str, Any]],
+    player_id: str,
+) -> bool:
+    document = await database["players"].find_one(
+        {"player_id": player_id},
+        {"_id": False, "player_id": True},
+    )
+    return document is not None

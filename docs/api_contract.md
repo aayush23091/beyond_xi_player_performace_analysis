@@ -2,12 +2,13 @@
 
 ## Contract conventions
 
-This is a proposed `/api/v1` contract derived from the inspected routes and
-components. No endpoints exist yet. JSON field names use `snake_case`; dates
-use ISO 8601 (`YYYY-MM-DD` for cricket match dates, UTC RFC 3339 for event
-timestamps); numeric values are JSON numbers. Missing source values are `null`
-or omitted only where the schema explicitly says so, never replaced with
-invented zeroes. Responses are not sample data.
+This `/api/v1` contract is derived from the inspected routes and components.
+The Players directory, detail, and statistics endpoints are implemented;
+other listed endpoints remain planned. JSON field names use `snake_case`;
+dates use ISO 8601 (`YYYY-MM-DD` for cricket match dates, UTC RFC 3339 for
+event timestamps); numeric values are JSON numbers. Missing source values are
+`null` or omitted only where the schema explicitly says so, never replaced
+with invented zeroes. Responses are not sample data.
 
 General errors use:
 
@@ -42,7 +43,11 @@ the backend must not manufacture a substitute.
 | `GET /api/v1/meta` | Dataset, format, and serving capabilities | About page; explorer options; status labels |
 | `GET /api/v1/overview` | KPIs, time series, and metric-ranked performers | Overview |
 | `GET /api/v1/players` | Search, filter, sort, and paginate source players | Player Explorer and selectors |
-| `GET /api/v1/players/{player_id}` | Profile, format statistics, yearly trend, recent innings | Player Profile |
+| `GET /api/v1/players/{player_id}` | Player registry identity and aliases | Player Profile |
+| `GET /api/v1/players/{player_id}/statistics` | Career and format-level statistics | Player Profile |
+| `GET /api/v1/players/{player_id}/statistics/yearly` | Yearly player statistics | Player Profile |
+| `GET /api/v1/players/{player_id}/statistics/opposition` | Opposition statistics | Player Profile |
+| `GET /api/v1/players/{player_id}/statistics/venue` | Venue statistics | Player Profile |
 | `GET /api/v1/players/compare` | Side-by-side batting/bowling statistics | Player Comparison |
 | `POST /api/v1/predictions` | One point-in-time, single-innings score prediction | Performance Prediction |
 | `GET /api/v1/analytics/historical` | Year/format/venue historical aggregates | Historical Analytics |
@@ -143,8 +148,7 @@ frontend task.
 **Response fields:** `items` containing the imported `player_id` and preserved
 `source_names`, plus `total_items`, `limit`, and `offset`. Items are ordered by
 `player_id` ascending. MongoDB `_id` and import-only metadata are not returned.
-This milestone does not include player statistics; those require a separate
-statistics API backed by the derived-statistics collection.
+Player statistics are served by the statistics subresources below.
 
 **Errors:** `422` invalid query or pagination; `503` player data unavailable.
 
@@ -170,7 +174,36 @@ profile fields. A profile request returns `404` when `player_id` is absent and
 performed.
 
 **Consumer:** Player Profile can use the registry identity and aliases. Profile
-statistics are outside this milestone.
+statistics are served by the statistics subresources below.
+
+## `GET /api/v1/players/{player_id}/statistics`
+
+Returns records from `player_career_statistics` when `format` is omitted,
+preserving separate `super_over` records. The overall records have
+`format: "all"`. When `format=test|odi|t20i` is supplied, returns records from
+`player_format_statistics` instead; the response `scope` is `"format"` and
+`format_filter` identifies the requested format. An unfiltered response has
+`scope: "career"` and `format_filter: null`.
+
+## Player statistics subresources
+
+- `GET /api/v1/players/{player_id}/statistics/yearly`
+- `GET /api/v1/players/{player_id}/statistics/opposition`
+- `GET /api/v1/players/{player_id}/statistics/venue`
+
+Each accepts optional `format=test|odi|t20i`. Without a filter, rows from all
+formats are returned, with the source `format` retained per row. Yearly rows
+are ordered by year, then format and `super_over`; the grouped endpoints retain
+null opposition/venue dimensions and distinct `super_over` rows.
+
+All four endpoints return `player_id`, `scope`, `format_filter`, and `items`.
+Each item preserves the source dimensions, every derived-statistics metric,
+nulls, and completeness flags. The `scope` is `yearly`, `opposition`, or
+`venue` for those endpoints. MongoDB `_id`, `source_table`, and import
+provenance metadata are not exposed. An existing player with no matching
+statistics receives `200` with an empty `items` array; an unknown player
+receives `404`. Invalid formats receive `422`; unavailable database reads
+receive `503`.
 
 ## `GET /api/v1/players/compare`
 
@@ -336,7 +369,7 @@ dimensions.
 | --- | --- |
 | Overview | `/overview`; supported from players/matches/derived-statistics, with aggregate semantics |
 | Player Explorer | `/players`; country and role filters blocked pending enrichment |
-| Player Profile | `/players/{id}`; no home/away, unsupported biography, or invented insights |
+| Player Profile | `/players/{id}` and its `/statistics` subresources; no home/away, unsupported biography, or invented insights |
 | Player Comparison | `/players/compare`; supported source batting/bowling statistics |
 | Performance Prediction | `/predictions`; UI must collect exact source player and future match context, display a clearly labeled whole-run estimate and validated SHAP when available |
 | Historical Analytics | `/analytics/historical` and `/dismissals`; country, pitch style and undefined phases blocked |
