@@ -1,0 +1,59 @@
+from __future__ import annotations
+
+import logging
+from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pymongo.errors import PyMongoError
+
+from app.api.routes.health import router as health_router
+from app.core.config import Settings
+from app.core.logging import configure_logging
+from app.db.mongodb import (
+    close_mongodb,
+    initialize_mongodb,
+    verify_startup_connection,
+)
+
+logger = logging.getLogger(__name__)
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    resolved_settings = settings or Settings()
+    configure_logging(resolved_settings.log_level)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        await initialize_mongodb(app, resolved_settings)
+        try:
+            try:
+                await verify_startup_connection(app)
+            except PyMongoError as error:
+                logger.warning(
+                    "MongoDB startup connectivity check failed (%s)",
+                    type(error).__name__,
+                )
+            yield
+        finally:
+            await close_mongodb(app)
+
+    application = FastAPI(
+        title="Beyond XI API",
+        version="1.0.0",
+        lifespan=lifespan,
+    )
+    application.state.settings = resolved_settings
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=resolved_settings.cors_origin_list,
+        allow_credentials=False,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    application.include_router(health_router, prefix="/api/v1")
+    return application
+
+
+app = create_app()

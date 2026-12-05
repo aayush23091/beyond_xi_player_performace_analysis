@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+/backend/.env
+/backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 /data/processed/
 # Version explainability outputs while keeping other processed data ignored.
 !/data/processed/

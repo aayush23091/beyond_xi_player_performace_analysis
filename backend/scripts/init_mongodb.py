@@ -1,0 +1,115 @@
+from __future__ import annotations
+
+import asyncio
+import logging
+from typing import Any
+
+from fastapi import FastAPI
+from pydantic import ValidationError
+from pymongo import ASCENDING
+from pymongo.asynchronous.database import AsyncDatabase
+
+from app.core.config import Settings
+from app.core.logging import configure_logging
+from app.db.mongodb import close_mongodb, initialize_mongodb
+
+DATABASE_NAME = "beyond_xi"
+COLLECTION_NAMES = (
+    "users",
+    "players",
+    "matches",
+    "player_statistics",
+    "predictions",
+    "model_metadata",
+)
+
+logger = logging.getLogger(__name__)
+
+
+async def initialize_collections(
+    database: AsyncDatabase[dict[str, Any]],
+) -> None:
+    existing_collections = set(await database.list_collection_names())
+    for collection_name in COLLECTION_NAMES:
+        if collection_name not in existing_collections:
+            await database.create_collection(collection_name)
+
+    await database["users"].create_index(
+        [("email", ASCENDING)],
+        unique=True,
+    )
+    await database["players"].create_index(
+        [("player_id", ASCENDING)],
+        unique=True,
+    )
+    await database["matches"].create_index(
+        [("format", ASCENDING), ("match_id", ASCENDING)],
+        unique=True,
+    )
+    await database["player_statistics"].create_index(
+        [("player_id", ASCENDING), ("format", ASCENDING)],
+    )
+    await database["predictions"].create_index([("generated_at", ASCENDING)])
+    await database["predictions"].create_index(
+        [("expires_at", ASCENDING)],
+        expireAfterSeconds=0,
+    )
+    await database["predictions"].create_index(
+        [("player_id", ASCENDING), ("format", ASCENDING)],
+    )
+    await database["model_metadata"].create_index(
+        [("format", ASCENDING), ("model_version", ASCENDING)],
+        unique=True,
+    )
+
+
+async def run_initialization(settings: Settings | None = None) -> int:
+    app: FastAPI | None = None
+    result = 1
+    try:
+        resolved_settings = settings or Settings()
+        configure_logging(resolved_settings.log_level)
+        if resolved_settings.mongodb_database != DATABASE_NAME:
+            logger.error("MONGODB_DATABASE must be set to '%s'.", DATABASE_NAME)
+        else:
+            app = FastAPI()
+            await initialize_mongodb(app, resolved_settings)
+            await initialize_collections(app.state.mongodb_database)
+            result = 0
+    except ValidationError as error:
+        for detail in error.errors(
+            include_input=False,
+            include_context=False,
+            include_url=False,
+        ):
+            field_name = ".".join(str(part) for part in detail["loc"])
+            logger.error(
+                "MongoDB initialization settings validation failed for '%s': "
+                "%s (%s)",
+                field_name,
+                detail["msg"],
+                detail["type"],
+            )
+    except Exception as error:
+        logger.error("MongoDB initialization failed (%s).", type(error).__name__)
+    finally:
+        if app is not None:
+            try:
+                await close_mongodb(app)
+            except Exception as error:
+                logger.error(
+                    "Failed to close MongoDB client (%s).",
+                    type(error).__name__,
+                )
+                result = 1
+    if result == 0:
+        logger.info("MongoDB database '%s' is initialized.", DATABASE_NAME)
+    return result
+
+
+def main() -> None:
+    raise SystemExit(asyncio.run(run_initialization()))
+
+
+if __name__ == "__main__":
+    main()

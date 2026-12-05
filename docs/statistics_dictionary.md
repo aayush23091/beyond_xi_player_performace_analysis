@@ -16,6 +16,13 @@ and source-to-derived reconciliation checks. A consumed input table whose row
 count differs from the ingestion manifest stops the run before publishing
 output.
 
+For the supplied historical snapshot, the five physical output datasets contain
+5,754 career, 8,164 format, 26,463 yearly, 50,734 opposition, and 66,653 venue
+rows: **157,768 rows combined**. These are row counts across five distinct
+aggregation grains, not a count of unique players or non-overlapping
+observations. The per-dataset counts match `statistics_summary.json`; the
+combined total is their arithmetic sum.
+
 ## Output tables and dimensions
 
 Every row contains a player ID, the dimensions below, and separately prefixed
