@@ -9,11 +9,20 @@ from typing import Any
 import numpy as np
 
 from app.data.parquet_catalog import ParquetCatalog
-from app.data.model_loader import ModelMetadata, ModelRegistryError
+from app.data.model_loader import LoadedArtifacts, ModelMetadata, ModelRegistryError
 from app.repositories.predictions import (
     PredictionRepository,
     PredictionRepositoryError,
     PredictionWriteError,
+)
+from app.services.explanation import (
+    SHAPExplanationResult,
+    SHAPExplanationService,
+    ExplanationError,
+    UnsupportedModelError,
+    SHAPCalculationError,
+    AdditivityValidationError,
+    get_explanation_service,
 )
 from app.services.model_registry import ModelRegistryService
 from app.services.prediction_features import (
@@ -64,6 +73,10 @@ class PersistenceError(PredictionServiceError):
     """MongoDB persistence failed."""
 
 
+class ExplanationUnavailableError(PredictionServiceError):
+    """SHAP explanation could not be generated."""
+
+
 @dataclass(frozen=True)
 class PredictionResult:
     """Structured result of a successful prediction with persistence."""
@@ -88,14 +101,17 @@ class PredictionResult:
     history_cutoff_exclusive: date
     builder_version: str
     history_innings_considered: int
+    explanation_status: str
+    explanation_error_code: str | None
+    explanation: SHAPExplanationResult | None
 
 
 class PredictionService:
     """Application-level prediction service.
 
-    Orchestrates feature building, model inference, and persistence for a
-    single-innings batting runs prediction. Uses dependency injection for
-    testability without global mutable state.
+    Orchestrates feature building, model inference, SHAP explanation,
+    and persistence for a single-innings batting runs prediction.
+    Uses dependency injection for testability without global mutable state.
     """
 
     def __init__(
@@ -103,6 +119,7 @@ class PredictionService:
         catalog: ParquetCatalog,
         model_service: ModelRegistryService,
         repository: PredictionRepository,
+        explanation_service: SHAPExplanationService | None = None,
     ) -> None:
         if not isinstance(catalog, ParquetCatalog):
             raise PredictionServiceError("catalog must be a ParquetCatalog instance")
@@ -115,13 +132,16 @@ class PredictionService:
         self._model_service = model_service
         self._repository = repository
         self._feature_builder = PredictionFeatureBuilder(catalog)
+        self._explanation_service = explanation_service or get_explanation_service()
 
     def predict(self, context: PredictionContext) -> PredictionResult:
-        """Execute a full prediction: build features, infer, persist, return result.
+        """Execute a full prediction: build features, infer, explain, persist, return result.
 
         The result is returned only after the prediction document has been
         acknowledged by MongoDB. Any failure in feature building, inference,
         validation, or persistence raises an application-level error.
+        Explanation failures do not fail the prediction; they are recorded
+        in the result with status "unavailable".
         """
         if not self._model_service.is_ready():
             raise ModelRegistryUnavailableError("Model registry not ready")
@@ -165,6 +185,34 @@ class PredictionService:
                 f"Model produced non-finite prediction: {predicted_value}"
             )
 
+        # Generate SHAP explanation
+        explanation_status = "unavailable"
+        explanation_error_code: str | None = None
+        explanation: SHAPExplanationResult | None = None
+
+        try:
+            artifacts: LoadedArtifacts = self._model_service.get_artifacts(context.format)
+            explanation = self._explanation_service.explain(
+                fmt=context.format,
+                raw_features=features_array,
+                artifacts=artifacts,
+                prediction=predicted_value,
+            )
+            explanation_status = "available"
+            explanation_error_code = None
+        except UnsupportedModelError as e:
+            explanation_error_code = "unsupported_model"
+            logger.warning("SHAP unsupported for format %s: %s", context.format, e)
+        except AdditivityValidationError as e:
+            explanation_error_code = "shap_additivity_check_failed"
+            logger.warning("SHAP additivity check failed for format %s: %s", context.format, e)
+        except (SHAPCalculationError, ExplanationError) as e:
+            explanation_error_code = "shap_calculation_failed"
+            logger.warning("SHAP calculation failed for format %s: %s", context.format, e)
+        except Exception as e:
+            explanation_error_code = "shap_calculation_failed"
+            logger.warning("Unexpected SHAP error for format %s: %s", context.format, e)
+
         generated_at = datetime.now(timezone.utc)
         prediction_id = str(uuid.uuid4())
 
@@ -194,6 +242,9 @@ class PredictionService:
             "history_cutoff_exclusive": history_cutoff,
             "builder_version": provenance["builder_version"],
             "history_innings_considered": provenance["history_innings_considered"],
+            "explanation_status": explanation_status,
+            "explanation_error_code": explanation_error_code,
+            "explanation": self._serialize_explanation(explanation) if explanation else None,
         }
 
         try:
@@ -226,4 +277,24 @@ class PredictionService:
             history_cutoff_exclusive=history_cutoff,
             builder_version=provenance["builder_version"],
             history_innings_considered=provenance["history_innings_considered"],
+            explanation_status=explanation_status,
+            explanation_error_code=explanation_error_code,
+            explanation=explanation,
         )
+
+    def _serialize_explanation(self, explanation: SHAPExplanationResult) -> dict[str, Any]:
+        """Serialize explanation for MongoDB storage."""
+        return {
+            "method": explanation.method,
+            "output_scale": explanation.output_scale,
+            "expected_value": explanation.expected_value,
+            "additivity_residual": explanation.additivity_residual,
+            "contributions": [
+                {
+                    "feature": c.feature,
+                    "feature_value": c.feature_value,
+                    "shap_value": c.shap_value,
+                }
+                for c in explanation.contributions
+            ],
+        }

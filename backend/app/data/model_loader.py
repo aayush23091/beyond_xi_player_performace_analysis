@@ -9,10 +9,14 @@ from typing import Any
 
 import joblib
 import numpy as np
+import pandas as pd
 from scipy import sparse
 from sklearn.base import RegressorMixin
 
 from app.core.config import Settings
+
+# Import canonical predictor columns from the feature engineering implementation
+from prediction_features.engine import PREDICTOR_COLUMNS
 
 logger = logging.getLogger(__name__)
 
@@ -355,7 +359,15 @@ class ModelRegistry:
 
     def transform(self, fmt: str, features: np.ndarray) -> sparse.spmatrix | np.ndarray:
         artifacts = self.get_artifacts(fmt)
-        transformed = artifacts.preprocessor.transform(features)
+        # Convert numpy array to DataFrame with canonical predictor columns
+        # The fitted ColumnTransformer expects named columns
+        if features.ndim != 2 or features.shape[1] != len(PREDICTOR_COLUMNS):
+            raise ArtifactLoadError(
+                f"Format {fmt}: expected features shape (n_samples, {len(PREDICTOR_COLUMNS)}), "
+                f"got {features.shape}"
+            )
+        features_df = pd.DataFrame(features, columns=PREDICTOR_COLUMNS)
+        transformed = artifacts.preprocessor.transform(features_df)
         if not isinstance(transformed, (sparse.spmatrix, np.ndarray)):
             raise ArtifactLoadError(
                 f"Format {fmt}: preprocessor returned unexpected type {type(transformed)}"

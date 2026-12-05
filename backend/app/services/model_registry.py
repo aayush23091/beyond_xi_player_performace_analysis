@@ -5,6 +5,7 @@ from typing import Any
 
 from app.core.config import Settings
 from app.data import (
+    LoadedArtifacts,
     ModelMetadata,
     ModelRegistry,
     ModelRegistryError,
@@ -81,6 +82,11 @@ class ModelRegistryService:
         if not self.is_ready():
             raise ModelRegistryError("Model registry not ready")
         return self._registry.predict(fmt, features)
+
+    def get_artifacts(self, fmt: str) -> LoadedArtifacts:
+        if not self.is_ready():
+            raise ModelRegistryError("Model registry not ready")
+        return self._registry.get_artifacts(fmt)
 
 
 _model_registry_service: ModelRegistryService | None = None

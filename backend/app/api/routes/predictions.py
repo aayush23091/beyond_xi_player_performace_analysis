@@ -22,6 +22,7 @@ from app.schemas.predictions import (
     PredictionResponse,
     SHAPExplanation,
 )
+from app.services.explanation import SHAPExplanationResult
 from app.services.model_registry import ModelRegistryService, get_model_registry_service
 from app.services.players import PlayerDataUnavailableError, get_player
 from app.services.prediction import (
@@ -59,6 +60,23 @@ def _build_prediction_context(request: PredictionRequest) -> PredictionContext:
 
 
 def _result_to_response(result: PredictionResult) -> PredictionResponse:
+    explanation = None
+    if result.explanation is not None:
+        explanation = SHAPExplanation(
+            method=result.explanation.method,
+            output_scale=result.explanation.output_scale,
+            expected_value=result.explanation.expected_value,
+            additivity_residual=result.explanation.additivity_residual,
+            contributions=[
+                {
+                    "feature": c.feature,
+                    "feature_value": c.feature_value,
+                    "shap_value": c.shap_value,
+                }
+                for c in result.explanation.contributions
+            ],
+        )
+
     return PredictionResponse(
         prediction_id=result.prediction_id,
         player_id=result.player_id,
@@ -76,9 +94,9 @@ def _result_to_response(result: PredictionResult) -> PredictionResponse:
             history_cutoff_exclusive=result.history_cutoff_exclusive.isoformat(),
             prior_format_innings=result.history_innings_considered,
         ),
-        explanation_status="unavailable",
-        explanation_error_code=None,
-        explanation=None,
+        explanation_status=result.explanation_status,
+        explanation_error_code=result.explanation_error_code,
+        explanation=explanation,
     )
 
 
