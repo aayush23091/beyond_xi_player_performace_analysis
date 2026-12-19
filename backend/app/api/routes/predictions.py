@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import asyncio
 import uuid
 from datetime import date, datetime, timezone
 
@@ -151,7 +150,15 @@ async def create_prediction(
     context = _build_prediction_context(request)
 
     try:
-        result = await asyncio.to_thread(service.predict, context)
+        service.validate_forward_only(context)
+    except PredictionValidationError as error:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(error),
+        ) from error
+
+    try:
+        result = await service.predict(context)
     except PredictionContextError as error:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

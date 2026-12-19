@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 import uuid
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 import numpy as np
@@ -134,14 +135,30 @@ class PredictionService:
         self._feature_builder = PredictionFeatureBuilder(catalog)
         self._explanation_service = explanation_service or get_explanation_service()
 
-    def predict(self, context: PredictionContext) -> PredictionResult:
-        """Execute a full prediction: build features, infer, explain, persist, return result.
+    def validate_forward_only(self, context: PredictionContext) -> None:
+        """Enforce the approved forward-only date contract for a request.
 
-        The result is returned only after the prediction document has been
-        acknowledged by MongoDB. Any failure in feature building, inference,
-        validation, or persistence raises an application-level error.
-        Explanation failures do not fail the prediction; they are recorded
-        in the result with status "unavailable".
+        Delegates to the feature builder. The API layer calls this before
+        running a prediction so that a start date on or before the latest fully
+        ingested source match end date is rejected with the established
+        validation error (HTTP 422). Raises ``PredictionValidationError`` on
+        violation or when the source date metadata is missing/invalid.
+        """
+        self._feature_builder.validate_forward_only(context)
+
+    def build_prediction(
+        self, context: PredictionContext
+    ) -> tuple[PredictionResult, dict[str, Any]]:
+        """Synchronous CPU-bound stage: build features, infer, explain, document.
+
+        Does NOT persist to MongoDB. Returns the result and the persistable
+        prediction document. Model inference and SHAP execution run here and are
+        expected to be executed off the application event loop (e.g. via
+        ``asyncio.to_thread``) by the caller.
+
+        Any failure in feature building, inference, or validation raises an
+        application-level error. Explanation failures are recorded in the result
+        with status "unavailable" and do not fail the prediction.
         """
         if not self._model_service.is_ready():
             raise ModelRegistryUnavailableError("Model registry not ready")
@@ -213,25 +230,32 @@ class PredictionService:
             explanation_error_code = "shap_calculation_failed"
             logger.warning("Unexpected SHAP error for format %s: %s", context.format, e)
 
+        # One consistent creation timestamp for generated_at and expires_at.
         generated_at = datetime.now(timezone.utc)
+        expires_at = generated_at + timedelta(days=90)
         prediction_id = str(uuid.uuid4())
 
         provenance = feature_result.provenance
         history_cutoff = date.fromisoformat(provenance["history_cutoff_exclusive"])
 
+        match_start_date_value = (
+            context.match_start_date.isoformat()
+            if isinstance(context.match_start_date, date)
+            else context.match_start_date
+        )
+
         prediction_doc = {
             "prediction_id": prediction_id,
             "player_id": context.player_id,
             "format": context.format,
-            "match_start_date": context.match_start_date.isoformat()
-            if isinstance(context.match_start_date, date)
-            else context.match_start_date,
+            "match_start_date": match_start_date_value,
             "innings_number": context.innings_number,
             "opposition_team_id": context.opposition_team_id,
             "venue_id": context.venue_id,
             "venue_name": context.venue_name,
             "predicted_runs": predicted_value,
             "generated_at": generated_at,
+            "expires_at": expires_at,
             "model_type": model_meta.model_type,
             "model_version": model_meta.model_version,
             "artifact_sha256": model_meta.artifact_sha256,
@@ -239,7 +263,8 @@ class PredictionService:
             "feature_schema_version": model_meta.feature_schema_version,
             "feature_schema_sha256": "bdabd277b20d246f1b9689d4a9bf17039ee19b9f7eb92c95758657b89ef73dca",
             "source_snapshot_id": provenance["snapshot_id"],
-            "history_cutoff_exclusive": history_cutoff,
+            # BSON-compatible ISO-8601 date string (YYYY-MM-DD), not a date object.
+            "history_cutoff_exclusive": history_cutoff.isoformat(),
             "builder_version": provenance["builder_version"],
             "history_innings_considered": provenance["history_innings_considered"],
             "explanation_status": explanation_status,
@@ -247,14 +272,7 @@ class PredictionService:
             "explanation": self._serialize_explanation(explanation) if explanation else None,
         }
 
-        try:
-            self._repository.insert_prediction(prediction_doc)
-        except PredictionWriteError as e:
-            raise PersistenceError(f"MongoDB write failed: {e}") from e
-        except PredictionRepositoryError as e:
-            raise PersistenceError(f"MongoDB error: {e}") from e
-
-        return PredictionResult(
+        result = PredictionResult(
             prediction_id=prediction_id,
             player_id=context.player_id,
             format=context.format,
@@ -281,6 +299,32 @@ class PredictionService:
             explanation_error_code=explanation_error_code,
             explanation=explanation,
         )
+        return result, prediction_doc
+
+    async def predict(self, context: PredictionContext) -> PredictionResult:
+        """Execute a full prediction asynchronously.
+
+        Orchestrates the synchronous CPU-bound stage (feature building, model
+        inference, SHAP) off the application event loop, then persists the
+        document by awaiting the async repository directly on the application
+        event loop that owns the AsyncMongoClient.
+
+        The result is returned only after the prediction document has been
+        acknowledged by MongoDB. Any failure in feature building, inference,
+        validation, or persistence raises an application-level error.
+        Explanation failures do not fail the prediction; they are recorded
+        in the result with status "unavailable".
+        """
+        result, document = await asyncio.to_thread(self.build_prediction, context)
+
+        try:
+            await self._repository.insert_prediction(document)
+        except PredictionWriteError as e:
+            raise PersistenceError(f"MongoDB write failed: {e}") from e
+        except PredictionRepositoryError as e:
+            raise PersistenceError(f"MongoDB error: {e}") from e
+
+        return result
 
     def _serialize_explanation(self, explanation: SHAPExplanationResult) -> dict[str, Any]:
         """Serialize explanation for MongoDB storage."""

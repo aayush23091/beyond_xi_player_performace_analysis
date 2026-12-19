@@ -526,6 +526,40 @@ class ParquetCatalog:
         result = df.loc[mask]
         return self._project(result, columns)
 
+    def latest_match_end_date(self) -> date | None:
+        """Return the latest fully ingested source match end date.
+
+        The end date of a match is the last element of its ``dates`` list (the
+        same definition used by the offline feature engine). The result is the
+        maximum end date across every match in the loaded snapshot, regardless
+        of format. Dates are compared as calendar dates (``datetime.date``)
+        with no timezone component, matching the request ``match_start_date``
+        semantics.
+
+        Returns ``None`` when the snapshot contains no match with a usable
+        (non-empty, ISO-8601 parseable) end date. Callers must treat ``None``
+        as "source date metadata missing or invalid" and fail explicitly.
+        """
+        self._require_loaded()
+        df = self._frame("matches")
+        latest: date | None = None
+        for dates in df["dates"]:
+            if dates is None:
+                continue
+            try:
+                last = list(dates)[-1]
+            except (TypeError, IndexError):
+                continue
+            if last is None:
+                continue
+            try:
+                end = date.fromisoformat(str(last))
+            except (TypeError, ValueError):
+                continue
+            if latest is None or end > latest:
+                latest = end
+        return latest
+
     def get_innings(
         self,
         match_ids: str | list[str] | None = None,

@@ -21,6 +21,7 @@ from app.db.mongodb import (
     verify_startup_connection,
 )
 from app.services.model_registry import get_model_registry_service
+from app.repositories.predictions import ensure_predictions_ttl_index
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +41,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 logger.warning(
                     "MongoDB startup connectivity check failed (%s)",
                     type(error).__name__,
+                )
+
+            try:
+                await ensure_predictions_ttl_index(app.state.mongodb_database)
+                logger.info("Prediction TTL index ensured")
+            except Exception as error:
+                logger.error(
+                    "Prediction TTL index initialization failed (%s)",
+                    type(error).__name__,
+                )
+                if resolved_settings.beyond_xi_env == "production":
+                    raise
+                logger.warning(
+                    "Continuing startup without prediction TTL index "
+                    "(non-production)"
                 )
 
             try:

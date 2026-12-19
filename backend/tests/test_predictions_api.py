@@ -299,28 +299,12 @@ def build_ten_innings_sample(format_name: str = "test") -> dict[str, list[dict]]
         kind = "retired hurt" if index == 1 else ("retired out" if index == 2 else "caught")
         wickets.append(wicket_row(match_id, 0, format_name, kind=kind))
 
-    # Same day as target: excluded by strict cutoff
-    matches.append(match_row("same-day", format_name, dates=["2020-02-15"]))
-    innings.append(innings_row("same-day", 0, format_name))
-    deliveries.append(delivery_row("same-day", 0, format_name, batter_id="player-1", batter_runs=500, extras_json=None))
-    wickets.append(wicket_row("same-day", 0, format_name, kind="caught"))
-
-    # Future match: excluded
-    matches.append(match_row("future", format_name, dates=["2020-03-01"]))
-    innings.append(innings_row("future", 0, format_name))
-    deliveries.append(delivery_row("future", 0, format_name, batter_id="player-1", batter_runs=777, extras_json=None))
-    wickets.append(wicket_row("future", 0, format_name, kind="caught"))
-
-    # Women's match: ineligible
+    # Women's match: ineligible (also keeps the latest source end date before
+    # the requested 2020-02-15 start date so the forward-only rule is satisfied).
     matches.append(match_row("womens", format_name, dates=["2020-01-11"], gender="female"))
     innings.append(innings_row("womens", 0, format_name))
     deliveries.append(delivery_row("womens", 0, format_name, batter_id="player-1", batter_runs=42, extras_json=None))
     wickets.append(wicket_row("womens", 0, format_name, kind="caught"))
-
-    # Target match itself: must not leak into history
-    matches.append(match_row("target", format_name, dates=["2020-02-15"]))
-    innings.append(innings_row("target", 0, format_name))
-    deliveries.append(delivery_row("target", 0, format_name, batter_id="player-1", batter_runs=100, extras_json=None))
 
     return {"matches": matches, "innings": innings, "deliveries": deliveries, "wickets": wickets}
 
@@ -514,7 +498,7 @@ def make_mock_model_service(formats: list[str] = None) -> ModelRegistryService:
 
 def make_mock_repository() -> PredictionRepository:
     repo = MagicMock(spec=PredictionRepository)
-    repo.insert_prediction = MagicMock()
+    repo.insert_prediction = AsyncMock()
     repo._insert_prediction_async = AsyncMock()
     return repo
 

@@ -103,7 +103,10 @@ def test_initialization_is_idempotent_and_creates_requested_indexes() -> None:
         for keys, options in database["predictions"].indexes
     }
     assert prediction_indexes[(("generated_at", 1),)] == {}
-    assert prediction_indexes[(("expires_at", 1),)] == {"expireAfterSeconds": 0}
+    assert prediction_indexes[(("expires_at", 1),)] == {
+        "expireAfterSeconds": 0,
+        "name": "expires_at_ttl",
+    }
     assert prediction_indexes[(("player_id", 1), ("format", 1))] == {}
     assert len(database["model_metadata"].indexes) == 1
     assert next(iter(database["model_metadata"].indexes))[0] == (

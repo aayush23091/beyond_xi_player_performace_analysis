@@ -296,6 +296,44 @@ class PredictionFeatureBuilder:
         )
         return FeatureResult(features=features, provenance=provenance)
 
+    def latest_source_end_date(self) -> date | None:
+        """Return the latest fully ingested source match end date.
+
+        Delegates to the catalog. ``None`` means the source date metadata is
+        missing or invalid and the forward-only rule cannot be verified.
+        """
+        return self._catalog.latest_match_end_date()
+
+    def validate_forward_only(self, context: PredictionContext) -> None:
+        """Enforce the approved forward-only date contract.
+
+        The prediction start date must be strictly later than the latest fully
+        ingested source match end date (see
+        ``docs/prediction_contract_decision.md``). A prediction dated on or
+        before the latest source date would be backtesting rather than a forward
+        prediction, which is not a v1 capability.
+
+        Dates are compared as calendar dates (``datetime.date``) with no
+        timezone component, matching the request ``match_start_date`` semantics.
+
+        Raises:
+            PredictionValidationError: if the start date is not strictly after
+                the latest source end date, or if the latest source end date
+                cannot be determined (missing/invalid source date metadata).
+        """
+        match_start = _parse_match_date(context.match_start_date)
+        latest_source_end = self.latest_source_end_date()
+        if latest_source_end is None:
+            raise PredictionValidationError(
+                "Cannot validate forward-only date: latest ingested source "
+                "match end date is missing or invalid"
+            )
+        if match_start <= latest_source_end:
+            raise PredictionValidationError(
+                f"match_start_date must be later than the latest ingested "
+                f"source match end date ({latest_source_end.isoformat()})"
+            )
+
     # -------------------------------------------------------- venue validation
 
     def _resolve_venue(

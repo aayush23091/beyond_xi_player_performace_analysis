@@ -6,10 +6,11 @@ a live MongoDB server or real trained model artifacts.
 
 from __future__ import annotations
 
+import asyncio
 import math
 import shutil
 import tempfile
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -431,7 +432,7 @@ def make_mock_model_service(formats: list[str] = None) -> ModelRegistryService:
 def make_mock_repository() -> PredictionRepository:
     """Create a PredictionRepository mock."""
     repo = MagicMock(spec=PredictionRepository)
-    repo.insert_prediction = MagicMock()
+    repo.insert_prediction = AsyncMock()
     return repo
 
 
@@ -452,7 +453,7 @@ class TestPredictionServiceSuccess:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             assert isinstance(result, PredictionResult)
             assert result.format == "test"
@@ -481,7 +482,7 @@ class TestPredictionServiceSuccess:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("odi")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             assert result.format == "odi"
             assert result.model_type == "sklearn.ensemble.RandomForestRegressor"
@@ -501,7 +502,7 @@ class TestPredictionServiceSuccess:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("t20i")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             assert result.format == "t20i"
             assert result.model_type == "xgboost.XGBRegressor"
@@ -526,7 +527,7 @@ class TestFormatSpecificModelSelection:
                 service = PredictionService(catalog, model_service, repository)
 
                 context = standard_context(fmt)
-                result = service.predict(context)
+                result = asyncio.run(service.predict(context))
 
                 expected_type = "xgboost.XGBRegressor" if fmt != "odi" else "sklearn.ensemble.RandomForestRegressor"
                 assert result.model_type == expected_type
@@ -544,7 +545,7 @@ class TestFormatSpecificModelSelection:
 
             context = standard_context("t20i")
             with pytest.raises(UnsupportedFormatError, match="t20i"):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -559,7 +560,7 @@ class TestFormatSpecificModelSelection:
 
             context = standard_context("test")
             with pytest.raises(ModelRegistryUnavailableError):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -576,7 +577,7 @@ class TestFeatureVectorPassing:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             # Verify predict was called with correct shape
             predict_call = model_service.predict.call_args
@@ -597,7 +598,7 @@ class TestFeatureVectorPassing:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            service.predict(context)
+            asyncio.run(service.predict(context))
 
             predict_call = model_service.predict.call_args
             called_features = predict_call[0][1]
@@ -621,7 +622,7 @@ class TestFeatureProvenance:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             assert result.source_snapshot_id == catalog.snapshot_metadata().snapshot_id
         finally:
@@ -636,7 +637,7 @@ class TestFeatureProvenance:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test", match_start_date="2020-02-15")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             assert result.history_cutoff_exclusive == date(2020, 2, 15)
         finally:
@@ -651,7 +652,7 @@ class TestFeatureProvenance:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             assert result.builder_version == BUILDER_VERSION
         finally:
@@ -666,7 +667,7 @@ class TestFeatureProvenance:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             assert result.history_innings_considered == 10
         finally:
@@ -685,7 +686,7 @@ class TestPredictionValidation:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             assert result.predicted_runs == 42.5
         finally:
@@ -702,7 +703,7 @@ class TestPredictionValidation:
 
             context = standard_context("test")
             with pytest.raises(InvalidPredictionOutputError, match="non-finite"):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -717,7 +718,7 @@ class TestPredictionValidation:
 
             context = standard_context("test")
             with pytest.raises(InvalidPredictionOutputError, match="non-finite"):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -732,7 +733,7 @@ class TestPredictionValidation:
 
             context = standard_context("test")
             with pytest.raises(InvalidPredictionOutputError, match="non-finite"):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -747,7 +748,7 @@ class TestPredictionValidation:
 
             context = standard_context("test")
             with pytest.raises(InvalidPredictionOutputError, match="empty"):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -765,7 +766,7 @@ class TestErrorHandling:
 
             context = standard_context("first_class")
             with pytest.raises(UnsupportedFormatError):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -780,7 +781,7 @@ class TestErrorHandling:
             # Invalid date format
             context = standard_context("test", match_start_date="not-a-date")
             with pytest.raises(PredictionContextError):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -795,7 +796,7 @@ class TestErrorHandling:
 
             context = standard_context("test")
             with pytest.raises(ModelRegistryUnavailableError):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -810,7 +811,7 @@ class TestErrorHandling:
 
             context = standard_context("test")
             with pytest.raises(InferenceError, match="Model inference failed"):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -825,7 +826,7 @@ class TestErrorHandling:
 
             context = standard_context("test")
             with pytest.raises(InferenceError, match="Model inference failed"):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -840,7 +841,7 @@ class TestErrorHandling:
 
             context = standard_context("test")
             with pytest.raises(PersistenceError, match="MongoDB error"):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -855,7 +856,7 @@ class TestErrorHandling:
 
             context = standard_context("test")
             with pytest.raises(PersistenceError, match="MongoDB write failed"):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -870,7 +871,7 @@ class TestErrorHandling:
 
             context = standard_context("test")
             with pytest.raises(PersistenceError):
-                service.predict(context)
+                asyncio.run(service.predict(context))
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -889,7 +890,7 @@ class TestPersistenceBehavior:
 
             context = standard_context("test")
             with pytest.raises(PersistenceError):
-                service.predict(context)
+                asyncio.run(service.predict(context))
 
             # Verify result was not returned (exception was raised)
         finally:
@@ -904,7 +905,7 @@ class TestPersistenceBehavior:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             # Verify insert was called before result returned
             repository.insert_prediction.assert_called_once()
@@ -921,7 +922,7 @@ class TestPersistenceBehavior:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             # Verify the document passed to repository has BSON-compatible types
             call_args = repository.insert_prediction.call_args[0][0]
@@ -942,10 +943,21 @@ class TestPersistenceBehavior:
             assert isinstance(call_args["feature_schema_version"], str)
             assert isinstance(call_args["feature_schema_sha256"], str)
             assert isinstance(call_args["source_snapshot_id"], str)
-            # history_cutoff_exclusive should be a date object
-            assert isinstance(call_args["history_cutoff_exclusive"], date)
+            # history_cutoff_exclusive is stored as an ISO-8601 date string
+            # (BSON-compatible), not a datetime.date object.
+            assert isinstance(call_args["history_cutoff_exclusive"], str)
+            assert call_args["history_cutoff_exclusive"] == "2020-02-15"
             assert isinstance(call_args["builder_version"], str)
             assert isinstance(call_args["history_innings_considered"], int)
+            # H1: every new document carries a UTC-aware expires_at exactly
+            # 90 days after the single generated_at timestamp.
+            assert isinstance(call_args["generated_at"], datetime)
+            assert call_args["generated_at"].tzinfo is not None
+            assert isinstance(call_args["expires_at"], datetime)
+            assert call_args["expires_at"].tzinfo is not None
+            assert call_args["expires_at"] - call_args["generated_at"] == timedelta(
+                days=90
+            )
         finally:
             shutil.rmtree(root, ignore_errors=True)
 
@@ -958,7 +970,7 @@ class TestPersistenceBehavior:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             # Verify all required fields from the contract are present
             assert hasattr(result, "prediction_id")
@@ -993,7 +1005,7 @@ class TestPersistenceBehavior:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             # Model provenance from registry
             assert result.model_type == "xgboost.XGBRegressor"
@@ -1023,7 +1035,7 @@ class TestNoDuplicateDocuments:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            service.predict(context)
+            asyncio.run(service.predict(context))
 
             assert repository.insert_prediction.call_count == 1
         finally:
@@ -1043,8 +1055,8 @@ class TestNoMutation:
 
             context = standard_context("test")
             # Call predict twice
-            result1 = service.predict(context)
-            result2 = service.predict(context)
+            result1 = asyncio.run(service.predict(context))
+            result2 = asyncio.run(service.predict(context))
 
             # Both should succeed and have same predicted value
             assert result1.predicted_runs == result2.predicted_runs == 42.5
@@ -1067,7 +1079,7 @@ class TestDependencyInjection:
             service = PredictionService(catalog, model_service, repository)
 
             context = standard_context("test")
-            result = service.predict(context)
+            result = asyncio.run(service.predict(context))
 
             # Verify full flow
             assert isinstance(result, PredictionResult)

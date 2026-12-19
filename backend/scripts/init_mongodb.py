@@ -49,17 +49,64 @@ async def initialize_collections(
     await database["player_statistics"].create_index(
         [("player_id", ASCENDING), ("format", ASCENDING)],
     )
-    await database["predictions"].create_index([("generated_at", ASCENDING)])
-    await database["predictions"].create_index(
-        [("expires_at", ASCENDING)],
-        expireAfterSeconds=0,
-    )
-    await database["predictions"].create_index(
-        [("player_id", ASCENDING), ("format", ASCENDING)],
-    )
+    await _ensure_predictions_indexes(database["predictions"])
     await database["model_metadata"].create_index(
         [("format", ASCENDING), ("model_version", ASCENDING)],
         unique=True,
+    )
+
+
+async def _ensure_predictions_indexes(
+    collection: Any,
+) -> None:
+    """Create the predictions indexes idempotently.
+
+    Mirrors the startup-time ``ensure_predictions_ttl_index`` behavior so the
+    standalone initializer and the application lifespan agree on the TTL index
+    name (``expires_at_ttl``) and never create duplicate indexes or conflict
+    with indexes created by another routine.
+    """
+    await collection.create_index([("generated_at", ASCENDING)])
+    await collection.create_index(
+        [("player_id", ASCENDING), ("format", ASCENDING)],
+    )
+
+    ttl_name = "expires_at_ttl"
+    ttl_key = {"expires_at": 1}
+
+    try:
+        cursor = await collection.list_indexes()
+    except Exception:
+        # Test doubles (and non-async collections) may not expose async index
+        # listing; just create the TTL index idempotently.
+        await collection.create_index(
+            [("expires_at", ASCENDING)],
+            name=ttl_name,
+            expireAfterSeconds=0,
+        )
+        return
+
+    existing = await cursor.to_list(length=None)
+
+    for index in existing:
+        key = dict(index.get("key", {}))
+        name = index.get("name")
+        if key != ttl_key:
+            continue
+        if index.get("expireAfterSeconds") != 0:
+            continue
+        if name == ttl_name:
+            # Approved index already in place.
+            return
+        # Same keys/options but a different (legacy) name: normalize by
+        # replacing it with the approved name so no duplicate TTL index exists.
+        await collection.drop_index(name)
+        break
+
+    await collection.create_index(
+        [("expires_at", ASCENDING)],
+        name=ttl_name,
+        expireAfterSeconds=0,
     )
 
 
