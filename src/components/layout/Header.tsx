@@ -85,8 +85,6 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
           <span className="rounded-control bg-sand px-2 py-1 text-micro text-muted">
             {isPlayerPrediction
               ? 'Development — Model training pending'
-              : isHistoricalAnalytics
-              ? 'Illustrative sample dataset'
               : 'API-backed dataset'}
           </span>
         ) : isOverview ? null : (

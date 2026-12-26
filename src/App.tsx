@@ -6,7 +6,6 @@ import PlayerExplorerPage from './pages/PlayerExplorer/PlayerExplorerPage'
 import PlayerProfilePage from './pages/PlayerProfile/PlayerProfilePage'
 import PerformancePredictionPage from './pages/PerformancePrediction/PerformancePredictionPage'
 import HistoricalAnalyticsPage from './pages/HistoricalAnalytics/HistoricalAnalyticsPage'
-import { players } from './pages/PlayerExplorer/playerData'
 import AboutProjectPage from './pages/AboutProject/AboutProjectPage'
 import LandingPage from './pages/Landing/LandingPage'
 import NotFoundPage from './pages/NotFound/NotFoundPage'
@@ -33,13 +32,7 @@ function DashboardApp() {
         ) : activePage === 'Performance Prediction' ? (
           <PerformancePredictionPage />
         ) : activePage === 'Historical Analytics' ? (
-          <HistoricalAnalyticsPage
-            onNavigate={onNavigate}
-            onViewProfile={(playerName) => {
-              const player = players.find((item) => item.name === playerName)
-              if (player) onNavigate('Player Profile', player.id)
-            }}
-          />
+          <HistoricalAnalyticsPage onNavigate={onNavigate} />
         ) : activePage === 'About the Project' ? (
           <AboutProjectPage onNavigate={onNavigate} />
         ) : (

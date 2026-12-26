@@ -122,3 +122,64 @@ independently verified against raw JSON merely because a summary check passes.
 The focused automated reconciliation test separately recomputes selected
 player-innings directly from original Cricsheet JSON and compares them with the
 derived result.
+
+## Historical analytics aggregates (Checkpoint 3.11B)
+
+The Historical Analytics endpoints serve cross-player aggregates derived from the
+tables above and the normalized wickets dataset. They do not introduce new
+collections or Parquet files.
+
+### Yearly trends (`GET /api/v1/analytics/historical`)
+
+- **Source:** `player_yearly_statistics` rows in MongoDB (`player_statistics`
+  collection, `source_table = "player_yearly_statistics"`), filtered to the
+  requested format(s) and `super_over = false`.
+- **Grouping:** one point per year. `format=all` groups the three source formats
+  together in one aggregation, so it is a genuine combined aggregate, not an
+  average of Test, ODI and T20I results.
+- **Totals:** `runs = sum(batting_runs)`, `wickets = sum(bowling_wickets)`,
+  `matches =` the distinct match count for that year/format from the
+  authoritative `matches` collection (player match counts are never summed).
+- **Ratios (from summed numerators and denominators, never averaged per player):**
+  `batting_average = sum(batting_runs) / sum(batting_outs)`,
+  `batting_strike_rate = 100 * sum(batting_runs) / sum(batting_balls_faced)`,
+  `bowling_average = sum(bowling_runs_conceded) / sum(bowling_wickets)`,
+  `bowling_economy_rate = 6 * sum(bowling_runs_conceded) / sum(bowling_legal_balls)`,
+  `bowling_strike_rate = sum(bowling_legal_balls) / sum(bowling_wickets)`.
+- **Nullability:** a ratio is `null` when its denominator is zero or any
+  contributing record's `*_complete` flag is false (incomplete source value).
+  Missing values are never converted to zero.
+- **Super-over handling:** `super_over = true` records are excluded.
+- **Partial year:** the latest covered year is marked `partial: true` when the
+  latest source match date (or the current date when no catalog snapshot is
+  loaded) falls inside that year.
+
+### Dismissal distribution (`GET /api/v1/analytics/historical/dismissals`)
+
+- **Source:** the normalized `wickets` Parquet dataset via the Parquet catalog,
+  joined to `innings` on `(match_id, format, innings_order)` and to `matches` on
+  `(match_id, format)` for the match year (first `dates` element).
+- **Categories:** all 14 source `kind` values are preserved and never merged:
+  `bowled`, `caught`, `caught and bowled`, `lbw`, `stumped`, `hit wicket`,
+  `run out`, `retired hurt`, `retired out`, `retired not out`,
+  `obstructing the field`, `hit the ball twice`, `handled the ball`, `timed out`.
+- **Bowler credit:** `bowler_credited = true` for `bowled`, `caught`,
+  `caught and bowled`, `hit wicket`, `lbw`, `stumped`; all other kinds are
+  non-bowler-credited. This distinguishes bowler-credited wickets from
+  non-bowler-credited dismissals.
+- **Share:** `count / total_dismissals`, `null` when `total_dismissals` is 0.
+- **Super-over handling:** dismissals in super-over innings are excluded.
+- **Caching:** the year-by-kind count matrix is cached in-process by
+  `(catalog snapshot_id, format)`; a changed dataset snapshot changes the
+  snapshot id and cannot reuse stale cached counts.
+
+### Known limitations
+
+- Yearly trends are only as complete as the derived `player_yearly_statistics`
+  grain; the earliest covered year depends on the ingested Cricsheet snapshot
+  and is reported in `coverage`, not assumed.
+- The dismissal distribution does not identify pace/spin or fielder attributes
+  beyond the source `kind` and bowler-credit classification.
+- Venue, country and phase breakdowns remain unavailable for Historical
+  Analytics because the normalized source has no reliable host/country field,
+  no bowler pace/spin style, and no agreed phase definitions.

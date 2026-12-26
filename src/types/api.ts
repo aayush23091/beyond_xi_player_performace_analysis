@@ -294,6 +294,58 @@ export interface PlayerComparisonResponse {
   players: PlayerComparisonEntry[]
 }
 
+export type AnalyticsFormat = 'all' | 'test' | 'odi' | 't20i'
+
+export interface HistoricalFilters {
+  format: AnalyticsFormat
+  start_year: number | null
+  end_year: number | null
+}
+
+export interface HistoricalCoverage {
+  coverage_start_year: number | null
+  coverage_end_year: number | null
+  first_year: number | null
+  last_year: number | null
+  as_of: string
+  coverage_end_partial: boolean
+  partial_years: number[]
+}
+
+export interface HistoricalTrendPoint {
+  year: number
+  format: string
+  matches: number
+  runs: number | null
+  wickets: number | null
+  batting_average: number | null
+  batting_strike_rate: number | null
+  bowling_average: number | null
+  bowling_economy_rate: number | null
+  bowling_strike_rate: number | null
+  partial: boolean
+}
+
+export interface HistoricalTrendsResponse {
+  filters: HistoricalFilters
+  coverage: HistoricalCoverage
+  points: HistoricalTrendPoint[]
+}
+
+export interface DismissalItem {
+  kind: string
+  count: number
+  share: number | null
+  bowler_credited: boolean | null
+}
+
+export interface DismissalAnalyticsResponse {
+  filters: HistoricalFilters
+  items: DismissalItem[]
+  total_dismissals: number
+  coverage: HistoricalCoverage
+}
+
 export interface HealthResponse {
   status: HealthStatus
 }

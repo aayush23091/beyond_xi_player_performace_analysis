@@ -3,8 +3,10 @@
 ## Contract conventions
 
 This `/api/v1` contract is derived from the inspected routes and components.
-The Players directory, detail, statistics, and Matches endpoints are
-implemented; other listed endpoints remain planned. JSON field names use
+The Players directory, detail, statistics, Matches, Overview and Historical
+Analytics (yearly trends and dismissal distribution, Checkpoint 3.11B)
+endpoints are implemented; other listed endpoints remain planned. JSON field
+names use
 `snake_case`; dates use ISO 8601 (`YYYY-MM-DD` for cricket match dates, UTC
 RFC 3339 for event timestamps); numeric values are JSON numbers. Missing source
 values are `null` or omitted only where the schema explicitly says so, never
@@ -52,7 +54,7 @@ the backend must not manufacture a substitute.
 | `GET /api/v1/players/{player_id}/statistics/venue` | Venue statistics | Player Profile |
 | `GET /api/v1/players/compare` | Side-by-side batting/bowling statistics | Player Comparison |
 | `POST /api/v1/predictions` | One point-in-time, single-innings score prediction | Performance Prediction |
-| `GET /api/v1/analytics/historical` | Year/format/venue historical aggregates | Historical Analytics |
+| `GET /api/v1/analytics/historical` | Year/format historical aggregates | Historical Analytics |
 | `GET /api/v1/analytics/historical/dismissals` | Wicket-kind distribution | Historical Analytics |
 | `GET /api/v1/health/live` | Process liveness | Deployment probes |
 | `GET /api/v1/health/ready` | MongoDB/data/model readiness | Deployment probes; status indicators |
@@ -419,43 +421,121 @@ authenticated revisit/share contract is approved.
 
 ## `GET /api/v1/analytics/historical`
 
-**Query parameters:** `format=all|test|odi|t20i` (default `all`),
-`start_year` and `end_year` (both optional, inclusive), optional `venue_id`,
-`metric=batting_average|batting_strike_rate|batting_runs|bowling_average|
-bowling_economy_rate|bowling_strike_rate` (where applicable).
+**Status:** implemented (Checkpoint 3.11B, backend only).
 
-**Response fields:** resolved `filters`, `coverage`, `summary` computed from
-source counts/denominators, and `series` grouped by year (and format for
-`all`) with numerator/denominator-backed supported metric values. Venue-level
-results may be grouped by source `venue_id`/`venue` from
-`player_venue_statistics`. Include no country grouping unless a canonical,
-verified team/country map is introduced.
+**Query parameters:** `format=all|test|odi|t20i` (default `all`), and optional
+inclusive `start_year` / `end_year` integers. `venue_id` and `metric` from the
+earlier plan are not part of this checkpoint's contract; venue-level breakdowns
+remain planned. When `start_year`/`end_year` are omitted the series covers the
+full actual dataset coverage for the requested format.
 
-**Validation:** start year cannot exceed end year; selected metric must exist
-for the selected discipline; reject years outside available coverage or return
-an empty series with actual coverage clearly identified. The checked-in
-prediction feature data starts in 2001; broader historical bounds must be
-derived from the source catalog, not copied from the illustrative 1990–2024
-UI periods.
+**Data source:** the pre-aggregated MongoDB `player_yearly_statistics` rows in
+`player_statistics` (`source_table = "player_yearly_statistics"`), filtered to
+the requested format(s) and `super_over = false`. Deliveries are not scanned
+per request. `format=all` aggregates the three source formats in one query, so
+it is a genuine combined aggregate, not an arithmetic average of Test, ODI and
+T20I results.
 
-**Errors:** `422`, `500`, `503`.
+**Response fields:**
 
-**Consumer:** Historical Analytics scoring trend, supported venue/history
-statistics and summary cards.
+- `filters`: `{format, start_year, end_year}` — the `start_year`/`end_year`
+  echo the caller's inclusive request values (or `null` when omitted).
+- `coverage`: `{coverage_start_year, coverage_end_year, first_year, last_year,
+  as_of, coverage_end_partial, partial_years}`. `coverage_start_year` and
+  `coverage_end_year` are the first and last years actually present in the
+  yearly table for the requested format; `first_year`/`last_year` are the
+  bounds of the returned `points` (`null` when the series is empty); `as_of` is
+the latest source match date in the Parquet catalog (or the current UTC date
+  when the catalog is unavailable); `coverage_end_partial` is `true` when
+  `as_of` falls inside or before the latest covered year; `partial_years`
+  lists the covered years flagged partial.
+- `points`: one entry per year, ordered by year ascending, each containing:
+  `year`, `format` (the requested format selector), `matches`, `runs`,
+  `wickets`, `batting_average`, `batting_strike_rate`, `bowling_average`,
+  `bowling_economy_rate`, `bowling_strike_rate`, and `partial` (true only for a
+  year that has not yet completed, e.g. 2026 in the checked-in dataset).
+
+**Metric formulas (ratios are computed from summed numerators and
+  denominators, never by averaging player averages):**
+
+- `batting_average` = `sum(batting_runs) / sum(batting_outs)`
+- `batting_strike_rate` = `100 * sum(batting_runs) / sum(batting_balls_faced)`
+- `bowling_average` = `sum(bowling_runs_conceded) / sum(bowling_wickets)`
+- `bowling_economy_rate` = `6 * sum(bowling_runs_conceded) / sum(bowling_legal_balls)`
+- `bowling_strike_rate` = `sum(bowling_legal_balls) / sum(bowling_wickets)`
+- `runs` = `sum(batting_runs)`, `wickets` = `sum(bowling_wickets)`.
+
+**Nullability:** a ratio is `null` when its denominator is zero or a required
+source value is incomplete (any contributing yearly record has its `*_complete`
+flag false or a missing value). Missing values are never coerced to zero; a
+current total of zero is preserved (`runs: 0`), while its undefined ratio is
+`null`.
+
+**Match counting:** `matches` is the number of distinct matches in that year for
+the requested format, counted from the authoritative `matches` collection by
+`match_id`; the match year is the first element of the stored `dates` list
+(matching the derived-statistics yearly grain). Player-level match counts are
+never summed because the same match appears once per participating player.
+
+**Super-over handling:** all records and dismissals with `super_over = true` are
+excluded from every trend aggregate.
+
+**Partial-year behaviour:** the latest covered year is the current, incomplete
+season when `as_of` falls inside it; its point carries `partial: true` and
+`coverage.coverage_end_partial` is `true`. Earlier years are never marked
+partial.
+
+**Validation:** `start_year > end_year` returns `422`; invalid `format` and
+non-integer or out-of-range years (outside 1000–9999) return `422`. A range
+entirely outside the dataset coverage returns an empty `points` list with the
+actual coverage still reported (no invented coverage is returned).
+
+**Errors:** `422` invalid query; `503` MongoDB statistics unavailable.
+
+**Consumer:** Historical Analytics scoring trend and summary cards.
 
 ## `GET /api/v1/analytics/historical/dismissals`
 
-**Query:** `format=all|test|odi|t20i`, optional inclusive `start_year`,
-`end_year`.
+**Status:** implemented (Checkpoint 3.11B, backend only).
 
-**Response fields:** resolved filters and `items` of source wicket `kind`,
-count, and share computed from the normalized `wickets` dataset. Keep
-unclassified/other kinds visible rather than silently allocating them to
-known categories. The frontend's grouped categories must be defined against
-actual source `kind` values before aggregation.
+**Query:** `format=all|test|odi|t20i` (default `all`), optional inclusive
+`start_year`, `end_year`.
+
+**Data source:** the normalized Cricsheet `wickets` Parquet dataset via the
+process-level Parquet catalog. Wickets are joined to their parent `innings` row
+on `(match_id, format, innings_order)` and to match metadata on
+`(match_id, format)` for the match year (first `dates` element). No source data
+is modified.
+
+**Response fields:** `filters` (`{format, start_year, end_year}`), `coverage`
+(same shape and semantics as `/analytics/historical`), `items`, and
+`total_dismissals`. Each item is `{kind, count, share, bowler_credited}`:
+
+- `kind` is one of the 14 source dismissal kinds, preserved verbatim and never
+  merged: `bowled`, `caught`, `caught and bowled`, `lbw`, `stumped`,
+  `hit wicket`, `run out`, `retired hurt`, `retired out`,
+  `retired not out`, `obstructing the field`, `hit the ball twice`,
+  `handled the ball`, `timed out`. Every kind is listed even when its count is
+  0.
+- `count` is the number of matching source dismissal records.
+- `share` = `count / total_dismissals`; `null` when `total_dismissals` is 0.
+- `bowler_credited` is `true` for the bowler-credited kinds (`bowled`,
+  `caught`, `caught and bowled`, `hit wicket`, `lbw`, `stumped`) and `false`
+  for non-bowler-credited dismissals, distinguishing the two groups.
+
+Items are sorted by `count` descending, then canonical kind order.
+
+**Super-over handling:** dismissals in super-over innings (`super_over = true`)
+are excluded from `items` and `total_dismissals`, matching the super-over
+exclusion on the historical trends endpoint and the players leaderboard.
+
+**Caching:** the year-by-kind count matrix is cached in-process keyed by
+`(catalog snapshot_id, format)`. Year filters are applied to the cached matrix,
+so repeated requests do not rescan the wickets dataset. A changed dataset
+snapshot changes `snapshot_id` and never reuses stale cache entries.
 
 **Validation/errors:** same year/format validation as historical analytics;
-`422`, `500`, `503`.
+`422` invalid query, `503` when the Parquet catalog is unavailable.
 
 **Consumer:** Historical Analytics dismissal distribution.
 
@@ -486,7 +566,7 @@ dimensions.
 | Player Profile | `/players/{id}` and its `/statistics` subresources; verified profile metadata and photo (Commons, nullable); no home/away, unsupported biography, or invented insights |
 | Player Comparison | `/players/compare`; supported source batting/bowling statistics |
 | Performance Prediction | `/predictions`; UI must collect exact source player and future match context, display a clearly labeled whole-run estimate and validated SHAP when available |
-| Historical Analytics | `/analytics/historical` and `/dismissals`; country, pitch style and undefined phases blocked |
+| Historical Analytics | `/analytics/historical` and `/analytics/historical/dismissals`; country, pitch style, venue grouping and undefined phases blocked |
 | About / metadata | `/meta` |
 
 ## Pagination, caching, and CORS
