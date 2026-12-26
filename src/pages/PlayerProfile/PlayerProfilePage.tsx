@@ -11,6 +11,7 @@ import type {
 } from '../../types/api'
 import { getPlayerDetail, getPlayerStatistics } from '../../services/players'
 import { calculateAge } from '../PlayerExplorer/playerIdentity'
+import PlayerAvatar from './components/PlayerAvatar'
 import PlayerTrendChart from './components/PlayerTrendChart'
 import {
   ColumnChart,
@@ -571,16 +572,13 @@ function PlayerProfilePage({ playerId, onNavigate }: PlayerProfilePageProps) {
         aria-label={`${name} player profile`}
         className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-panel p-4"
       >
-        <div className="flex min-w-0 items-center gap-3">
-          <div
-            aria-hidden="true"
-            className="flex size-14 shrink-0 flex-col items-center justify-center rounded-md bg-forest font-heading text-caption font-semibold leading-tight text-white"
-          >
-            <span>{initials}</span>
-            <span className="mt-0.5 text-micro font-normal text-white/70">
-              {sourceNames.length > 0 ? sourceNames.length : '—'}
-            </span>
-          </div>
+        <div className="flex min-w-0 items-start gap-3">
+          <PlayerAvatar
+            player={player}
+            name={name}
+            initials={initials}
+            sourceNameCount={sourceNames.length}
+          />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-heading text-title font-semibold leading-tight tracking-tight text-ink">

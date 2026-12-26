@@ -23,6 +23,14 @@ PLAYER_PROFILE_FIELDS = (
     "profile_source",
     "profile_source_id",
     "profile_verified_at",
+    "photo_url",
+    "photo_source",
+    "photo_source_url",
+    "photo_license",
+    "photo_license_url",
+    "photo_attribution",
+    "photo_description",
+    "photo_verified_at",
 )
 
 PLAYER_PROJECTION = {

@@ -164,12 +164,16 @@ are never coerced to zero and are never used as ranks.
 `source_names`, verified profile metadata (`country`, `date_of_birth`,
 `playing_role`, `batting_style`, `bowling_style` — all nullable, the source
 provenance fields `profile_source`, `profile_source_id`,
-`profile_verified_at`), the 1-based `rank` in the current sorted result and
-`ranking: {metric, value}` (value null when unavailable), plus `total_items`,
-`limit`, `offset`, and the echoed `category`, `format`, `sort_by` and
-`sort_order`. Age is not returned — it is derived from `date_of_birth` in the
-UI. MongoDB `_id` and import-only metadata are not returned. Player statistics
-are served by the statistics subresources below.
+`profile_verified_at`), the verified Commons photograph fields (`photo_url`,
+`photo_source`, `photo_source_url`, `photo_license`, `photo_license_url`,
+`photo_attribution`, `photo_description`, `photo_verified_at` — all nullable,
+`null` for players without a verified photo; Checkpoint 3.10A), the 1-based
+`rank` in the current sorted result and `ranking: {metric, value}` (value null
+when unavailable), plus `total_items`, `limit`, `offset`, and the echoed
+`category`, `format`, `sort_by` and `sort_order`. Age is not returned — it is
+derived from `date_of_birth` in the UI. MongoDB `_id` and import-only metadata
+are not returned. Player statistics are served by the statistics subresources
+below.
 
 **Errors:** `422` invalid query, category, format, sort or pagination; `503`
 player data unavailable.
@@ -188,13 +192,33 @@ the default batting/runs ranking.
 verified profile metadata (`country`, `date_of_birth`, `playing_role`,
 `batting_style`, `bowling_style`, nullable) plus source provenance
 (`profile_source`, `profile_source_id`, `profile_verified_at`, nullable when no
-verified data exists). Metadata is populated by the repeatable
+verified data exists) and the verified photograph fields (`photo_url`,
+`photo_source`, `photo_source_url`, `photo_license`, `photo_license_url`,
+`photo_attribution`, `photo_description`, `photo_verified_at`, all nullable).
+Metadata is populated by the repeatable
 `backend/scripts/enrich_player_profiles.py` process from English Wikipedia
 (CC BY-SA) resolved through the ID-only chain Cricsheet register → ESPNcricinfo
 ID → Wikidata `P2697` → Wikipedia sitelink. Missing fields stay `null`; no
 field is inferred from a name, venue or single appearance. A profile request
 returns `404` when `player_id` is absent and `503` if the required source data
 cannot be read.
+
+**Player photograph (Checkpoint 3.10A).** Photos are populated only for players
+that already have verified profile metadata, and only through the same ID
+chain extended by one hop: Cricsheet register → ESPNcricinfo ID → Wikidata
+`P2697` → Wikidata `P18` (image) → Wikimedia Commons file page/imageinfo. No
+name matching, Google Images, or unverified URLs are used. `photo_url` is a
+Wikimedia-hosted display URL (Commons thumbnail when available, otherwise the
+original file); `photo_source` is `commons.wikimedia.org`; `photo_source_url`
+is the Commons file page; `photo_license` and `photo_license_url` come from
+Commons `extmetadata`; `photo_attribution` is the author/credit text where
+provided; `photo_description` is the Commons image description; and
+`photo_verified_at` is when the chain was verified. Photographs whose identity
+or image could not be verified, or whose licence is not on the reviewed
+allow-list (Creative Commons attribution/share-alike, CC0, public domain,
+GFDL, GODL), are skipped and the fields remain `null`. Players without
+photographs, or without any enriched metadata, return `null` photo fields and
+the UI keeps the initials avatar.
 
 **Validation:** `player_id` is an exact source ID; no name-based matching is
 performed.
@@ -459,7 +483,7 @@ dimensions.
 | --- | --- |
 | Overview | `/overview`; supported from players/matches/derived-statistics, with aggregate semantics |
 | Player Explorer | `/players` with `category`, `format`, `sort_by`, `sort_order`; ranked by runs/wickets before pagination |
-| Player Profile | `/players/{id}` and its `/statistics` subresources; no home/away, unsupported biography, or invented insights |
+| Player Profile | `/players/{id}` and its `/statistics` subresources; verified profile metadata and photo (Commons, nullable); no home/away, unsupported biography, or invented insights |
 | Player Comparison | `/players/compare`; supported source batting/bowling statistics |
 | Performance Prediction | `/predictions`; UI must collect exact source player and future match context, display a clearly labeled whole-run estimate and validated SHAP when available |
 | Historical Analytics | `/analytics/historical` and `/dismissals`; country, pitch style and undefined phases blocked |

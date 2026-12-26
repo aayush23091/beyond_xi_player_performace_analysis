@@ -69,6 +69,14 @@ def _profile_from_document(document: dict[str, Any]) -> dict[str, Any]:
         "profile_source": document.get("profile_source"),
         "profile_source_id": document.get("profile_source_id"),
         "profile_verified_at": document.get("profile_verified_at"),
+        "photo_url": document.get("photo_url"),
+        "photo_source": document.get("photo_source"),
+        "photo_source_url": document.get("photo_source_url"),
+        "photo_license": document.get("photo_license"),
+        "photo_license_url": document.get("photo_license_url"),
+        "photo_attribution": document.get("photo_attribution"),
+        "photo_description": document.get("photo_description"),
+        "photo_verified_at": document.get("photo_verified_at"),
     }
 
 

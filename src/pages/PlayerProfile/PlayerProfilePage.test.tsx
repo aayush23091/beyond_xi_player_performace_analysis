@@ -38,6 +38,23 @@ const verifiedDetailResponse: PlayerResponse = {
   profile_verified_at: '2026-12-22T00:00:00+00:00',
 }
 
+const PHOTO_URL =
+  'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Virat_Kohli_2023.jpg/320px-Virat_Kohli_2023.jpg'
+const PHOTO_SOURCE_URL =
+  'https://commons.wikimedia.org/wiki/File:Virat_Kohli_2023.jpg'
+
+const photoDetailResponse: PlayerResponse = {
+  ...verifiedDetailResponse,
+  photo_url: PHOTO_URL,
+  photo_source: 'commons.wikimedia.org',
+  photo_source_url: PHOTO_SOURCE_URL,
+  photo_license: 'CC BY-SA 4.0',
+  photo_license_url: 'https://creativecommons.org/licenses/by-sa/4.0',
+  photo_attribution: 'Example User',
+  photo_description: 'Virat Kohli in 2023',
+  photo_verified_at: '2026-12-26T00:00:00+00:00',
+}
+
 function makeRecord(
   overrides: Partial<PlayerStatisticsRecord>,
 ): PlayerStatisticsRecord {
@@ -834,6 +851,82 @@ describe('PlayerProfilePage', () => {
     expect(onNavigate).toHaveBeenCalledWith('Player Comparison')
     fireEvent.click(screen.getByRole('button', { name: /predict performance/i }))
     expect(onNavigate).toHaveBeenCalledWith('Performance Prediction')
+  })
+
+  // -------------------------------------------------------------------------
+  // Verified player photo and initials fallback
+  // -------------------------------------------------------------------------
+
+  it('renders the verified photo over the initials avatar and shows a photo credit', async () => {
+    mockYearly({ detail: photoDetailResponse, career: careerResponse })
+
+    render(<PlayerProfilePage playerId="ba607b88" onNavigate={vi.fn()} />)
+
+    await waitFor(() => expect(screen.getByText('V Kohli')).toBeInTheDocument())
+    const photo = screen.getByTestId('player-avatar-photo') as HTMLImageElement
+    expect(photo).toHaveAttribute('src', PHOTO_URL)
+    expect(photo).toHaveAttribute('alt', 'Photograph of V Kohli')
+    expect(photo).toHaveClass('object-cover')
+    // The initials tile remains underneath so nothing shifts on load/failure.
+    const avatar = screen.getByTestId('player-avatar')
+    expect(avatar).toHaveClass('size-14')
+    expect(within(avatar).getByTestId('player-avatar-fallback')).toBeInTheDocument()
+
+    const credit = screen.getByTestId('player-photo-credit')
+    const link = within(credit).getByRole('link', { name: /photo credit/i })
+    expect(link).toHaveAttribute('href', PHOTO_SOURCE_URL)
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
+  it('shows the initials avatar when photo_url is null', async () => {
+    mockYearly({ detail: verifiedDetailResponse, career: careerResponse })
+
+    render(<PlayerProfilePage playerId="ba607b88" onNavigate={vi.fn()} />)
+
+    await waitFor(() => expect(screen.getByText('V Kohli')).toBeInTheDocument())
+    expect(screen.queryByTestId('player-avatar-photo')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('player-photo-credit')).not.toBeInTheDocument()
+    expect(screen.getByTestId('player-avatar-fallback')).toBeInTheDocument()
+  })
+
+  it('shows the initials avatar for an invalid or foreign photo URL', async () => {
+    mockYearly({
+      detail: { ...photoDetailResponse, photo_url: 'https://evil.example.com/p.jpg' },
+      career: careerResponse,
+    })
+
+    render(<PlayerProfilePage playerId="ba607b88" onNavigate={vi.fn()} />)
+
+    await waitFor(() => expect(screen.getByText('V Kohli')).toBeInTheDocument())
+    expect(screen.queryByTestId('player-avatar-photo')).not.toBeInTheDocument()
+    expect(screen.getByTestId('player-avatar-fallback')).toBeInTheDocument()
+  })
+
+  it('falls back to the initials avatar when the photo fails to load', async () => {
+    mockYearly({ detail: photoDetailResponse, career: careerResponse })
+
+    render(<PlayerProfilePage playerId="ba607b88" onNavigate={vi.fn()} />)
+
+    await waitFor(() => expect(screen.getByText('V Kohli')).toBeInTheDocument())
+    const photo = screen.getByTestId('player-avatar-photo')
+    fireEvent.error(photo)
+
+    expect(screen.queryByTestId('player-avatar-photo')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('player-photo-credit')).not.toBeInTheDocument()
+    expect(screen.getByTestId('player-avatar-fallback')).toBeInTheDocument()
+  })
+
+  it('keeps the existing profile sections and metadata when a photo is present', async () => {
+    mockYearly({ detail: photoDetailResponse, career: careerResponse })
+
+    render(<PlayerProfilePage playerId="ba607b88" onNavigate={vi.fn()} />)
+
+    await waitFor(() => expect(screen.getByText('V Kohli')).toBeInTheDocument())
+    expect(screen.getByLabelText('Player profile metadata')).toHaveTextContent('India')
+    expect(screen.getByText(/en\.wikipedia\.org \(Virat Kohli\)/)).toBeInTheDocument()
+    const careerStats = screen.getByLabelText('Career statistics')
+    expect(within(careerStats).getByText('28,266')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /compare player/i })).toBeInTheDocument()
   })
 
   it('keeps the selected format when the user changes chart metrics', async () => {

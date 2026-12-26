@@ -15,6 +15,14 @@ export interface PlayerResponse {
   profile_source?: string | null
   profile_source_id?: string | null
   profile_verified_at?: string | null
+  photo_url?: string | null
+  photo_source?: string | null
+  photo_source_url?: string | null
+  photo_license?: string | null
+  photo_license_url?: string | null
+  photo_attribution?: string | null
+  photo_description?: string | null
+  photo_verified_at?: string | null
 }
 
 export interface PlayerRankingStatistics {

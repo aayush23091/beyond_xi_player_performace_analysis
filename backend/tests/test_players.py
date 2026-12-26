@@ -163,6 +163,14 @@ def test_missing_profile_fields_are_null_not_fabricated() -> None:
     assert item["playing_role"] is None
     assert item["batting_style"] is None
     assert item["bowling_style"] is None
+    assert item["photo_url"] is None
+    assert item["photo_source"] is None
+    assert item["photo_source_url"] is None
+    assert item["photo_license"] is None
+    assert item["photo_license_url"] is None
+    assert item["photo_attribution"] is None
+    assert item["photo_description"] is None
+    assert item["photo_verified_at"] is None
     assert item["ranking"] == {"metric": "runs", "value": None}
 
 
@@ -197,6 +205,83 @@ def test_player_search_escapes_regex_metacharacters() -> None:
 
     assert response.status_code == 200
     assert [item["player_id"] for item in response.json()["items"]] == ["player-1"]
+
+
+def test_player_detail_returns_verified_photo_fields_and_nulls() -> None:
+    photo_url = (
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/"
+        "Sample_cricketer_2023.jpg/320px-Sample_cricketer_2023.jpg"
+    )
+    players = FakePlayerCollection(
+        [
+            _player(
+                "with-photo",
+                ["Photo Player"],
+                photo_url=photo_url,
+                photo_source="commons.wikimedia.org",
+                photo_source_url=(
+                    "https://commons.wikimedia.org/wiki/File:Sample_cricketer_2023.jpg"
+                ),
+                photo_license="CC BY-SA 4.0",
+                photo_license_url="https://creativecommons.org/licenses/by-sa/4.0",
+                photo_attribution="Example User",
+                photo_description="Sample cricketer in 2023",
+                photo_verified_at="2026-12-26T00:00:00+00:00",
+            ),
+            _player("no-photo", ["Plain Player"]),
+        ]
+    )
+    database = FakeDatabase(players, FakePlayerCollection([]))
+
+    with_photo = _request(database, "GET", "/api/v1/players/with-photo")
+    assert with_photo.status_code == 200
+    body = with_photo.json()
+    assert body["photo_url"] == photo_url
+    assert body["photo_source"] == "commons.wikimedia.org"
+    assert body["photo_source_url"].startswith("https://commons.wikimedia.org/wiki/File:")
+    assert body["photo_license"] == "CC BY-SA 4.0"
+    assert body["photo_license_url"] == "https://creativecommons.org/licenses/by-sa/4.0"
+    assert body["photo_attribution"] == "Example User"
+    assert body["photo_description"] == "Sample cricketer in 2023"
+    assert body["photo_verified_at"] == "2026-12-26T00:00:00+00:00"
+
+    without_photo = _request(database, "GET", "/api/v1/players/no-photo")
+    assert without_photo.status_code == 200
+    body = without_photo.json()
+    for field in (
+        "photo_url",
+        "photo_source",
+        "photo_source_url",
+        "photo_license",
+        "photo_license_url",
+        "photo_attribution",
+        "photo_description",
+        "photo_verified_at",
+    ):
+        assert body[field] is None
+
+
+def test_player_directory_includes_photo_url_when_verified() -> None:
+    photo_url = (
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/"
+        "Sample_cricketer_2023.jpg/320px-Sample_cricketer_2023.jpg"
+    )
+    players = FakePlayerCollection(
+        [
+            _player("player-photo", ["Photo Player"], photo_url=photo_url),
+            _player("player-plain", ["Plain Player"]),
+        ]
+    )
+    response = _request(
+        FakeDatabase(players, FakePlayerCollection([])),
+        "GET",
+        "/api/v1/players?limit=2",
+    )
+
+    assert response.status_code == 200
+    by_id = {item["player_id"]: item for item in response.json()["items"]}
+    assert by_id["player-photo"]["photo_url"] == photo_url
+    assert by_id["player-plain"]["photo_url"] is None
 
 
 def test_player_detail_uses_exact_id_and_returns_profile_fields() -> None:

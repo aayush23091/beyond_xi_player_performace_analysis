@@ -63,6 +63,17 @@ class PlayerResponse(BaseModel):
     profile_source: str | None = None
     profile_source_id: str | None = None
     profile_verified_at: str | None = None
+    # Verified Wikimedia Commons photograph, resolved by the enrichment
+    # pipeline from Wikidata P18. All fields are nullable; missing values are
+    # never invented.
+    photo_url: str | None = None
+    photo_source: str | None = None
+    photo_source_url: str | None = None
+    photo_license: str | None = None
+    photo_license_url: str | None = None
+    photo_attribution: str | None = None
+    photo_description: str | None = None
+    photo_verified_at: str | None = None
 
 
 class PlayerRankingStatistics(BaseModel):
