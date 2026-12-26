@@ -17,9 +17,8 @@ function FormatTabs({ value, onChange, label }: FormatTabsProps) {
             type="button"
             aria-pressed={active}
             onClick={() => onChange(format)}
-            className={`h-full rounded px-2 text-[0.625rem] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
-              active ? 'bg-forest text-white' : 'text-ink hover:bg-white/60'
-            }`}
+            className={`h-full rounded px-2 text-[0.625rem] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${active ? 'bg-forest text-white' : 'text-ink hover:bg-white/60'
+              }`}
             style={{ color: active ? 'var(--text-inverse)' : undefined }}
           >
             {format}

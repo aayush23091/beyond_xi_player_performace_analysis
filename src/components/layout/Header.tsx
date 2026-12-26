@@ -13,6 +13,7 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
   const [searchValue, setSearchValue] = useState('')
   const [profileOpen, setProfileOpen] = useState(false)
   const profileRef = useRef<HTMLDivElement>(null)
+  const isOverview = pageTitle === 'Overview'
   const isPlayerExplorer = pageTitle === 'Player Explorer'
   const isPlayerProfile = pageTitle === 'Player Profile'
   const isPlayerComparison = pageTitle === 'Player Comparison'
@@ -84,13 +85,11 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
           <span className="rounded-control bg-sand px-2 py-1 text-micro text-muted">
             {isPlayerPrediction
               ? 'Development — Model training pending'
-              : isPlayerProfile
-              ? 'Illustrative sample profile'
               : isHistoricalAnalytics
               ? 'Illustrative sample dataset'
-              : 'Illustrative sample dataset'}
+              : 'API-backed dataset'}
           </span>
-        ) : (
+        ) : isOverview ? null : (
           <>
             <SearchBar value={searchValue} onChange={setSearchValue} />
             <FormatSelector value={format} onChange={onFormatChange} />

@@ -75,9 +75,10 @@ come from `/meta`.
   case-folding, with original spelling as the tie-breaker. It is not stored in
   the imported registry and is not returned by the Milestone 1 Players API.
   Never merge, autocomplete, or identify players by name alone.
-- Player country/nationality and player role are not present in the checked-in
-  player registry and are not valid filters until an authoritative enrichment
-  source is approved.
+- Player country/national team and playing role are populated by the verified
+  enrichment process (Checkpoint 3.9C). Filters on those fields are not part of
+  the directory contract; only `q`, `category`, `format`, `sort_by`,
+  `sort_order`, `limit` and `offset` are accepted.
 
 ## `GET /api/v1/meta`
 
@@ -138,24 +139,44 @@ aggregation; do not imply the formats are directly comparable.
 | Name | Type / allowed values | Validation |
 | --- | --- | --- |
 | `q` | optional string | Trimmed; case-insensitive substring search across `source_names`; maximum 100 characters |
+| `category` | `batting` (default), `bowling` | Enumerated |
+| `format` | `all` (default), `test`, `odi`, `t20i` | Lowercase API format |
+| `sort_by` | category-specific; see below | Defaults to the category metric |
+| `sort_order` | `desc` (default), `asc` | Lowercase |
 | `limit` | integer, default 20 | 1–100 |
 | `offset` | integer, default 0 | At least 0 |
 
-Country and role filters shown by the current UI are intentionally not part of
-the usable contract: the available player/match schemas contain no such
-attributes. Do not accept a guessed country/role mapping. The UI will need
-approved enrichment or those filters must be removed/disabled in a later
-frontend task.
+**Ranking semantics (Checkpoint 3.9C).** `category=batting` ranks by
+`sort_by` defaulting to `runs`; `category=bowling` ranks by `sort_by` defaulting
+to `wickets`. Allowed `sort_by` values are `runs`, `average`, `strike_rate`,
+`innings`, `matches` for batting, and `wickets`, `average`, `economy_rate`,
+`strike_rate`, `innings`, `matches` for bowling. An unknown or cross-category
+`sort_by` returns `422`. Sorting happens in MongoDB **before** `skip`/`limit`,
+with `player_id` ascending as a deterministic tie-break, so pages are slices of
+a stable global ranking. `format=all` reads `player_career_statistics`
+(`format="all"`) and `format=test|odi|t20i` reads `player_format_statistics`;
+the two sources are never mixed and super-over records (`super_over=true`) are
+excluded. Players with a valid metric rank ahead of players without one
+(missing values sort last); a genuine zero stays a genuine zero. Missing values
+are never coerced to zero and are never used as ranks.
 
-**Response fields:** `items` containing the imported `player_id` and preserved
-`source_names`, plus `total_items`, `limit`, and `offset`. Items are ordered by
-`player_id` ascending. MongoDB `_id` and import-only metadata are not returned.
-Player statistics are served by the statistics subresources below.
+**Response fields:** `items` containing the imported `player_id`, preserved
+`source_names`, verified profile metadata (`country`, `date_of_birth`,
+`playing_role`, `batting_style`, `bowling_style` — all nullable, the source
+provenance fields `profile_source`, `profile_source_id`,
+`profile_verified_at`), the 1-based `rank` in the current sorted result and
+`ranking: {metric, value}` (value null when unavailable), plus `total_items`,
+`limit`, `offset`, and the echoed `category`, `format`, `sort_by` and
+`sort_order`. Age is not returned — it is derived from `date_of_birth` in the
+UI. MongoDB `_id` and import-only metadata are not returned. Player statistics
+are served by the statistics subresources below.
 
-**Errors:** `422` invalid query or pagination; `503` player data unavailable.
+**Errors:** `422` invalid query, category, format, sort or pagination; `503`
+player data unavailable.
 
 **Consumer:** Explorer list/grid and player selectors. Search matches source
-names and aliases by substring.
+names and aliases by substring. Selectors that do not pass `category` receive
+the default batting/runs ranking.
 
 ## `GET /api/v1/players/{player_id}`
 
@@ -163,20 +184,24 @@ names and aliases by substring.
 
 **Query:** none.
 
-**Response fields:** the imported `player_id` and preserved `source_names`.
-The registry does not contain biography or statistics fields; these are not
-returned by this milestone's player detail endpoint.
-
-Player role, country, batting hand, venue pitch, strengths/weaknesses, and
-other prose insights are not source data. Do not return those as factual
-profile fields. A profile request returns `404` when `player_id` is absent and
-`503` if the required source data cannot be read.
+**Response fields:** the imported `player_id`, preserved `source_names`, and the
+verified profile metadata (`country`, `date_of_birth`, `playing_role`,
+`batting_style`, `bowling_style`, nullable) plus source provenance
+(`profile_source`, `profile_source_id`, `profile_verified_at`, nullable when no
+verified data exists). Metadata is populated by the repeatable
+`backend/scripts/enrich_player_profiles.py` process from English Wikipedia
+(CC BY-SA) resolved through the ID-only chain Cricsheet register → ESPNcricinfo
+ID → Wikidata `P2697` → Wikipedia sitelink. Missing fields stay `null`; no
+field is inferred from a name, venue or single appearance. A profile request
+returns `404` when `player_id` is absent and `503` if the required source data
+cannot be read.
 
 **Validation:** `player_id` is an exact source ID; no name-based matching is
 performed.
 
-**Consumer:** Player Profile can use the registry identity and aliases. Profile
-statistics are served by the statistics subresources below.
+**Consumer:** Player Profile displays the registry identity, aliases and the
+verified metadata. Profile statistics are served by the statistics
+subresources below.
 
 ## `GET /api/v1/matches`
 
@@ -257,23 +282,38 @@ receive `503`.
 
 ## `GET /api/v1/players/compare`
 
-**Query parameters:** `player_a_id` and `player_b_id` are required source player
-IDs; `format=all|test|odi|t20i` (default `all`); `discipline=batting|bowling`
-(default `batting`).
+**Query parameters:** `player_ids` is a repeatable query parameter (2–5 unique
+canonical source player IDs, in requested order); `format=all|test|odi|t20i`
+(default `all`). The requested player order is preserved in the response.
 
-**Response fields:** both player identifiers and source names; selected format
-and discipline; metrics as `{name, player_a_value, player_b_value, unit}`
-using source statistics only. Batting metrics: matches, batting runs, batting
-average, batting strike rate, fifties, hundreds. Bowling metrics: matches,
-bowling wickets, bowling average, bowling economy rate, bowling strike rate.
-Unavailable values are null, not zero. Do not calculate bowling average for a
-format/player with no valid denominator.
+**Response fields:** `format`, and `players` — one entry per requested player,
+each with `player_id`, `name` (first `source_names` value, or null), and
+`batting`, `bowling`, `fielding`, and `completeness` objects. Metrics are copied
+verbatim from the stored derived-statistics record; nulls are preserved and
+never replaced with zero.
 
-**Validation:** two distinct IDs required; format/discipline enum values
-required; `404` if either source player is absent; `422` for identical IDs.
+- Batting: `matches`, `innings`, `runs`, `outs`, `average`, `balls_faced`,
+  `strike_rate`, `highest_score`, `hundreds`, `fifties`, `fours`, `sixes`.
+- Bowling: `matches`, `innings`, `balls_bowled`, `runs_conceded`, `wickets`,
+  `average`, `economy`, `strike_rate`.
+- Fielding: `catches`, `run_outs`, `stumpings`.
+- Completeness: `batting_runs_complete`, `batting_balls_faced_complete`,
+  `batting_boundaries_complete`, `bowling_legal_balls_complete`,
+  `bowling_runs_conceded_complete`, `bowling_wickets_complete`.
 
-**Consumer:** Comparison metrics and chart series. Its current player list and
-format-level approximations are illustrative.
+Best bowling figures and five-wicket hauls are not present in the stored
+schema and are not exposed or computed from incomplete data.
+
+**Sources and filtering:** `format=all` reads `player_career_statistics`
+(`format="all"`); `format=test|odi|t20i` reads `player_format_statistics` for
+that format. Super-over records (`super_over=true`) are always excluded, and
+career aggregates are never combined with per-format records.
+
+**Validation and errors:** fewer than two or more than five IDs, duplicate IDs,
+empty/whitespace-only IDs, and invalid format values return `422`; any unknown
+player ID returns `404` with the missing IDs in `detail.missing_player_ids`; a
+known player with no matching statistics is still returned with null metrics.
+Database read failures return `503`.
 
 ## `POST /api/v1/predictions`
 
@@ -418,7 +458,7 @@ dimensions.
 | Page | API calls and coverage |
 | --- | --- |
 | Overview | `/overview`; supported from players/matches/derived-statistics, with aggregate semantics |
-| Player Explorer | `/players`; country and role filters blocked pending enrichment |
+| Player Explorer | `/players` with `category`, `format`, `sort_by`, `sort_order`; ranked by runs/wickets before pagination |
 | Player Profile | `/players/{id}` and its `/statistics` subresources; no home/away, unsupported biography, or invented insights |
 | Player Comparison | `/players/compare`; supported source batting/bowling statistics |
 | Performance Prediction | `/predictions`; UI must collect exact source player and future match context, display a clearly labeled whole-run estimate and validated SHAP when available |

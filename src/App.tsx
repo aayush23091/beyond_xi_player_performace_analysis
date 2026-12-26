@@ -14,7 +14,6 @@ import NotFoundPage from './pages/NotFound/NotFoundPage'
 function DashboardApp() {
   const [searchParams] = useSearchParams()
   const playerId = searchParams.get('player')
-  const selectedPlayer = players.find((player) => player.id === playerId) ?? players[0]
 
   return (
     <DashboardLayout>
@@ -24,11 +23,11 @@ function DashboardApp() {
         ) : activePage === 'Player Explorer' ? (
           <PlayerExplorerPage
             onViewProfile={(player) => {
-              onNavigate('Player Profile', player.id)
+              onNavigate('Player Profile', player.player_id)
             }}
           />
         ) : activePage === 'Player Profile' ? (
-          <PlayerProfilePage player={selectedPlayer} onNavigate={onNavigate} />
+          <PlayerProfilePage playerId={playerId ?? ''} onNavigate={onNavigate} />
         ) : activePage === 'Player Comparison' ? (
           <PlayerComparisonPage onNavigate={onNavigate} />
         ) : activePage === 'Performance Prediction' ? (

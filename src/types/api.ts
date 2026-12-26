@@ -7,14 +7,38 @@ export type ExplanationStatus = 'available' | 'unavailable'
 export interface PlayerResponse {
   player_id: string
   source_names: string[]
+  country?: string | null
+  date_of_birth?: string | null
+  playing_role?: string | null
+  batting_style?: string | null
+  bowling_style?: string | null
+  profile_source?: string | null
+  profile_source_id?: string | null
+  profile_verified_at?: string | null
+}
+
+export interface PlayerRankingStatistics {
+  metric: string | null
+  value: number | null
+}
+
+export interface PlayerDirectoryItem extends PlayerResponse {
+  rank?: number | null
+  ranking?: PlayerRankingStatistics | null
 }
 
 export interface PlayerDirectoryResponse {
-  items: PlayerResponse[]
+  items: PlayerDirectoryItem[]
   total_items: number
   limit: number
   offset: number
+  category?: PlayerCategory
+  format?: PlayerFormat
+  sort_by?: string
+  sort_order?: 'asc' | 'desc'
 }
+
+export type PlayerCategory = 'batting' | 'bowling'
 
 export interface MatchResponse {
   format: MatchFormat
@@ -144,6 +168,122 @@ export interface PredictionResponse {
   explanation_status: ExplanationStatus
   explanation_error_code: string | null
   explanation: SHAPExplanation | null
+}
+
+export interface OverviewSummary {
+  total_players: number
+  total_matches: number
+  total_runs: number | null
+  total_wickets: number | null
+}
+
+export interface OverviewFormatDistributionEntry {
+  format: MatchFormat
+  matches: number
+}
+
+export interface OverviewTopScorer {
+  player_id: string
+  name: string | null
+  runs: number
+}
+
+export interface OverviewTopWicketTaker {
+  player_id: string
+  name: string | null
+  wickets: number
+}
+
+export interface OverviewRecentMatch {
+  format: MatchFormat
+  match_id: string
+  dates: string[] | null
+  team_names: string[]
+  venue: string | null
+}
+
+export interface OverviewMongoDBCoverage {
+  matches: number
+  players: number
+}
+
+export interface OverviewParquetCoverage {
+  snapshot_id: string | null
+  matches_rows: number | null
+  players_rows: number | null
+  format_counts: Record<string, number>
+  date_range: Record<string, string | null>
+  formats_available: string[]
+}
+
+export interface OverviewDatasetCoverage {
+  mongodb: OverviewMongoDBCoverage
+  parquet: OverviewParquetCoverage | null
+  unique_match_count: number | null
+}
+
+export interface OverviewResponse {
+  summary: OverviewSummary
+  format_distribution: OverviewFormatDistributionEntry[]
+  top_scorers: OverviewTopScorer[]
+  top_wicket_takers: OverviewTopWicketTaker[]
+  recent_matches: OverviewRecentMatch[]
+  dataset_coverage: OverviewDatasetCoverage
+}
+
+export interface ComparisonBatting {
+  matches: number | null
+  innings: number | null
+  runs: number | null
+  outs: number | null
+  average: number | null
+  balls_faced: number | null
+  strike_rate: number | null
+  highest_score: number | null
+  hundreds: number | null
+  fifties: number | null
+  fours: number | null
+  sixes: number | null
+}
+
+export interface ComparisonBowling {
+  matches: number | null
+  innings: number | null
+  balls_bowled: number | null
+  runs_conceded: number | null
+  wickets: number | null
+  average: number | null
+  economy: number | null
+  strike_rate: number | null
+}
+
+export interface ComparisonFielding {
+  catches: number | null
+  run_outs: number | null
+  stumpings: number | null
+}
+
+export interface ComparisonCompleteness {
+  batting_runs_complete: boolean | null
+  batting_balls_faced_complete: boolean | null
+  batting_boundaries_complete: boolean | null
+  bowling_legal_balls_complete: boolean | null
+  bowling_runs_conceded_complete: boolean | null
+  bowling_wickets_complete: boolean | null
+}
+
+export interface PlayerComparisonEntry {
+  player_id: string
+  name: string | null
+  batting: ComparisonBatting
+  bowling: ComparisonBowling
+  fielding: ComparisonFielding
+  completeness: ComparisonCompleteness
+}
+
+export interface PlayerComparisonResponse {
+  format: PlayerFormat
+  players: PlayerComparisonEntry[]
 }
 
 export interface HealthResponse {

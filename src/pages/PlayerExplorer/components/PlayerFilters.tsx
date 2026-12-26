@@ -1,47 +1,40 @@
 import { Filter, Search } from 'lucide-react'
-import type { PlayerRole } from '../playerData'
+import type { PlayerCategory, PlayerFormat } from '../../../types/api'
 
-export type PlayerFormat = 'All Formats' | 'Test' | 'ODI' | 'T20I'
-export type PlayerSort =
-  | 'Player Name'
-  | 'Matches'
-  | 'Runs'
-  | 'Batting Average'
-  | 'Bowling Average'
+export type ExplorerFormat = PlayerFormat
 
 interface PlayerFiltersProps {
   search: string
-  format: PlayerFormat
-  country: string
-  role: string
-  sort: PlayerSort
-  countries: string[]
-  roles: PlayerRole[]
+  category: PlayerCategory
+  format: ExplorerFormat
   onSearchChange: (value: string) => void
-  onFormatChange: (value: PlayerFormat) => void
-  onCountryChange: (value: string) => void
-  onRoleChange: (value: string) => void
-  onSortChange: (value: PlayerSort) => void
+  onCategoryChange: (value: PlayerCategory) => void
+  onFormatChange: (value: ExplorerFormat) => void
   onClear: () => void
 }
 
-const fieldClassName =
-  'control h-10 w-full appearance-auto px-3 text-caption text-ink focus-visible:border-sage'
-const labelClassName = 'mb-2 block text-micro font-medium uppercase tracking-[0.08em] text-olive-slate'
+const labelClassName =
+  'mb-2 block text-micro font-medium uppercase tracking-[0.08em] text-olive-slate'
+
+const categories: { value: PlayerCategory; label: string }[] = [
+  { value: 'batting', label: 'Batting' },
+  { value: 'bowling', label: 'Bowling' },
+]
+
+const formats: { value: ExplorerFormat; label: string }[] = [
+  { value: 'all', label: 'All formats' },
+  { value: 'test', label: 'Test' },
+  { value: 'odi', label: 'ODI' },
+  { value: 't20i', label: 'T20I' },
+]
 
 function PlayerFilters({
   search,
+  category,
   format,
-  country,
-  role,
-  sort,
-  countries,
-  roles,
   onSearchChange,
+  onCategoryChange,
   onFormatChange,
-  onCountryChange,
-  onRoleChange,
-  onSortChange,
   onClear,
 }: PlayerFiltersProps) {
   return (
@@ -72,67 +65,90 @@ function PlayerFilters({
         </button>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 border-t border-border-subtle pt-5 sm:grid-cols-2 xl:grid-cols-4">
-        <label>
-          <span className={labelClassName}>Format</span>
-          <select
-            className={fieldClassName}
-            value={format}
-            onChange={(event) => onFormatChange(event.target.value as PlayerFormat)}
+      <div className="mt-5 grid grid-cols-1 gap-4 border-t border-border-subtle pt-5 sm:grid-cols-2">
+        <div>
+          <p className={labelClassName}>Ranking category</p>
+          <div
+            role="group"
+            aria-label="Ranking category"
+            className="inline-flex items-center rounded-control border border-border-default bg-sand p-1"
           >
-            <option>All Formats</option>
-            <option>Test</option>
-            <option>ODI</option>
-            <option>T20I</option>
-          </select>
-        </label>
-        <label>
-          <span className={labelClassName}>Country</span>
-          <select
-            className={fieldClassName}
-            value={country}
-            onChange={(event) => onCountryChange(event.target.value)}
-          >
-            <option value="All Countries">All Countries</option>
-            {countries.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
+            {categories.map((item) => (
+              <button
+                key={item.value}
+                type="button"
+                aria-pressed={category === item.value}
+                onClick={() => onCategoryChange(item.value)}
+                style={{
+                  color:
+                    category === item.value
+                      ? 'var(--text-inverse)'
+                      : 'var(--text-primary)',
+                }}
+                className={`h-8 rounded px-3 text-caption transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${category === item.value
+                    ? 'bg-forest text-white'
+                    : 'text-muted hover:bg-white/70'
+                  }`}
+              >
+                {item.label}
+              </button>
             ))}
-          </select>
-        </label>
-        <label>
-          <span className={labelClassName}>Playing role</span>
-          <select
-            className={fieldClassName}
-            value={role}
-            onChange={(event) => onRoleChange(event.target.value)}
+          </div>
+        </div>
+        <div>
+          <p className={labelClassName}>Format</p>
+          <div
+            role="group"
+            aria-label="Format"
+            className="inline-flex flex-wrap items-center rounded-control border border-border-default bg-sand p-1"
           >
-            <option value="All Roles">All Roles</option>
-            {roles.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
+            {formats.map((item) => (
+              <button
+                key={item.value}
+                type="button"
+                aria-pressed={format === item.value}
+                onClick={() => onFormatChange(item.value)}
+                style={{
+                  color:
+                    format === item.value
+                      ? 'var(--text-inverse)'
+                      : 'var(--text-primary)',
+                }}
+                className={`h-8 rounded px-3 text-caption transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${format === item.value
+                    ? 'bg-forest text-white'
+                    : 'text-muted hover:bg-white/70'
+                  }`}
+              >
+                {item.label}
+              </button>
             ))}
-          </select>
-        </label>
-        <label>
-          <span className={labelClassName}>Sort by</span>
-          <select
-            className={fieldClassName}
-            value={sort}
-            onChange={(event) => onSortChange(event.target.value as PlayerSort)}
-          >
-            <option>Player Name</option>
-            <option>Matches</option>
-            <option>Runs</option>
-            <option>Batting Average</option>
-            <option>Bowling Average</option>
-          </select>
-        </label>
+          </div>
+        </div>
       </div>
+
+      <p className="mt-3 text-micro text-olive-slate">
+        {category === 'batting'
+          ? 'Ranked by total runs'
+          : 'Ranked by wickets taken'}{' '}
+        from stored Cricsheet statistics
+        {format === 'all' ? ' across all formats (career totals)' : ` in ${formatLabel(format)}`}.
+        Super-over records are excluded.
+      </p>
     </section>
   )
+}
+
+function formatLabel(format: ExplorerFormat): string {
+  switch (format) {
+    case 'test':
+      return 'Test'
+    case 'odi':
+      return 'ODI'
+    case 't20i':
+      return 'T20I'
+    default:
+      return 'all formats'
+  }
 }
 
 export default PlayerFilters

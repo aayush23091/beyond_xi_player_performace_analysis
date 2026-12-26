@@ -1,141 +1,194 @@
-import type { Player } from '../PlayerExplorer/playerData'
+import type { PlayerStatisticsRecord } from '../../types/api'
 
-export type ProfileFormat = 'Overall Career' | 'Test' | 'ODI' | 'T20I'
-export type ProfileMetric = 'Average' | 'Strike Rate' | 'Runs'
+export type ProfileFormat = 'Test' | 'ODI' | 'T20I'
+export type BattingMetric = 'Average' | 'Strike Rate' | 'Runs'
+export type BowlingMetric = 'Wickets' | 'Economy' | 'Average'
 
-export interface FormatStatistics {
-  matches: number
-  runs: number
-  average: number
-  strikeRate: number
-  centuries: number
-  highestScore: string
-  wickets: number
-  economy: number
-  homeAverage: number
-  awayAverage: number
-  recentForm: number[]
-  trend: { label: string; average: number; strikeRate: number; runs: number }[]
+export const profileFormats: ProfileFormat[] = ['Test', 'ODI', 'T20I']
+export const battingMetrics: BattingMetric[] = ['Average', 'Strike Rate', 'Runs']
+export const bowlingMetrics: BowlingMetric[] = ['Wickets', 'Economy', 'Average']
+
+export type ProfileFormatKey = 'test' | 'odi' | 't20i'
+
+export const formatKeyByProfile: Record<ProfileFormat, ProfileFormatKey> = {
+  Test: 'test',
+  ODI: 'odi',
+  T20I: 't20i',
 }
 
-const illustrativeFormats: Record<'Test' | 'ODI' | 'T20I', FormatStatistics> = {
-  Test: {
-    matches: 123,
-    runs: 9230,
-    average: 46.9,
-    strikeRate: 55.6,
-    centuries: 30,
-    highestScore: '254*',
-    wickets: 0,
-    economy: 0,
-    homeAverage: 57.4,
-    awayAverage: 49.2,
-    recentForm: [64, 18, 102, 41, 77],
-    trend: [
-      { label: '2020', average: 36.7, strikeRate: 54.2, runs: 420 },
-      { label: '2021', average: 38.2, strikeRate: 57.1, runs: 530 },
-      { label: '2022', average: 43.6, strikeRate: 55.4, runs: 620 },
-      { label: '2023', average: 63.4, strikeRate: 59.8, runs: 765 },
-      { label: '2024', average: 41.2, strikeRate: 53.9, runs: 510 },
-    ],
-  },
-  ODI: {
-    matches: 295,
-    runs: 13848,
-    average: 58.2,
-    strikeRate: 93.6,
-    centuries: 50,
-    highestScore: '183',
-    wickets: 4,
-    economy: 5.8,
-    homeAverage: 54.8,
-    awayAverage: 52.1,
-    recentForm: [82, 12, 49, 108, 36],
-    trend: [
-      { label: '2020', average: 61.2, strikeRate: 90.4, runs: 431 },
-      { label: '2021', average: 54.1, strikeRate: 92.1, runs: 512 },
-      { label: '2022', average: 37.5, strikeRate: 88.6, runs: 302 },
-      { label: '2023', average: 72.4, strikeRate: 99.1, runs: 1377 },
-      { label: '2024', average: 58.7, strikeRate: 95.2, runs: 741 },
-    ],
-  },
-  T20I: {
-    matches: 120,
-    runs: 4188,
-    average: 48.7,
-    strikeRate: 137.0,
-    centuries: 1,
-    highestScore: '122*',
-    wickets: 4,
-    economy: 8.1,
-    homeAverage: 51.3,
-    awayAverage: 45.6,
-    recentForm: [29, 70, 9, 54, 41],
-    trend: [
-      { label: '2020', average: 30.8, strikeRate: 138.1, runs: 295 },
-      { label: '2021', average: 38.7, strikeRate: 130.4, runs: 299 },
-      { label: '2022', average: 55.8, strikeRate: 138.2, runs: 781 },
-      { label: '2023', average: 42.6, strikeRate: 135.7, runs: 639 },
-      { label: '2024', average: 48.1, strikeRate: 139.8, runs: 429 },
-    ],
-  },
+export interface TrendPoint {
+  label: string
+  average: number | null
+  strikeRate: number | null
+  runs: number | null
 }
 
-export function getFormatStatistics(
-  player: Player,
-  format: ProfileFormat,
-): FormatStatistics {
-  if (format !== 'Overall Career') {
-    const sample = illustrativeFormats[format]
-    if (player.id === 'virat-kohli') return sample
+export interface BowlingTrendPoint {
+  label: string
+  wickets: number | null
+  economy: number | null
+  average: number | null
+}
 
-    const matches = Math.max(1, Math.round(player.matches / 3))
-    const runs = Math.round(player.runs / 3)
-    return {
-      ...sample,
-      matches,
-      runs,
-      average: player.battingAverage ?? sample.average,
-      strikeRate: player.strikeRate ?? sample.strikeRate,
-      wickets: player.wickets === null ? 0 : Math.round(player.wickets / 3),
-      economy: player.economy ?? sample.economy,
-      highestScore: 'Illustrative',
+/**
+ * The non-super-over statistics record for one format.
+ *
+ * The unfiltered career response (``format: 'all'``) and the format-filtered
+ * response (``format: 'test' | 'odi' | 't20i'``) share this shape. Records
+ * flagged ``super_over`` are never used for profile figures.
+ */
+export function findStatisticsRecord(
+  records: PlayerStatisticsRecord[] | null,
+  format: 'all' | ProfileFormatKey,
+): PlayerStatisticsRecord | null {
+  if (!records) return null
+  return (
+    records.find(
+      (item) => item.format === format && item.super_over === false,
+    ) ?? null
+  )
+}
+
+export interface YearlyTotals {
+  year: number
+  runs: number | null
+  outs: number | null
+  balls: number | null
+  wickets: number | null
+  legalBalls: number | null
+  runsConceded: number | null
+}
+
+/**
+ * Sum yearly rows for one format by year.
+ *
+ * Yearly rows are per-format, so a single-format series is already grouped by
+ * year. Sums only combine non-null values; a year contributes ``null`` (not
+ * zero) when none of its rows had a value, and mixed-completeness years are
+ * not turned into zero. Super-over rows are excluded.
+ */
+export function groupYearlyTotals(
+  records: PlayerStatisticsRecord[] | null,
+  format: ProfileFormatKey | null,
+): YearlyTotals[] {
+  if (!records) return []
+
+  const byYear = new Map<
+    number,
+    {
+      runs: number | null
+      outs: number | null
+      balls: number | null
+      wickets: number | null
+      legalBalls: number | null
+      runsConceded: number | null
     }
+  >()
+
+  for (const item of records) {
+    if (item.super_over !== false) continue
+    if (item.year == null) continue
+    if (format !== null && item.format !== format) continue
+
+    const current = byYear.get(item.year) ?? {
+      runs: null,
+      outs: null,
+      balls: null,
+      wickets: null,
+      legalBalls: null,
+      runsConceded: null,
+    }
+
+    const add = (left: number | null, right: number | null) =>
+      left == null && right == null
+        ? null
+        : (left ?? 0) + (right ?? 0)
+
+    current.runs = add(current.runs, item.batting_runs)
+    current.outs = add(current.outs, item.batting_outs)
+    current.balls = add(current.balls, item.batting_balls_faced)
+    current.wickets = add(current.wickets, item.bowling_wickets)
+    current.legalBalls = add(current.legalBalls, item.bowling_legal_balls)
+    current.runsConceded = add(current.runsConceded, item.bowling_runs_conceded)
+    byYear.set(item.year, current)
   }
 
-  const total = ['Test', 'ODI', 'T20I'] as const
-  const formats = total.filter((item) => player.formats.includes(item))
-  const combined = formats.map((item) => illustrativeFormats[item])
-  const matches = player.matches
-  const runs = player.runs
-  const average = player.battingAverage ?? combined[0]?.average ?? 0
-  const strikeRate = player.strikeRate ?? combined[0]?.strikeRate ?? 0
-
-  return {
-    ...illustrativeFormats.Test,
-    matches,
-    runs,
-    average,
-    strikeRate,
-    centuries: Math.max(0, Math.round(runs / 340)),
-    highestScore: '254*',
-    wickets: player.wickets ?? 0,
-    economy: player.economy ?? 0,
-    homeAverage: average + 4.6,
-    awayAverage: Math.max(0, average - 3.6),
-  }
+  return [...byYear.entries()]
+    .sort(([left], [right]) => left - right)
+    .map(([year, totals]) => ({ year, ...totals }))
 }
 
-export function getBreakdownStatistics(player: Player) {
-  return (['Test', 'ODI', 'T20I'] as const)
-    .filter((format) => player.formats.includes(format))
-    .map((format) => {
-      const sample = illustrativeFormats[format]
+/**
+ * Batting trend points from yearly totals.
+ *
+ * Average is ``runs / outs`` and strike rate is ``100 * runs / balls``; each
+ * is ``null`` when its denominator is zero or either input is missing, so an
+ * incomplete year is shown as a gap rather than zero.
+ */
+export function buildBattingTrend(
+  totals: YearlyTotals[],
+  limit = 5,
+): TrendPoint[] {
+  return totals.slice(-limit).map((totalsForYear) => {
+    const average =
+      totalsForYear.runs != null &&
+        totalsForYear.outs != null &&
+        totalsForYear.outs > 0
+        ? totalsForYear.runs / totalsForYear.outs
+        : null
+    const strikeRate =
+      totalsForYear.runs != null &&
+        totalsForYear.balls != null &&
+        totalsForYear.balls > 0
+        ? (totalsForYear.runs / totalsForYear.balls) * 100
+        : null
+    return {
+      label: String(totalsForYear.year),
+      average,
+      strikeRate,
+      runs: totalsForYear.runs,
+    }
+  })
+}
+
+/**
+ * Bowling trend points from yearly totals.
+ *
+ * Economy is ``6 * runs conceded / legal balls`` and average is
+ * ``runs conceded / wickets``; both are ``null`` for zero denominators or
+ * missing inputs. Only years with at least one recorded bowling innings
+ * (legal balls or wickets) are kept so non-bowling years are not plotted as
+ * zero.
+ */
+export function buildBowlingTrend(
+  totals: YearlyTotals[],
+  limit = 5,
+): BowlingTrendPoint[] {
+  return totals
+    .filter(
+      (totalsForYear) =>
+        (totalsForYear.legalBalls ?? 0) > 0 ||
+        (totalsForYear.wickets ?? 0) > 0,
+    )
+    .slice(-limit)
+    .map((totalsForYear) => {
+      const economy =
+        totalsForYear.runsConceded != null &&
+          totalsForYear.legalBalls != null &&
+          totalsForYear.legalBalls > 0
+          ? (6 * totalsForYear.runsConceded) / totalsForYear.legalBalls
+          : null
+      const average =
+        totalsForYear.runsConceded != null &&
+          totalsForYear.wickets != null &&
+          totalsForYear.wickets > 0
+          ? totalsForYear.runsConceded / totalsForYear.wickets
+          : null
       return {
-        format,
-        matches: player.id === 'virat-kohli' ? sample.matches : Math.round(player.matches / 3),
-        runs: player.id === 'virat-kohli' ? sample.runs : Math.round(player.runs / 3),
-        average: player.id === 'virat-kohli' ? sample.average : player.battingAverage ?? sample.average,
+        label: String(totalsForYear.year),
+        wickets: totalsForYear.wickets,
+        economy,
+        average,
       }
     })
 }

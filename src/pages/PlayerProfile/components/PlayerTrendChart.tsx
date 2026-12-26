@@ -1,11 +1,5 @@
-import type { ProfileMetric } from '../profileData'
-import type { FormatStatistics } from '../profileData'
-
-interface PlayerTrendChartProps {
-  data: FormatStatistics['trend']
-  metric: ProfileMetric
-  label: string
-}
+import type { TrendPoint } from '../profileData'
+import type { BowlingTrendPoint, BattingMetric, BowlingMetric } from '../profileData'
 
 const chartWidth = 680
 const chartHeight = 208
@@ -14,18 +8,138 @@ const plotRight = 664
 const plotTop = 18
 const plotBottom = 169
 
-function PlayerTrendChart({ data, metric, label }: PlayerTrendChartProps) {
-  const valueFor = (point: FormatStatistics['trend'][number]) => point[metric === 'Average' ? 'average' : metric === 'Strike Rate' ? 'strikeRate' : 'runs']
-  const values = data.map(valueFor)
-  const min = metric === 'Runs' ? 0 : Math.floor(Math.min(...values) / 10) * 10
+interface ChartSeries {
+  data: { label: string; value: number | null }[]
+  metricLabel: string
+  formatValue: (value: number) => string
+  color: string
+  zeroBaseline: boolean
+}
+
+interface PlayerTrendChartProps {
+  variant: 'batting'
+  data: TrendPoint[]
+  metric: BattingMetric
+  label: string
+}
+
+interface BowlingTrendChartProps {
+  variant: 'bowling'
+  data: BowlingTrendPoint[]
+  metric: BowlingMetric
+  label: string
+}
+
+type CombinedChartProps = PlayerTrendChartProps | BowlingTrendChartProps
+
+function buildSeries(variant: 'batting', data: TrendPoint[], metric: BattingMetric): ChartSeries
+function buildSeries(variant: 'bowling', data: BowlingTrendPoint[], metric: BowlingMetric): ChartSeries
+function buildSeries(
+  variant: 'batting' | 'bowling',
+  data: TrendPoint[] | BowlingTrendPoint[],
+  metric: BattingMetric | BowlingMetric,
+): ChartSeries {
+  if (variant === 'bowling') {
+    const points = data as BowlingTrendPoint[]
+    if (metric === 'Economy') {
+      return {
+        data: points.map((point) => ({ label: point.label, value: point.economy })),
+        metricLabel: 'Economy (runs per over)',
+        formatValue: (value) => value.toFixed(2),
+        color: 'var(--color-sage)',
+        zeroBaseline: false,
+      }
+    }
+    if (metric === 'Average') {
+      return {
+        data: points.map((point) => ({ label: point.label, value: point.average })),
+        metricLabel: 'Bowling Average (runs / wicket)',
+        formatValue: (value) => value.toFixed(1),
+        color: 'var(--color-sage)',
+        zeroBaseline: false,
+      }
+    }
+    return {
+      data: points.map((point) => ({ label: point.label, value: point.wickets })),
+      metricLabel: 'Wickets taken',
+      formatValue: (value) => String(Math.round(value)),
+      color: 'var(--color-sage)',
+      zeroBaseline: true,
+    }
+  }
+
+  const points = data as TrendPoint[]
+  if (metric === 'Strike Rate') {
+    return {
+      data: points.map((point) => ({ label: point.label, value: point.strikeRate })),
+      metricLabel: 'Batting Strike Rate (runs / 100 balls)',
+      formatValue: (value) => value.toFixed(1),
+      color: 'var(--color-sage)',
+      zeroBaseline: false,
+    }
+  }
+  if (metric === 'Runs') {
+    return {
+      data: points.map((point) => ({ label: point.label, value: point.runs })),
+      metricLabel: 'Runs scored',
+      formatValue: (value) => String(Math.round(value)),
+      color: 'var(--color-sage)',
+      zeroBaseline: true,
+    }
+  }
+  return {
+    data: points.map((point) => ({ label: point.label, value: point.average })),
+    metricLabel: 'Batting Average (runs / dismissal)',
+    formatValue: (value) => value.toFixed(1),
+    color: 'var(--color-sage)',
+    zeroBaseline: false,
+  }
+}
+
+function PlayerTrendChart(props: CombinedChartProps) {
+  const series =
+    props.variant === 'bowling'
+      ? buildSeries('bowling', props.data, props.metric)
+      : buildSeries('batting', props.data, props.metric)
+
+  const validPoints = series.data.filter(
+    (point): point is { label: string; value: number } => point.value != null,
+  )
+
+  if (validPoints.length === 0) {
+    return (
+      <svg
+        role="img"
+        aria-label={props.label}
+        viewBox={`0 0 ${chartWidth} ${chartHeight}`}
+        preserveAspectRatio="none"
+        className="h-full min-h-56 w-full"
+      >
+        <text
+          x={chartWidth / 2}
+          y={chartHeight / 2}
+          textAnchor="middle"
+          fill="var(--text-tertiary)"
+          fontSize="12"
+          fontFamily="var(--font-body)"
+        >
+          No data available
+        </text>
+      </svg>
+    )
+  }
+
+  const values = validPoints.map((point) => point.value)
+  const min = series.zeroBaseline
+    ? 0
+    : Math.floor(Math.min(...values) / 10) * 10
   const max = Math.ceil(Math.max(...values) / 10) * 10 || 10
   const range = Math.max(max - min, 1)
   const ticks = Array.from({ length: 5 }, (_, index) => min + (range * index) / 4)
-  const points = data.map((point, index) => ({
+  const points = validPoints.map((point, index) => ({
     ...point,
-    value: valueFor(point),
-    x: plotLeft + (index / Math.max(data.length - 1, 1)) * (plotRight - plotLeft),
-    y: plotBottom - ((valueFor(point) - min) / range) * (plotBottom - plotTop),
+    x: plotLeft + (index / Math.max(validPoints.length - 1, 1)) * (plotRight - plotLeft),
+    y: plotBottom - ((point.value - min) / range) * (plotBottom - plotTop),
   }))
   const path = points
     .map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
@@ -34,7 +148,7 @@ function PlayerTrendChart({ data, metric, label }: PlayerTrendChartProps) {
   return (
     <svg
       role="img"
-      aria-label={label}
+      aria-label={props.label}
       viewBox={`0 0 ${chartWidth} ${chartHeight}`}
       preserveAspectRatio="none"
       className="h-full min-h-56 w-full"
@@ -67,7 +181,7 @@ function PlayerTrendChart({ data, metric, label }: PlayerTrendChartProps) {
       <path
         d={path}
         fill="none"
-        stroke="var(--color-sage)"
+        stroke={series.color}
         strokeWidth="2"
         vectorEffect="non-scaling-stroke"
       />
@@ -88,7 +202,7 @@ function PlayerTrendChart({ data, metric, label }: PlayerTrendChartProps) {
             fontSize="9"
             fontFamily="var(--font-body)"
           >
-            {Math.round(point.value * 10) / 10}
+            {series.formatValue(point.value)}
           </text>
           <text
             x={point.x}

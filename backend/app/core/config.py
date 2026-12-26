@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     beyond_xi_env: Literal["development", "test", "production"] = "development"
     mongodb_uri: SecretStr
     mongodb_database: str
-    cors_origins: str = "http://localhost:5173"
+    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     log_level: str = "INFO"
     mongodb_server_selection_timeout_ms: int = 5000
     ml_artifact_root: Path = PROJECT_ROOT

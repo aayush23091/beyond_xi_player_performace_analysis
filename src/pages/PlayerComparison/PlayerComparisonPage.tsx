@@ -1,95 +1,51 @@
 import { ArrowLeftRight, ArrowRight, UserRound } from 'lucide-react'
-import { useMemo, useState } from 'react'
-import type { Player } from '../PlayerExplorer/playerData'
-import { players } from '../PlayerExplorer/playerData'
-import { getFormatStatistics, type ProfileFormat } from '../PlayerProfile/profileData'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { ApiError, NetworkError, TimeoutError } from '../../lib/apiClient'
+import { getPlayerComparison } from '../../services/playerComparison'
+import { getPlayerDirectory } from '../../services/players'
+import type {
+  PlayerComparisonEntry,
+  PlayerComparisonResponse,
+  PlayerFormat,
+} from '../../types/api'
+import { toDirectoryPlayer } from '../PlayerExplorer/playerIdentity'
+import { buildPlayerColorMap } from './playerColors'
 import ComparisonCharts from './components/ComparisonCharts'
-import PlayerPicker from './components/PlayerPicker'
+import PlayerPicker, { type ComparisonPlayerOption } from './components/PlayerPicker'
+import PlayerRecommendations from './components/PlayerRecommendations'
 
-type MetricView = 'Batting Metrics' | 'Bowling Metrics'
-type ComparisonMetric = {
-  label: string
-  first: number | null
-  second: number | null
-  unit?: string
-  decimals?: number
-  lowerIsBetter?: boolean
-}
+type MetricView = 'Batting Metrics' | 'Bowling Metrics' | 'Fielding Metrics'
+type LoadStatus = 'loading' | 'success' | 'error'
 
 interface PlayerComparisonPageProps {
   onNavigate: (page: string) => void
 }
 
-const formats: ProfileFormat[] = ['Overall Career', 'Test', 'ODI', 'T20I']
+const formats: { label: string; value: PlayerFormat }[] = [
+  { label: 'Overall Career', value: 'all' },
+  { label: 'Test', value: 'test' },
+  { label: 'ODI', value: 'odi' },
+  { label: 'T20I', value: 't20i' },
+]
 
-function playerMetrics(
-  player: Player,
-  format: ProfileFormat,
-  metricView: MetricView,
-): Omit<ComparisonMetric, 'second'>[] {
-  const isAvailable = format === 'Overall Career' || player.formats.includes(format)
-  const statistics = getFormatStatistics(player, format)
-  if (metricView === 'Batting Metrics') {
-    return [
-      {
-        label: 'Matches',
-        first: !isAvailable ? null : format === 'Overall Career' ? player.matches : statistics.matches,
-        unit: 'matches',
-      },
-      {
-        label: 'Runs',
-        first: !isAvailable ? null : format === 'Overall Career' ? player.runs : statistics.runs,
-        unit: 'runs',
-      },
-      {
-        label: 'Batting Average',
-        first: !isAvailable || player.battingAverage === null ? null : statistics.average,
-        unit: 'runs / dismissal',
-        decimals: 1,
-      },
-      {
-        label: 'Strike Rate',
-        first: !isAvailable || player.strikeRate === null ? null : statistics.strikeRate,
-        unit: 'runs / 100 balls',
-        decimals: 1,
-      },
-      { label: 'Centuries', first: isAvailable ? statistics.centuries : null, unit: 'centuries' },
-    ]
+const MIN_PLAYERS = 2
+const MAX_PLAYERS = 5
+
+function getErrorMessage(error: unknown): string {
+  if (error instanceof ApiError) {
+    if (error.status === 404) return 'One or more selected players could not be found.'
+    if (error.status === 422) return 'The comparison request was rejected. Check the selected players and format.'
+    if (error.status === 503) return 'Player comparison data is temporarily unavailable. Please try again.'
+    return `Could not load comparison data (HTTP ${error.status}).`
   }
-
-  return [
-    {
-      label: 'Matches',
-      first: !isAvailable ? null : format === 'Overall Career' ? player.matches : statistics.matches,
-      unit: 'matches',
-    },
-    {
-      label: 'Wickets',
-      first: !isAvailable || player.wickets === null
-          ? null
-          : format === 'Overall Career'
-            ? player.wickets
-            : statistics.wickets,
-      unit: 'wickets',
-    },
-    {
-      label: 'Bowling Average',
-      first: format === 'Overall Career' && isAvailable ? player.bowlingAverage : null,
-      unit: 'runs / wicket',
-      decimals: 1,
-      lowerIsBetter: true,
-    },
-    {
-      label: 'Economy Rate',
-      first: !isAvailable || player.economy === null ? null : statistics.economy,
-      unit: 'runs / over',
-      decimals: 1,
-      lowerIsBetter: true,
-    },
-  ]
+  if (error instanceof NetworkError) return 'Network error. Check your connection and try again.'
+  if (error instanceof TimeoutError) return 'The comparison request timed out. Please try again.'
+  return error instanceof Error
+    ? error.message || 'Could not load comparison data. Please try again.'
+    : 'Could not load comparison data. Please try again.'
 }
 
-function displayValue(value: number | null, decimals = 0) {
+function displayValue(value: number | null, decimals = 0): string {
   if (value === null || !Number.isFinite(value)) return '—'
   return new Intl.NumberFormat('en', {
     maximumFractionDigits: decimals,
@@ -97,56 +53,88 @@ function displayValue(value: number | null, decimals = 0) {
   }).format(value)
 }
 
-function PlayerCard({ player, index }: { player: Player; index: number }) {
-  const initials = player.name
+function initialsFor(name: string): string {
+  return name
     .split(' ')
     .map((part) => part[0])
     .join('')
     .slice(0, 2)
+    .toUpperCase()
+}
 
+function PlayerCard({
+  player,
+  option,
+  color,
+}: {
+  player: PlayerComparisonEntry
+  option: ComparisonPlayerOption | undefined
+  color: string
+}) {
+  const name = player.name ?? option?.displayName ?? player.player_id
   return (
     <article className="surface-card flex min-w-0 items-center gap-4 p-4">
       <div
-        className={`flex size-10 shrink-0 items-center justify-center rounded-md text-caption font-semibold ${
-          index === 0 ? 'bg-forest text-white' : 'bg-sand text-olive-slate'
-        }`}
+        className="flex size-10 shrink-0 items-center justify-center rounded-md text-caption font-semibold text-white"
+        style={{ backgroundColor: color }}
       >
-        {initials}
+        {initialsFor(name) || '—'}
       </div>
       <div className="min-w-0 flex-1">
-        <h2 className="truncate font-heading text-body font-medium text-ink">{player.name}</h2>
+        <h2 className="truncate font-heading text-body font-medium text-ink">{name}</h2>
         <p className="truncate text-micro text-muted">
-          {player.country} · {player.role} · {player.formats.join(', ')}
+          {player.player_id} · {player.batting.matches === null ? 'Matches unavailable' : `${displayValue(player.batting.matches)} matches`}
         </p>
       </div>
       <span className="hidden shrink-0 items-center gap-1 text-micro text-bronze sm:inline-flex">
         <UserRound aria-hidden="true" size={12} />
-        Profile data
+        Overview API
       </span>
     </article>
   )
 }
 
+function completenessLabel(value: boolean | null): string {
+  if (value === null) return 'Unavailable'
+  return value ? 'Complete' : 'Incomplete'
+}
+
 function HeadToHeadTable({
-  firstPlayer,
-  secondPlayer,
-  format,
+  players,
   metricView,
 }: {
-  firstPlayer: Player
-  secondPlayer: Player
-  format: ProfileFormat
+  players: PlayerComparisonEntry[]
   metricView: MetricView
 }) {
-  const availableFirst = playerMetrics(firstPlayer, format, metricView)
-  const availableSecond = playerMetrics(secondPlayer, format, metricView)
-  const secondByLabel = new Map(availableSecond.map((metric) => [metric.label, metric.first]))
-  const rows: ComparisonMetric[] = availableFirst.map((metric) => ({
-    ...metric,
-    second: secondByLabel.get(metric.label) ?? null,
-  }))
-  const maximumByMetric = (metric: ComparisonMetric) =>
-    Math.max(metric.first ?? 0, metric.second ?? 0, 1)
+  const rows = metricView === 'Batting Metrics'
+    ? [
+      { label: 'Matches', get: (p: PlayerComparisonEntry) => p.batting.matches },
+      { label: 'Innings', get: (p: PlayerComparisonEntry) => p.batting.innings },
+      { label: 'Runs', get: (p: PlayerComparisonEntry) => p.batting.runs },
+      { label: 'Average', get: (p: PlayerComparisonEntry) => p.batting.average, decimals: 1 },
+      { label: 'Strike Rate', get: (p: PlayerComparisonEntry) => p.batting.strike_rate, decimals: 1 },
+      { label: 'Highest Score', get: (p: PlayerComparisonEntry) => p.batting.highest_score },
+      { label: 'Hundreds', get: (p: PlayerComparisonEntry) => p.batting.hundreds },
+      { label: 'Fifties', get: (p: PlayerComparisonEntry) => p.batting.fifties },
+      { label: 'Fours', get: (p: PlayerComparisonEntry) => p.batting.fours },
+      { label: 'Sixes', get: (p: PlayerComparisonEntry) => p.batting.sixes },
+    ]
+    : metricView === 'Bowling Metrics'
+      ? [
+        { label: 'Matches', get: (p: PlayerComparisonEntry) => p.bowling.matches },
+        { label: 'Innings', get: (p: PlayerComparisonEntry) => p.bowling.innings },
+        { label: 'Balls Bowled', get: (p: PlayerComparisonEntry) => p.bowling.balls_bowled },
+        { label: 'Runs Conceded', get: (p: PlayerComparisonEntry) => p.bowling.runs_conceded },
+        { label: 'Wickets', get: (p: PlayerComparisonEntry) => p.bowling.wickets },
+        { label: 'Average', get: (p: PlayerComparisonEntry) => p.bowling.average, decimals: 1 },
+        { label: 'Economy Rate', get: (p: PlayerComparisonEntry) => p.bowling.economy, decimals: 1 },
+        { label: 'Strike Rate', get: (p: PlayerComparisonEntry) => p.bowling.strike_rate, decimals: 1 },
+      ]
+      : [
+        { label: 'Catches', get: (p: PlayerComparisonEntry) => p.fielding.catches },
+        { label: 'Run Outs', get: (p: PlayerComparisonEntry) => p.fielding.run_outs },
+        { label: 'Stumpings', get: (p: PlayerComparisonEntry) => p.fielding.stumpings },
+      ]
 
   return (
     <section className="surface-card min-w-0 overflow-hidden">
@@ -154,109 +142,201 @@ function HeadToHeadTable({
         <div>
           <h2 className="font-heading text-body font-medium text-ink">Head-to-head metrics</h2>
           <p className="text-micro text-muted">
-            {format === 'Overall Career' ? 'Overall career' : `${format} format`} {metricView.toLocaleLowerCase()} comparison · illustrative sample data
+            {metricView} · values from the comparison API
           </p>
         </div>
-        <div className="flex flex-wrap gap-3 text-micro text-muted">
-          {[firstPlayer, secondPlayer].map((player, index) => (
-            <span key={player.id} className="inline-flex items-center gap-1">
-              <span className="size-1.5 rounded-full" style={{ backgroundColor: index === 0 ? 'var(--color-sage)' : 'var(--color-bronze)' }} />
-              {player.name}
-            </span>
-          ))}
-        </div>
       </div>
-      {rows.length === 0 ? (
+      {players.length === 0 ? (
         <p className="border-t border-border-subtle px-4 py-5 text-caption text-muted">
-          Neither player has recorded appearances in this format.
+          No players are available for comparison.
         </p>
       ) : (
-        <>
-          <div className="grid grid-cols-[minmax(5rem,1fr)_minmax(3.5rem,.7fr)_minmax(5rem,1.3fr)_minmax(3.5rem,.7fr)] items-center gap-3 border-y border-border-subtle bg-subtle px-5 py-3 text-micro font-medium text-muted max-sm:grid-cols-[minmax(5rem,1fr)_minmax(3.5rem,.7fr)_minmax(4rem,1fr)_minmax(3.5rem,.7fr)]">
-            <span>Metric</span>
-            <span className="text-right">{firstPlayer.name}</span>
-            <span className="text-center">Relative differential</span>
-            <span className="text-right">{secondPlayer.name}</span>
-          </div>
-          <div>
-            {rows.map((metric) => {
-              const max = maximumByMetric(metric)
-              const firstWidth = metric.first === null ? 0 : (metric.first / max) * 50
-              const secondWidth = metric.second === null ? 0 : (metric.second / max) * 50
-              const firstWins =
-                metric.first !== null &&
-                metric.second !== null &&
-                (metric.lowerIsBetter ? metric.first < metric.second : metric.first > metric.second)
-              const secondWins =
-                metric.first !== null &&
-                metric.second !== null &&
-                (metric.lowerIsBetter ? metric.second < metric.first : metric.second > metric.first)
-
-              return (
-                <div
-                  key={metric.label}
-                  className="grid grid-cols-[minmax(5rem,1fr)_minmax(3.5rem,.7fr)_minmax(5rem,1.3fr)_minmax(3.5rem,.7fr)] items-center gap-3 border-b border-border-subtle px-5 py-3 text-caption last:border-b-0 max-sm:grid-cols-[minmax(5rem,1fr)_minmax(3.5rem,.7fr)_minmax(4rem,1fr)_minmax(3.5rem,.7fr)]"
-                  title={metric.unit}
-                >
-                  <span className="min-w-0 text-ink">
-                    {metric.label}
-                    {metric.lowerIsBetter && <span className="ml-1 text-micro text-muted">(lower better)</span>}
-                    {metric.unit && (
-                      <span className="mt-0.5 block text-micro text-muted">{metric.unit}</span>
-                    )}
-                  </span>
-                  <span className={`text-right font-medium ${firstWins ? 'text-olive-slate' : 'text-ink'}`}>
-                    {displayValue(metric.first, metric.decimals)}
-                  </span>
-                  <div
-                    className="flex h-2 overflow-hidden rounded-full bg-sand"
-                    aria-label={`${metric.label}: ${firstPlayer.name} ${displayValue(metric.first, metric.decimals)}, ${secondPlayer.name} ${displayValue(metric.second, metric.decimals)}`}
-                  >
-                    {metric.first !== null && (
-                      <span className="h-full" style={{ width: `${firstWidth}%`, backgroundColor: 'var(--color-sage)' }} />
-                    )}
-                    {metric.second !== null && (
-                      <span className="h-full" style={{ width: `${secondWidth}%`, backgroundColor: 'var(--color-bronze)' }} />
-                    )}
-                  </div>
-                  <span className={`text-right font-medium ${secondWins ? 'text-bronze' : 'text-ink'}`}>
-                    {displayValue(metric.second, metric.decimals)}
-                  </span>
-                </div>
-              )
-            })}
-          </div>
-        </>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[42rem] border-collapse text-left text-caption">
+            <thead className="border-y border-border-subtle bg-subtle text-micro text-muted">
+              <tr>
+                <th scope="col" className="px-5 py-3 font-medium">Metric</th>
+                {players.map((player) => (
+                  <th key={player.player_id} scope="col" className="px-3 py-3 text-right font-medium">
+                    {player.name ?? player.player_id}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.label} className="border-b border-border-subtle last:border-b-0">
+                  <th scope="row" className="px-5 py-3 font-medium text-ink">{row.label}</th>
+                  {players.map((player) => (
+                    <td key={`${row.label}-${player.player_id}`} className="px-3 py-3 text-right tabular-nums text-ink">
+                      {displayValue(row.get(player), row.decimals ?? 0)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
-      <p className="border-t border-border-subtle px-5 py-3 text-micro text-muted">
-        Bars are scaled within each metric. {metricView === 'Bowling Metrics' && 'Lower is better for average and economy rate.'}
-        {format !== 'Overall Career' && ' Format-level values are illustrative estimates.'}
-        {metricView === 'Bowling Metrics' && format !== 'Overall Career' && ' Bowling average breakdown is unavailable.'}
-      </p>
+      <div className="flex flex-wrap gap-x-5 gap-y-1 border-t border-border-subtle px-5 py-3 text-micro text-muted">
+        {players.map((player) => (
+          <span key={player.player_id}>
+            {player.name ?? player.player_id}: batting runs {completenessLabel(player.completeness.batting_runs_complete)}, bowling wickets {completenessLabel(player.completeness.bowling_wickets_complete)}
+          </span>
+        ))}
+      </div>
     </section>
   )
 }
 
 function PlayerComparisonPage({ onNavigate }: PlayerComparisonPageProps) {
-  const defaultFirst = players[0]
-  const defaultSecond = players.find((player) => player.id !== defaultFirst.id) ?? defaultFirst
-  const [firstPlayerId, setFirstPlayerId] = useState(defaultFirst.id)
-  const [secondPlayerId, setSecondPlayerId] = useState(defaultSecond.id)
-  const [format, setFormat] = useState<ProfileFormat>('Overall Career')
+  const [selectedOptions, setSelectedOptions] = useState<ComparisonPlayerOption[]>([])
+  const [directoryStatus, setDirectoryStatus] = useState<LoadStatus>('loading')
+  const [directoryError, setDirectoryError] = useState<unknown>(null)
+  const [format, setFormat] = useState<PlayerFormat>('all')
   const [metricView, setMetricView] = useState<MetricView>('Batting Metrics')
-  const selectedPlayers = useMemo<[Player, Player]>(
-    () => [
-      players.find((player) => player.id === firstPlayerId) ?? defaultFirst,
-      players.find((player) => player.id === secondPlayerId) ?? defaultSecond,
-    ],
-    [defaultFirst, defaultSecond, firstPlayerId, secondPlayerId],
+  const [comparisonState, setComparisonState] = useState<{
+    key: string
+    status: LoadStatus
+    response: PlayerComparisonResponse | null
+    error: unknown
+  }>({ key: '', status: 'loading', response: null, error: null })
+  const [retryToken, setRetryToken] = useState(0)
+  const [directoryRetryToken, setDirectoryRetryToken] = useState(0)
+
+  const selectedIds = useMemo(
+    () => selectedOptions.map((option) => option.player_id),
+    [selectedOptions],
   )
-  const [firstPlayer, secondPlayer] = selectedPlayers
+  const selectedIdsKey = selectedIds.join('|')
+
+  // Initial load only primes the selection with the first two directory entries.
+  // All further searching/selection happens server-side inside the PlayerPicker.
+  useEffect(() => {
+    let cancelled = false
+    // Preserve any extra players already selected while refreshing the defaults.
+    getPlayerDirectory({ limit: MIN_PLAYERS, offset: 0 })
+      .then((response) => {
+        if (cancelled) return
+        const defaults = response.items.map((item): ComparisonPlayerOption => {
+          const player = toDirectoryPlayer(item)
+          return {
+            player_id: player.player_id,
+            displayName: player.displayName,
+            source_names: player.source_names,
+          }
+        })
+        setSelectedOptions((current) => {
+          if (current.length >= MIN_PLAYERS) return current
+          const existingIds = new Set(current.map((option) => option.player_id))
+          const additions = defaults.filter((option) => !existingIds.has(option.player_id))
+          return [...current, ...additions].slice(0, MAX_PLAYERS)
+        })
+        setDirectoryError(null)
+        setDirectoryStatus('success')
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return
+        setDirectoryError(error)
+        setDirectoryStatus('error')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [directoryRetryToken])
+
+  const comparisonRequestKey = `${selectedIdsKey}:${format}:${retryToken}`
+
+  // The response is keyed to the exact selection and format so a stale result
+  // is never rendered during a pending request.
+  useEffect(() => {
+    if (selectedIds.length < MIN_PLAYERS || selectedIds.length > MAX_PLAYERS) {
+      return
+    }
+    let cancelled = false
+    const requestedIds = [...selectedIds]
+    getPlayerComparison({ playerIds: requestedIds, format })
+      .then((response) => {
+        if (cancelled) return
+        setComparisonState({
+          key: comparisonRequestKey,
+          status: 'success',
+          response,
+          error: null,
+        })
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return
+        setComparisonState({
+          key: comparisonRequestKey,
+          status: 'error',
+          response: null,
+          error,
+        })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [comparisonRequestKey, format, retryToken, selectedIds])
+
+  const optionById = useMemo(
+    () => new Map(selectedOptions.map((option) => [option.player_id, option])),
+    [selectedOptions],
+  )
+
+  const selectPlayer = useCallback((index: number, player: ComparisonPlayerOption) => {
+    setSelectedOptions((current) => {
+      if (current.some((option) => option.player_id === player.player_id)) return current
+      const next = [...current]
+      if (index < next.length) next[index] = player
+      else if (next.length < MAX_PLAYERS) next.push(player)
+      return next
+    })
+  }, [])
+
+  const addPlayer = useCallback((player: ComparisonPlayerOption) => {
+    setSelectedOptions((current) => {
+      if (
+        current.some((option) => option.player_id === player.player_id) ||
+        current.length >= MAX_PLAYERS
+      ) {
+        return current
+      }
+      return [...current, player]
+    })
+  }, [])
+
+  const removePlayer = useCallback((playerId: string) => {
+    setSelectedOptions((current) => current.filter((option) => option.player_id !== playerId))
+  }, [])
 
   function swapPlayers() {
-    setFirstPlayerId(secondPlayer.id)
-    setSecondPlayerId(firstPlayer.id)
+    if (selectedOptions.length < MIN_PLAYERS) return
+    setSelectedOptions((current) => [
+      current[1],
+      current[0],
+      ...current.slice(2),
+    ])
   }
+
+  function retryDirectory() {
+    setDirectoryStatus('loading')
+    setDirectoryError(null)
+    setDirectoryRetryToken((token) => token + 1)
+  }
+
+  function retryComparison() {
+    setRetryToken((token) => token + 1)
+  }
+
+  const comparisonStatus =
+    comparisonState.key === comparisonRequestKey ? comparisonState.status : 'loading'
+  const comparisonError =
+    comparisonState.key === comparisonRequestKey ? comparisonState.error : null
+  const comparison =
+    comparisonState.key === comparisonRequestKey ? comparisonState.response : null
+  const displayedPlayers = comparison?.players ?? []
+  const visibleColorMap = buildPlayerColorMap(displayedPlayers.map((player) => player.player_id))
 
   return (
     <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-5">
@@ -270,63 +350,114 @@ function PlayerComparisonPage({ onNavigate }: PlayerComparisonPageProps) {
       </div>
 
       <section aria-label="Select players and comparison options" className="surface-card p-5">
-        <div className="flex items-end gap-4 max-sm:flex-col max-sm:items-stretch">
-          <PlayerPicker
-            label="Player A"
-            player={firstPlayer}
-            players={players}
-            excludedPlayerId={secondPlayer.id}
-            onSelect={(player) => setFirstPlayerId(player.id)}
-          />
-          <button
-            type="button"
-            onClick={swapPlayers}
-            aria-label="Swap selected players"
-            title="Swap players"
-            className="control mb-px flex size-9 shrink-0 items-center justify-center text-muted hover:bg-subtle hover:text-ink max-sm:self-center"
-          >
-            <ArrowLeftRight aria-hidden="true" size={15} />
-          </button>
-          <PlayerPicker
-            label="Player B"
-            player={secondPlayer}
-            players={players}
-            excludedPlayerId={firstPlayer.id}
-            onSelect={(player) => setSecondPlayerId(player.id)}
-          />
-        </div>
+        {directoryStatus === 'loading' ? (
+          <div role="status" className="flex min-h-24 flex-col items-center justify-center gap-2 text-center">
+            <p className="text-caption font-medium text-ink">Loading player directory...</p>
+            <p className="text-micro text-muted">Fetching canonical players from the backend.</p>
+          </div>
+        ) : directoryStatus === 'error' ? (
+          <div role="alert" className="flex flex-col items-center gap-3 text-center">
+            <p className="text-caption font-semibold text-ink">Could not load eligible players</p>
+            <p className="text-caption text-muted">{getErrorMessage(directoryError)}</p>
+            <button
+              type="button"
+              onClick={retryDirectory}
+              className="control inline-flex h-9 items-center gap-2 rounded-control bg-forest px-4 text-caption font-medium text-white hover:bg-olive-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+            >
+              Retry
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="flex items-end gap-4 max-sm:flex-col max-sm:items-stretch">
+              <PlayerPicker
+                label="Player A"
+                player={selectedOptions[0] ?? null}
+                excludedPlayerIds={selectedIds.filter((id) => id !== selectedOptions[0]?.player_id)}
+                onSelect={(player) => selectPlayer(0, player)}
+              />
+              <button
+                type="button"
+                onClick={swapPlayers}
+                aria-label="Swap selected players"
+                title="Swap players"
+                disabled={selectedOptions.length < MIN_PLAYERS}
+                className="control mb-px flex size-9 shrink-0 items-center justify-center text-muted hover:bg-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-50 max-sm:self-center"
+              >
+                <ArrowLeftRight aria-hidden="true" size={15} />
+              </button>
+              <PlayerPicker
+                label="Player B"
+                player={selectedOptions[1] ?? null}
+                excludedPlayerIds={selectedIds.filter((id) => id !== selectedOptions[1]?.player_id)}
+                onSelect={(player) => selectPlayer(1, player)}
+              />
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
+              <span className="text-micro font-medium text-muted">Selected players ({selectedOptions.length}/{MAX_PLAYERS})</span>
+              {selectedOptions.slice(2).map((option) => (
+                <span key={option.player_id} className="inline-flex items-center gap-1 rounded-full bg-sand px-2 py-1 text-micro text-ink">
+                  {option.displayName}
+                  <button
+                    type="button"
+                    onClick={() => removePlayer(option.player_id)}
+                    aria-label={`Remove ${option.displayName}`}
+                    className="rounded px-1 text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+              {selectedOptions.length < MAX_PLAYERS && (
+                <div className="w-48 min-w-0">
+                  <PlayerPicker
+                    label="Add player"
+                    player={null}
+                    excludedPlayerIds={selectedIds}
+                    onSelect={addPlayer}
+                  />
+                </div>
+              )}
+              {selectedOptions.length >= MAX_PLAYERS && (
+                <span className="text-micro text-muted">Maximum of five players reached.</span>
+              )}
+            </div>
+
+            <PlayerRecommendations
+              selectedPlayerIds={selectedIds}
+              maxPlayers={MAX_PLAYERS}
+              onAddPlayer={addPlayer}
+            />
+          </>
+        )}
+
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
           <div className="inline-flex rounded-control bg-sand p-1" aria-label="Comparison format">
             {formats.map((item) => (
               <button
-                key={item}
+                key={item.value}
                 type="button"
-                aria-pressed={format === item}
-                onClick={() => setFormat(item)}
-                style={{ color: format === item ? 'var(--text-inverse)' : 'var(--text-primary)' }}
-                className={`rounded px-2.5 py-1 text-micro transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
-                  format === item
-                    ? 'bg-forest text-white shadow-sm'
-                    : 'text-ink hover:bg-white/60'
-                }`}
+                aria-pressed={format === item.value}
+                onClick={() => setFormat(item.value)}
+                style={{ color: format === item.value ? 'var(--text-inverse)' : 'var(--text-primary)' }}
+                className={`rounded px-2.5 py-1 text-micro transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${format === item.value ? 'bg-forest text-white shadow-sm' : 'text-ink hover:bg-white/60'
+                  }`}
               >
-                {item}
+                {item.label}
               </button>
             ))}
           </div>
           <div className="inline-flex rounded-control bg-sand p-1" aria-label="Metric type">
-            {(['Batting Metrics', 'Bowling Metrics'] as const).map((item) => (
+            {(['Batting Metrics', 'Bowling Metrics', 'Fielding Metrics'] as const).map((item) => (
               <button
                 key={item}
                 type="button"
                 aria-pressed={metricView === item}
                 onClick={() => setMetricView(item)}
                 style={{ color: metricView === item ? 'var(--text-inverse)' : 'var(--text-primary)' }}
-                className={`rounded px-2.5 py-1 text-micro transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
-                  metricView === item
-                    ? 'bg-forest text-white shadow-sm'
-                    : 'text-ink hover:bg-white/60'
-                }`}
+                className={`rounded px-2.5 py-1 text-micro transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${metricView === item ? 'bg-forest text-white shadow-sm' : 'text-ink hover:bg-white/60'
+                  }`}
               >
                 {item}
               </button>
@@ -335,28 +466,64 @@ function PlayerComparisonPage({ onNavigate }: PlayerComparisonPageProps) {
         </div>
       </section>
 
-      <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
-        <PlayerCard player={firstPlayer} index={0} />
-        <PlayerCard player={secondPlayer} index={1} />
-      </div>
+      {directoryStatus === 'success' && selectedOptions.length >= MIN_PLAYERS && comparisonStatus === 'loading' && (
+        <div role="status" aria-live="polite" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {[1, 2].map((item) => (
+            <div key={item} className="surface-card h-20 animate-pulse p-4">
+              <div className="h-4 w-32 rounded bg-subtle" />
+              <div className="mt-2 h-3 w-48 rounded bg-subtle" />
+            </div>
+          ))}
+          <p className="sr-only">Loading comparison...</p>
+        </div>
+      )}
 
-      <HeadToHeadTable
-        firstPlayer={firstPlayer}
-        secondPlayer={secondPlayer}
-        format={format}
-        metricView={metricView}
-      />
+      {directoryStatus === 'success' && selectedOptions.length >= MIN_PLAYERS && comparisonStatus === 'error' && (
+        <section role="alert" className="surface-card flex flex-col items-center gap-3 p-8 text-center">
+          <p className="text-caption font-semibold text-ink">Could not load comparison</p>
+          <p className="max-w-xl text-caption text-muted">{getErrorMessage(comparisonError)}</p>
+          <button
+            type="button"
+            onClick={retryComparison}
+            className="control inline-flex h-9 items-center gap-2 rounded-control bg-forest px-4 text-caption font-medium text-white hover:bg-olive-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+          >
+            Retry
+          </button>
+        </section>
+      )}
 
-      <ComparisonCharts players={selectedPlayers} format={format} metricView={metricView} />
+      {directoryStatus === 'success' && selectedOptions.length >= MIN_PLAYERS && comparisonStatus === 'success' && comparison && (
+        <>
+          {displayedPlayers.length === 0 ? (
+            <section className="surface-card p-8 text-center text-caption text-muted">
+              No comparison data is available for the selected players and format.
+            </section>
+          ) : (
+            <>
+              <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+                {displayedPlayers.map((player) => (
+                  <PlayerCard
+                    key={player.player_id}
+                    player={player}
+                    option={optionById.get(player.player_id)}
+                    color={visibleColorMap.get(player.player_id) ?? '#78897b'}
+                  />
+                ))}
+              </div>
+              <HeadToHeadTable players={displayedPlayers} metricView={metricView} />
+              <ComparisonCharts
+                players={displayedPlayers}
+                format={format}
+                metricView={metricView}
+              />
+            </>
+          )}
+        </>
+      )}
 
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-panel bg-forest px-5 py-4 text-white">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-heading text-body font-medium">Predictive modelling</h2>
-            <span className="rounded-control border border-white/20 px-2 py-0.5 text-micro text-white/75">
-              Development — model training pending
-            </span>
-          </div>
+          <h2 className="font-heading text-body font-medium">Predictive modelling</h2>
           <p className="mt-1 max-w-2xl text-caption text-white/70">
             Explore machine-learning projections for individual players or return to the full directory.
           </p>

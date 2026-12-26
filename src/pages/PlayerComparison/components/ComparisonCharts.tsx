@@ -1,58 +1,83 @@
-import type { Player } from '../../PlayerExplorer/playerData'
-import { getFormatStatistics, type ProfileFormat } from '../../PlayerProfile/profileData'
+import type { PlayerComparisonEntry, PlayerFormat } from '../../../types/api'
+import { buildPlayerColorMap } from '../playerColors'
 
-type MetricView = 'Batting Metrics' | 'Bowling Metrics'
+type MetricView = 'Batting Metrics' | 'Bowling Metrics' | 'Fielding Metrics'
 
 interface ComparisonChartsProps {
-  players: [Player, Player]
-  format: ProfileFormat
+  players: PlayerComparisonEntry[]
+  format: PlayerFormat
   metricView: MetricView
 }
 
-const formatOptions = ['Test', 'ODI', 'T20I'] as const
-const colors = ['var(--color-sage)', 'var(--color-bronze)'] as const
-
-function hasFormat(player: Player, format: ProfileFormat) {
-  return format === 'Overall Career' || player.formats.includes(format)
-}
-
-function getFormatValue(player: Player, format: (typeof formatOptions)[number], view: MetricView) {
-  if (!player.formats.includes(format)) return null
-  const stats = getFormatStatistics(player, format)
-  if (view === 'Batting Metrics') {
-    return player.battingAverage === null ? null : stats.average
+function valueHandle(metricView: MetricView): {
+  label: string
+  value: (player: PlayerComparisonEntry) => number | null
+  decimals: number
+} {
+  if (metricView === 'Batting Metrics') {
+    return {
+      label: 'Batting average',
+      value: (player) => player.batting.average,
+      decimals: 1,
+    }
   }
-  return player.economy === null ? null : stats.economy
+  if (metricView === 'Bowling Metrics') {
+    return {
+      label: 'Bowling economy rate',
+      value: (player) => player.bowling.economy,
+      decimals: 1,
+    }
+  }
+  return {
+    label: 'Fielding catches',
+    value: (player) => player.fielding.catches,
+    decimals: 0,
+  }
 }
 
 function RadarChart({
   players,
   metricView,
+  colorMap,
 }: {
-  players: [Player, Player]
+  players: PlayerComparisonEntry[]
   metricView: MetricView
+  colorMap: Map<string, string>
 }) {
   const isBatting = metricView === 'Batting Metrics'
+  const isBowling = metricView === 'Bowling Metrics'
   const labels = isBatting
-    ? ['Runs', 'Average', 'Strike Rate', 'Centuries', 'Matches']
-    : ['Wickets', 'Bowling Avg ↓', 'Economy ↓', 'Matches']
-  const data = players.map((player) => {
-    const values = isBatting
+    ? ['Runs', 'Average', 'Strike Rate', 'Hundreds', 'Matches']
+    : isBowling
+      ? ['Wickets', 'Bowling Avg', 'Economy', 'Balls', 'Matches']
+      : ['Catches', 'Run Outs', 'Stumpings']
+  const rawValues = players.map((player) =>
+    isBatting
       ? [
-          player.runs,
-          player.battingAverage,
-          player.strikeRate,
-          getFormatStatistics(player, 'Overall Career').centuries,
-          player.matches,
+        player.batting.runs,
+        player.batting.average,
+        player.batting.strike_rate,
+        player.batting.hundreds,
+        player.batting.matches,
+      ]
+      : isBowling
+        ? [
+          player.bowling.wickets,
+          player.bowling.average,
+          player.bowling.economy,
+          player.bowling.balls_bowled,
+          player.bowling.matches,
         ]
-      : [player.wickets, player.bowlingAverage, player.economy, player.matches]
-    const maxima = isBatting ? [30000, 70, 150, 100, 600] : [500, 60, 12, 600]
-    return values.map((value, index) => {
-      if (value === null) return null
-      const normalized = Math.min(1, value / maxima[index])
-      return !isBatting && (index === 1 || index === 2) ? 1 - normalized : normalized
-    })
-  })
+        : [player.fielding.catches, player.fielding.run_outs, player.fielding.stumpings],
+  )
+  const maxima = labels.map((_, index) =>
+    Math.max(1, ...rawValues.map((values) => values[index] ?? 0)),
+  )
+  const data = rawValues.map((values) =>
+    values.map((value, index) =>
+      value === null ? null : Math.max(0, Math.min(1, value / maxima[index])),
+    ),
+  )
   const center = 120
   const radius = 84
   const positions = labels.map((_, index) => {
@@ -69,7 +94,7 @@ function RadarChart({
       .join(' ')
 
   return (
-    <svg role="img" aria-label={`Illustrative ${isBatting ? 'batting' : 'bowling'} attributes radar chart`} viewBox="0 0 240 240" className="h-full w-full">
+    <svg role="img" aria-label={`${metricView} radar chart`} viewBox="0 0 240 240" className="h-full w-full">
       {[0.25, 0.5, 0.75, 1].map((scale) => (
         <polygon
           key={scale}
@@ -94,18 +119,19 @@ function RadarChart({
           </text>
         </g>
       ))}
-      {data.map((values, index) => (
-        values.every((value) => value !== null) && (
+      {data.map((values, index) => {
+        const color = colorMap.get(players[index].player_id) ?? '#78897b'
+        return values.every((value) => value !== null) ? (
           <polygon
-            key={players[index].id}
+            key={players[index].player_id}
             points={polygon(values)}
-            fill={colors[index]}
+            fill={color}
             fillOpacity="0.18"
-            stroke={colors[index]}
+            stroke={color}
             strokeWidth="1.5"
           />
-        )
-      ))}
+        ) : null
+      })}
     </svg>
   )
 }
@@ -113,21 +139,20 @@ function RadarChart({
 function FormatBarChart({
   players,
   metricView,
+  format,
+  colorMap,
 }: {
-  players: [Player, Player]
+  players: PlayerComparisonEntry[]
   metricView: MetricView
+  format: PlayerFormat
+  colorMap: Map<string, string>
 }) {
-  const values = formatOptions.map((format) => players.map((player) => getFormatValue(player, format, metricView)))
-  const maxValue = Math.max(1, ...values.flatMap((pair) => pair.filter((value): value is number => value !== null)))
-  const label = metricView === 'Batting Metrics' ? 'Batting average' : 'Economy rate'
+  const { label, value, decimals } = valueHandle(metricView)
+  const values = players.map(value)
+  const maxValue = Math.max(1, ...values.filter((item): item is number => item !== null))
 
   return (
-    <svg
-      role="img"
-      aria-label={`${label} by format, illustrative data`}
-      viewBox="0 0 480 210"
-      className="h-full w-full"
-    >
+    <svg role="img" aria-label={`${label} for ${formatLabel(metricView)} (${format})`} viewBox="0 0 480 210" className="h-full w-full">
       {[0, 0.5, 1].map((tick) => {
         const y = 164 - tick * 124
         return (
@@ -139,46 +164,42 @@ function FormatBarChart({
           </g>
         )
       })}
-      {formatOptions.map((format, formatIndex) => {
-        const groupX = 98 + formatIndex * 132
+      {players.map((player, index) => {
+        const item = value(player)
+        const height = item === null ? 0 : (item / maxValue) * 124
+        const groupX = 76 + index * (360 / Math.max(players.length, 1))
+        const color = colorMap.get(player.player_id) ?? '#78897b'
         return (
-          <g key={format}>
-            {values[formatIndex].map((value, playerIndex) => {
-              const height = value === null ? 0 : (value / maxValue) * 124
-              return (
-                <g key={players[playerIndex].id}>
-                  {value !== null && (
-                    <>
-                      <rect
-                        x={groupX + playerIndex * 25}
-                        y={164 - height}
-                        width="24"
-                        height={height}
-                        rx="2"
-                        fill={colors[playerIndex]}
-                      />
-                      <text
-                        x={groupX + playerIndex * 32 + 12}
-                        y={158 - height}
-                        textAnchor="middle"
-                        fill="var(--text-secondary)"
-                        fontSize="10"
-                      >
-                        {value.toFixed(1)}
-                      </text>
-                    </>
-                  )}
-                </g>
-              )
-            })}
+          <g key={player.player_id}>
+            {item !== null && (
+              <>
+                <rect
+                  x={groupX}
+                  y={164 - height}
+                  width="28"
+                  height={height}
+                  rx="2"
+                  fill={color}
+                />
+                <text
+                  x={groupX + 14}
+                  y={158 - height}
+                  textAnchor="middle"
+                  fill="var(--text-secondary)"
+                  fontSize="10"
+                >
+                  {item.toFixed(decimals)}
+                </text>
+              </>
+            )}
             <text
-              x={groupX + 28}
+              x={groupX + 14}
               y="190"
               textAnchor="middle"
               fill="var(--text-secondary)"
-              fontSize="11"
+              fontSize="10"
             >
-              {format}
+              {(player.name ?? player.player_id).split(' ').slice(-1)[0]}
             </text>
           </g>
         )
@@ -187,103 +208,26 @@ function FormatBarChart({
   )
 }
 
-function TrajectoryChart({
+function formatLabel(metricView: MetricView): string {
+  return metricView.replace(' Metrics', '').toLowerCase()
+}
+
+function Legend({
   players,
-  format,
-  metricView,
+  colorMap,
 }: {
-  players: [Player, Player]
-  format: ProfileFormat
-  metricView: MetricView
+  players: PlayerComparisonEntry[]
+  colorMap: Map<string, string>
 }) {
-  const labels = ['2020', '2021', '2022', '2023', '2024']
-  const profiles = players.map((player) => {
-    if (!hasFormat(player, format)) return labels.map(() => null)
-    const stats = format === 'Overall Career' ? null : getFormatStatistics(player, format)
-    const value =
-      metricView === 'Batting Metrics'
-        ? player.battingAverage === null
-          ? null
-          : stats?.average ?? player.battingAverage
-        : player.economy === null
-          ? null
-          : stats?.economy ?? player.economy
-    const trend =
-      metricView === 'Batting Metrics'
-        ? [0.83, 0.91, 1, 1.12, 0.98]
-        : [1.12, 1.04, 1, 0.93, 0.98]
-    return labels.map((_, index) => (value === null ? null : value * trend[index]))
-  })
-  const maximum = Math.max(10, ...profiles.flatMap((values) => values.filter((value) => value !== null)))
-  const chartTop = 20
-  const chartBottom = 164
-  const chartLeft = 48
-  const chartRight = 520
-  const x = (index: number) => chartLeft + (index / (labels.length - 1)) * (chartRight - chartLeft)
-  const y = (value: number) => chartBottom - (value / maximum) * (chartBottom - chartTop)
-
-  return (
-    <svg
-      role="img"
-      aria-label={`Illustrative five-year ${metricView === 'Batting Metrics' ? 'batting average' : 'bowling economy'} trajectory`}
-      viewBox="0 0 540 210"
-      className="h-full w-full"
-    >
-      {[0, 0.5, 1].map((tick) => {
-        const tickY = chartBottom - tick * (chartBottom - chartTop)
-        return (
-          <g key={tick}>
-            <line x1={chartLeft} x2={chartRight} y1={tickY} y2={tickY} stroke="var(--border-subtle)" />
-            <text x="38" y={tickY + 4} textAnchor="end" fill="var(--text-tertiary)" fontSize="11">
-              {(maximum * tick).toFixed(0)}
-            </text>
-          </g>
-        )
-      })}
-      {profiles.map((values, playerIndex) => (
-        <g key={players[playerIndex].id}>
-          {values.map((value, index) => (
-            <g key={labels[index]}>
-              {value !== null && index < values.length - 1 && values[index + 1] !== null && (
-                <line
-                  x1={x(index)}
-                  y1={y(value)}
-                  x2={x(index + 1)}
-                  y2={y(values[index + 1] ?? 0)}
-                  stroke={colors[playerIndex]}
-                  strokeWidth="2"
-                />
-              )}
-              {value !== null && (
-                <circle cx={x(index)} cy={y(value)} r="4" fill={colors[playerIndex]} />
-              )}
-            </g>
-          ))}
-        </g>
-      ))}
-      {labels.map((year, index) => (
-        <text
-          key={year}
-          x={x(index)}
-          y="190"
-          textAnchor="middle"
-          fill="var(--text-tertiary)"
-          fontSize="11"
-        >
-          {year}
-        </text>
-      ))}
-    </svg>
-  )
-}
-
-function Legend({ players }: { players: [Player, Player] }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-muted">
-      {players.map((player, index) => (
-        <span key={player.id} className="inline-flex items-center gap-1">
-          <span className="size-1.5 rounded-full" style={{ backgroundColor: colors[index] }} />
-          {player.name}
+      {players.map((player) => (
+        <span key={player.player_id} className="inline-flex items-center gap-1">
+          <span
+            className="size-1.5 rounded-full"
+            style={{ backgroundColor: colorMap.get(player.player_id) ?? '#78897b' }}
+          />
+          {player.name ?? player.player_id}
         </span>
       ))}
     </div>
@@ -291,6 +235,9 @@ function Legend({ players }: { players: [Player, Player] }) {
 }
 
 function ComparisonCharts({ players, format, metricView }: ComparisonChartsProps) {
+  const { label } = valueHandle(metricView)
+  // One mapping for every chart, legend and label on this render.
+  const colorMap = buildPlayerColorMap(players.map((player) => player.player_id))
   return (
     <>
       <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
@@ -298,56 +245,34 @@ function ComparisonCharts({ players, format, metricView }: ComparisonChartsProps
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h3 className="font-heading text-body font-medium text-ink">Attribute radar</h3>
-              <p className="text-caption text-muted">
-                {metricView === 'Batting Metrics' ? 'Normalized batting profile' : 'Normalized bowling profile'} · illustrative
-              </p>
+              <p className="text-caption text-muted">{metricView} · normalized comparison</p>
             </div>
-            <Legend players={players} />
+            <Legend players={players} colorMap={colorMap} />
           </div>
           <div className="mx-auto mt-3 h-64 w-full max-w-96">
-            <RadarChart players={players} metricView={metricView} />
+            <RadarChart players={players} metricView={metricView} colorMap={colorMap} />
           </div>
           <p className="mt-auto border-t border-border-subtle pt-3 text-caption text-muted">
-            Normalized against the illustrative comparison scale. Incomplete profiles are omitted.
+            Normalized within each metric using the selected comparison values. Incomplete profiles are omitted.
           </p>
         </section>
 
         <section className="surface-card flex min-h-[26rem] min-w-0 flex-col p-5">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h3 className="font-heading text-body font-medium text-ink">Format comparison</h3>
-              <p className="text-caption text-muted">
-                {metricView === 'Batting Metrics'
-                  ? 'Batting average (runs / dismissal)'
-                  : 'Economy rate (runs / over)'}{' '}
-                by format · illustrative
-              </p>
+              <h3 className="font-heading text-body font-medium text-ink">Selected format comparison</h3>
+              <p className="text-caption text-muted">{label} · {format === 'all' ? 'All formats' : format.toUpperCase()}</p>
             </div>
-            <Legend players={players} />
+            <Legend players={players} colorMap={colorMap} />
           </div>
           <div className="mt-4 h-64 w-full">
-            <FormatBarChart players={players} metricView={metricView} />
+            <FormatBarChart players={players} metricView={metricView} format={format} colorMap={colorMap} />
           </div>
           <p className="mt-auto border-t border-border-subtle pt-3 text-caption text-muted">
-            Missing format records are left blank.
+            Values are copied from the comparison API for the selected format; missing values remain blank.
           </p>
         </section>
       </div>
-
-      <section className="surface-card flex min-h-64 min-w-0 flex-col p-5">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <h3 className="font-heading text-body font-medium text-ink">5-year performance trajectory</h3>
-            <p className="text-caption text-muted">
-              Annual {metricView === 'Batting Metrics' ? 'batting average (runs / dismissal)' : 'bowling economy (runs / over)'} comparison (2020–2024) · illustrative sample values
-            </p>
-          </div>
-          <Legend players={players} />
-        </div>
-        <div className="mx-auto mt-4 h-56 w-full max-w-[52rem]">
-          <TrajectoryChart players={players} format={format} metricView={metricView} />
-        </div>
-      </section>
     </>
   )
 }

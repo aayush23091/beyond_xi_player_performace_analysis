@@ -1,5 +1,7 @@
 import { Activity, CalendarDays, Layers3, UsersRound } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import type { OverviewResponse } from '../../../types/api'
+import { formatCompactNumber, getFormatLabel } from '../overviewData'
 
 interface KpiItem {
   label: string
@@ -8,14 +10,38 @@ interface KpiItem {
   icon: LucideIcon
 }
 
-const items: KpiItem[] = [
-  { label: 'Players Analysed', value: '—', description: 'Placeholder · Dataset sync pending', icon: UsersRound },
-  { label: 'Matches Analysed', value: '—', description: 'Placeholder · International archive', icon: CalendarDays },
-  { label: 'Formats Covered', value: '3', description: 'Test · ODI · T20I', icon: Layers3 },
-  { label: 'Model Status', value: 'Development', description: 'Model training pending', icon: Activity },
-]
+interface KpiCardsProps {
+  overview: OverviewResponse
+}
 
-function KpiCards() {
+function KpiCards({ overview }: KpiCardsProps) {
+  const items: KpiItem[] = [
+    {
+      label: 'Players Analysed',
+      value: formatCompactNumber(overview.summary.total_players),
+      description: 'Players in MongoDB',
+      icon: UsersRound,
+    },
+    {
+      label: 'Matches Analysed',
+      value: formatCompactNumber(overview.summary.total_matches),
+      description: 'Matches in MongoDB',
+      icon: CalendarDays,
+    },
+    {
+      label: 'Total Runs',
+      value: formatCompactNumber(overview.summary.total_runs),
+      description: 'Career batting runs',
+      icon: Layers3,
+    },
+    {
+      label: 'Total Wickets',
+      value: formatCompactNumber(overview.summary.total_wickets),
+      description: formatDescription(overview),
+      icon: Activity,
+    },
+  ]
+
   return (
     <section aria-label="Dashboard summary" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {items.map(({ label, value, description, icon: Icon }) => (
@@ -30,6 +56,13 @@ function KpiCards() {
       ))}
     </section>
   )
+}
+
+function formatDescription(overview: OverviewResponse): string {
+  const formats = overview.format_distribution
+    .filter((entry) => entry.matches > 0)
+    .map((entry) => getFormatLabel(entry.format))
+  return formats.length > 0 ? formats.join(' · ') : 'Available formats'
 }
 
 export default KpiCards

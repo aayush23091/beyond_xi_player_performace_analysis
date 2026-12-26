@@ -1,0 +1,5483 @@
+{
+ "profile_source": "en.wikipedia.org",
+ "generated_at": "2026-12-22T15:28:25+00:00",
+ "methods": {
+  "identity": "Cricsheet register key_cricinfo -> Wikidata P2697 -> English Wikipedia sitelink",
+  "profile": "English Wikipedia {{Infobox cricketer}} via MediaWiki API"
+ },
+ "records": {
+  "0184dc35": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1973-01-11",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Rahul Dravid",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Rahul_Dravid",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:28114->wikidata:P2697",
+   "warnings": []
+  },
+  "03521fd3": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1991-11-15",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Henry Nicholls (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Henry_Nicholls_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:539511->wikidata:P2697",
+   "warnings": []
+  },
+  "035cb925": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1977-05-28",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ashwell Prince",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ashwell_Prince",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:46788->wikidata:P2697",
+   "warnings": []
+  },
+  "03806cf8": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1991-01-08",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Josh Hazlewood",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Josh_Hazlewood",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:288284->wikidata:P2697",
+   "warnings": []
+  },
+  "0404d43c": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1994-10-13",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Litton Das",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Litton_Das",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:536936->wikidata:P2697",
+   "warnings": []
+  },
+  "05d74535": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1977-10-14",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Saeed Ajmal",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Saeed_Ajmal",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:42699->wikidata:P2697",
+   "warnings": []
+  },
+  "05e0fab5": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1974-12-10",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Chris Martin (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Chris_Martin_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:37700->wikidata:P2697",
+   "warnings": []
+  },
+  "08548b13": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1998-09-30",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kamindu Mendis",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kamindu_Mendis",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:784373->wikidata:P2697",
+   "warnings": []
+  },
+  "086f5984": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1989-12-24",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Junaid Khan (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Junaid_Khan_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:259551->wikidata:P2697",
+   "warnings": []
+  },
+  "0a476045": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1985-12-05",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shikhar Dhawan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shikhar_Dhawan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:28235->wikidata:P2697",
+   "warnings": []
+  },
+  "0a8fce53": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1995-09-06",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mustafizur Rahman",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mustafizur_Rahman",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:330902->wikidata:P2697",
+   "warnings": []
+  },
+  "0b60eb09": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1990-02-07",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Keshav Maharaj",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Keshav_Maharaj",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:267724->wikidata:P2697",
+   "warnings": []
+  },
+  "0be1b885": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1980-12-16",
+    "playing_role": null,
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Danish Kaneria",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Danish_Kaneria",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:40043->wikidata:P2697",
+   "warnings": []
+  },
+  "0c2730df": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1970-10-17",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Anil Kumble",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Anil_Kumble",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:30176->wikidata:P2697",
+   "warnings": []
+  },
+  "0dc00542": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1977-03-01",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shahid Afridi",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shahid_Afridi",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:42639->wikidata:P2697",
+   "warnings": []
+  },
+  "0ebfb1ad": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1991-12-27",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Evin Lewis",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Evin_Lewis",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:431901->wikidata:P2697",
+   "warnings": []
+  },
+  "0f12f9df": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1989-04-03",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Thisara Perera",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Thisara_Perera",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:233514->wikidata:P2697",
+   "warnings": []
+  },
+  "0f721006": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1991-11-05",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jason Holder",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jason_Holder",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:391485->wikidata:P2697",
+   "warnings": []
+  },
+  "10a91f35": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1975-08-13",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shoaib Akhtar",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shoaib_Akhtar",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:42655->wikidata:P2697",
+   "warnings": []
+  },
+  "1200550f": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1982-02-26",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Matt Prior",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Matt_Prior",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:18675->wikidata:P2697",
+   "warnings": []
+  },
+  "1252f71a": {
+   "fields": {
+    "country": "Scotland",
+    "date_of_birth": "1996-07-29",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mark Watt",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mark_Watt",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:659081->wikidata:P2697",
+   "warnings": []
+  },
+  "1274d7ab": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1998-08-25",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Najmul Hossain Shanto",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Najmul_Hossain_Shanto",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:629058->wikidata:P2697",
+   "warnings": []
+  },
+  "127bc5ca": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1991-11-05",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Prabath Jayasuriya",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Prabath_Jayasuriya",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:422871->wikidata:P2697",
+   "warnings": []
+  },
+  "12b610c2": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1993-12-29",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Travis Head",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Travis_Head",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:530011->wikidata:P2697",
+   "warnings": []
+  },
+  "12eddf28": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1979-10-11",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ryan Harris (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ryan_Harris_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:5779->wikidata:P2697",
+   "warnings": []
+  },
+  "13c35c9e": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1988-12-11",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Tim Southee",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Tim_Southee",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:232364->wikidata:P2697",
+   "warnings": []
+  },
+  "14b14cd8": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1989-02-06",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Darren Bravo",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Darren_Bravo",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:277472->wikidata:P2697",
+   "warnings": []
+  },
+  "14f96089": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1992-03-31",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Adam Zampa",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Adam_Zampa",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:379504->wikidata:P2697",
+   "warnings": []
+  },
+  "16dfcc19": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1982-10-15",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Umar Gul",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Umar_Gul",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:43524->wikidata:P2697",
+   "warnings": []
+  },
+  "1747ea18": {
+   "fields": {
+    "country": "Nepal",
+    "date_of_birth": "2000-01-24",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dipendra Singh Airee",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dipendra_Singh_Airee",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:794707->wikidata:P2697",
+   "warnings": []
+  },
+  "1777c020": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1990-04-10",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Fakhar Zaman (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Fakhar_Zaman_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:512191->wikidata:P2697",
+   "warnings": []
+  },
+  "1a3cc554": {
+   "fields": {
+    "country": "Nepal",
+    "date_of_birth": "2002-09-02",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Rohit Paudel",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Rohit_Paudel",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1072488->wikidata:P2697",
+   "warnings": []
+  },
+  "1abb78f8": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1991-10-16",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shardul Thakur",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shardul_Thakur",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:475281->wikidata:P2697",
+   "warnings": []
+  },
+  "1adb8ee8": {
+   "fields": {
+    "country": "Nepal",
+    "date_of_birth": "1996-02-02",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sompal Kami",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sompal_Kami",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:701215->wikidata:P2697",
+   "warnings": []
+  },
+  "1c914163": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1981-12-12",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Yuvraj Singh",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Yuvraj_Singh",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:36084->wikidata:P2697",
+   "warnings": []
+  },
+  "1dc12ab9": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1986-11-27",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Suresh Raina",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Suresh_Raina",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:33335->wikidata:P2697",
+   "warnings": []
+  },
+  "1fc6ef83": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1993-11-10",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shai Hope",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shai_Hope",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:581379->wikidata:P2697",
+   "warnings": []
+  },
+  "2008fc75": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1976-09-21",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Thilan Samaraweera",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Thilan_Samaraweera",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:50424->wikidata:P2697",
+   "warnings": []
+  },
+  "20a941bb": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1977-07-06",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Makhaya Ntini",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Makhaya_Ntini",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:46592->wikidata:P2697",
+   "warnings": []
+  },
+  "211de69f": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1985-02-19",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Azhar Ali",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Azhar_Ali",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:39037->wikidata:P2697",
+   "warnings": []
+  },
+  "221ad9d9": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1979-03-24",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Graeme Swann",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Graeme_Swann",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:20431->wikidata:P2697",
+   "warnings": []
+  },
+  "2254ab79": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1987-05-22",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sarfaraz Ahmed",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sarfaraz_Ahmed",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:227760->wikidata:P2697",
+   "warnings": []
+  },
+  "243431b5": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1984-03-04",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kevin O'Brien (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kevin_O%27Brien_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:24605->wikidata:P2697",
+   "warnings": []
+  },
+  "244048f6": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1999-02-05",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Arshdeep Singh",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Arshdeep_Singh",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1125976->wikidata:P2697",
+   "warnings": []
+  },
+  "249d60c9": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1988-02-17",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Adil Rashid",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Adil_Rashid",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:244497->wikidata:P2697",
+   "warnings": []
+  },
+  "24bb1c2f": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1993-11-07",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Haris Rauf",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Haris_Rauf",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1161606->wikidata:P2697",
+   "warnings": []
+  },
+  "2503e881": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1977-07-15",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "André Nel",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Andr%C3%A9_Nel",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:46569->wikidata:P2697",
+   "warnings": []
+  },
+  "25d7f1ac": {
+   "fields": {
+    "country": "United States",
+    "date_of_birth": "1993-05-01",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Monank Patel",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Monank_Patel",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1159641->wikidata:P2697",
+   "warnings": []
+  },
+  "26d041c4": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1986-04-24",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sikandar Raza",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sikandar_Raza",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:299572->wikidata:P2697",
+   "warnings": []
+  },
+  "26ff4c29": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1979-08-04",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Robin Peterson",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Robin_Peterson",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:46750->wikidata:P2697",
+   "warnings": []
+  },
+  "271f83cd": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1990-09-14",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Suryakumar Yadav",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Suryakumar_Yadav",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:446507->wikidata:P2697",
+   "warnings": []
+  },
+  "2911de16": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1994-07-02",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Hasan Ali (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Hasan_Ali_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:681305->wikidata:P2697",
+   "warnings": []
+  },
+  "29e95537": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1988-06-06",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ajinkya Rahane",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ajinkya_Rahane",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:277916->wikidata:P2697",
+   "warnings": []
+  },
+  "2af838ee": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1986-10-19",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Nuwan Pradeep",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Nuwan_Pradeep",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:324358->wikidata:P2697",
+   "warnings": []
+  },
+  "2b6e6dec": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1971-11-14",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Adam Gilchrist",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Adam_Gilchrist",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:5390->wikidata:P2697",
+   "warnings": []
+  },
+  "2bb09eb2": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1984-07-07",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mohammad Ashraful",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mohammad_Ashraful",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:55988->wikidata:P2697",
+   "warnings": []
+  },
+  "2be41edb": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1986-09-30",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Martin Guptill",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Martin_Guptill",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:226492->wikidata:P2697",
+   "warnings": []
+  },
+  "2e171977": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1994-01-20",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Axar Patel",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Axar_Patel",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:554691->wikidata:P2697",
+   "warnings": []
+  },
+  "2e81a32d": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1990-02-05",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Bhuvneshwar Kumar",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Bhuvneshwar_Kumar",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:326016->wikidata:P2697",
+   "warnings": []
+  },
+  "2e8994e7": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1984-04-14",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "JP Duminy",
+   "profile_source_url": "https://en.wikipedia.org/wiki/JP_Duminy",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:44932->wikidata:P2697",
+   "warnings": []
+  },
+  "2f26ac1a": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1992-06-01",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mohammad Rizwan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mohammad_Rizwan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:323389->wikidata:P2697",
+   "warnings": []
+  },
+  "2f28dc94": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1987-03-10",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Suranga Lakmal",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Suranga_Lakmal",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:49619->wikidata:P2697",
+   "warnings": []
+  },
+  "2f49c897": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1994-03-13",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mohammed Siraj",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mohammed_Siraj",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:940973->wikidata:P2697",
+   "warnings": []
+  },
+  "2f9d0389": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1991-06-13",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Lockie Ferguson",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Lockie_Ferguson",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:493773->wikidata:P2697",
+   "warnings": []
+  },
+  "3086f7a4": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1994-03-21",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mohammad Nawaz (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mohammad_Nawaz_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:348148->wikidata:P2697",
+   "warnings": []
+  },
+  "30a45b23": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1989-06-02",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Steve Smith (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Steve_Smith_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:267192->wikidata:P2697",
+   "warnings": []
+  },
+  "31fbf891": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1983-08-09",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Hamilton Masakadza",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Hamilton_Masakadza",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:55608->wikidata:P2697",
+   "warnings": []
+  },
+  "3241e3fd": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1995-10-02",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Nicholas Pooran",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Nicholas_Pooran",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:604302->wikidata:P2697",
+   "warnings": []
+  },
+  "327b58d3": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1992-01-11",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dushmantha Chameera",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dushmantha_Chameera",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:552152->wikidata:P2697",
+   "warnings": []
+  },
+  "33085ffb": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1987-06-11",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dean Elgar",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dean_Elgar",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:230852->wikidata:P2697",
+   "warnings": []
+  },
+  "33155d1b": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1982-04-11",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ian Bell",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ian_Bell",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:9062->wikidata:P2697",
+   "warnings": []
+  },
+  "331ea488": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1986-12-18",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Usman Khawaja",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Usman_Khawaja",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:215155->wikidata:P2697",
+   "warnings": []
+  },
+  "3355b542": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1984-07-13",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Faf du Plessis",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Faf_du_Plessis",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:44828->wikidata:P2697",
+   "warnings": []
+  },
+  "33cb3411": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1977-11-29",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Younis Khan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Younis_Khan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:43652->wikidata:P2697",
+   "warnings": []
+  },
+  "342d8ade": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1979-07-19",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dilhara Fernando",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dilhara_Fernando",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:48835->wikidata:P2697",
+   "warnings": []
+  },
+  "350bb1b1": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1992-04-13",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Adam Milne",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Adam_Milne",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:450860->wikidata:P2697",
+   "warnings": []
+  },
+  "364ee2cf": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1981-07-22",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sulieman Benn",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sulieman_Benn",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:51248->wikidata:P2697",
+   "warnings": []
+  },
+  "36d33dd0": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1980-06-23",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ramnaresh Sarwan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ramnaresh_Sarwan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:52969->wikidata:P2697",
+   "warnings": []
+  },
+  "372455c4": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1992-12-17",
+    "playing_role": "Wicketkeeper",
+    "batting_style": "Left-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Quinton de Kock",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Quinton_de_Kock",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:379143->wikidata:P2697",
+   "warnings": []
+  },
+  "3766056b": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1992-09-13",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Barry McCarthy",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Barry_McCarthy",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:348059->wikidata:P2697",
+   "warnings": []
+  },
+  "390ff45b": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1979-12-02",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Abdul Razzaq (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Abdul_Razzaq_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:39836->wikidata:P2697",
+   "warnings": []
+  },
+  "3987e390": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1991-06-22",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jack Leach",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jack_Leach",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:455524->wikidata:P2697",
+   "warnings": []
+  },
+  "39f01cdb": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1980-06-27",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kevin Pietersen",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kevin_Pietersen",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:19296->wikidata:P2697",
+   "warnings": []
+  },
+  "3a60e0b5": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1989-07-30",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Wayne Parnell",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Wayne_Parnell",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:265564->wikidata:P2697",
+   "warnings": []
+  },
+  "3b041a12": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1989-03-20",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Tamim Iqbal",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Tamim_Iqbal",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:56194->wikidata:P2697",
+   "warnings": []
+  },
+  "3d8feaf8": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1991-10-20",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mitchell Marsh",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mitchell_Marsh",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:272450->wikidata:P2697",
+   "warnings": []
+  },
+  "3eac9d95": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1978-07-28",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jacob Oram",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jacob_Oram",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:38062->wikidata:P2697",
+   "warnings": []
+  },
+  "3fb19989": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1990-01-30",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mitchell Starc",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mitchell_Starc",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:311592->wikidata:P2697",
+   "warnings": []
+  },
+  "3feda4fa": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1992-03-22",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Roston Chase",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Roston_Chase",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:391832->wikidata:P2697",
+   "warnings": []
+  },
+  "3ff033bb": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1991-09-09",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dasun Shanaka",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dasun_Shanaka",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:437316->wikidata:P2697",
+   "warnings": []
+  },
+  "400e2d4d": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1988-04-21",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dimuth Karunaratne",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dimuth_Karunaratne",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:227772->wikidata:P2697",
+   "warnings": []
+  },
+  "40c041ea": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1995-12-22",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Imam-ul-Haq",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Imam-ul-Haq",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:568276->wikidata:P2697",
+   "warnings": []
+  },
+  "415d30b6": {
+   "fields": {
+    "country": "Malaysia",
+    "date_of_birth": "1999-03-23",
+    "playing_role": null,
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Virandeep Singh",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Virandeep_Singh",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:633660->wikidata:P2697",
+   "warnings": []
+  },
+  "4180d897": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1984-06-22",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jerome Taylor",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jerome_Taylor",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:53191->wikidata:P2697",
+   "warnings": []
+  },
+  "4329fbb5": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1981-06-17",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shane Watson",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shane_Watson",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:8180->wikidata:P2697",
+   "warnings": []
+  },
+  "449f4e3c": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1996-10-02",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Blessing Muzarabani",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Blessing_Muzarabani",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:827051->wikidata:P2697",
+   "warnings": []
+  },
+  "4557dc54": {
+   "fields": {
+    "country": "Netherlands",
+    "date_of_birth": "1993-01-15",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Paul van Meekeren",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Paul_van_Meekeren",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:348109->wikidata:P2697",
+   "warnings": []
+  },
+  "45963d9e": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1993-06-23",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Niroshan Dickwella",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Niroshan_Dickwella",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:429754->wikidata:P2697",
+   "warnings": []
+  },
+  "45a7e761": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "2000-04-06",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shaheen Shah Afridi",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shaheen_Shah_Afridi",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1072470->wikidata:P2697",
+   "warnings": []
+  },
+  "462411b3": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1993-12-06",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jasprit Bumrah",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jasprit_Bumrah",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:625383->wikidata:P2697",
+   "warnings": []
+  },
+  "469ea22b": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1982-07-22",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Nuwan Kulasekara",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Nuwan_Kulasekara",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:49535->wikidata:P2697",
+   "warnings": []
+  },
+  "4751caa3": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1997-02-13",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Lahiru Kumara",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Lahiru_Kumara",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:784375->wikidata:P2697",
+   "warnings": []
+  },
+  "48a1d7b7": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1996-12-26",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shimron Hetmyer",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shimron_Hetmyer",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:670025->wikidata:P2697",
+   "warnings": []
+  },
+  "48fd7349": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1975-05-27",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Michael Hussey",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Michael_Hussey",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:5939->wikidata:P2697",
+   "warnings": []
+  },
+  "495d42a5": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1986-09-17",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ravichandran Ashwin",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ravichandran_Ashwin",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:26421->wikidata:P2697",
+   "warnings": []
+  },
+  "4a8a2e3b": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1981-07-07",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "MS Dhoni",
+   "profile_source_url": "https://en.wikipedia.org/wiki/MS_Dhoni",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:28081->wikidata:P2697",
+   "warnings": []
+  },
+  "4ae1755b": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1999-02-22",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Harry Brook",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Harry_Brook",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:911707->wikidata:P2697",
+   "warnings": []
+  },
+  "4b57e452": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1984-04-01",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Murali Vijay",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Murali_Vijay",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:237095->wikidata:P2697",
+   "warnings": []
+  },
+  "4ba44e19": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1972-04-17",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Muttiah Muralitharan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Muttiah_Muralitharan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:49636->wikidata:P2697",
+   "warnings": []
+  },
+  "4c5d73db": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1989-03-02",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Chris Woakes",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Chris_Woakes",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:247235->wikidata:P2697",
+   "warnings": []
+  },
+  "4c61a0f9": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1977-09-12",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Nathan Bracken",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Nathan_Bracken",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:4185->wikidata:P2697",
+   "warnings": []
+  },
+  "4d6d6280": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1984-10-07",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Salman Butt",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Salman_Butt",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:42683->wikidata:P2697",
+   "warnings": []
+  },
+  "4d7f517e": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1993-04-25",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Akeal Hosein",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Akeal_Hosein",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:530812->wikidata:P2697",
+   "warnings": []
+  },
+  "4d9f9686": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1993-02-25",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Soumya Sarkar",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Soumya_Sarkar",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:436677->wikidata:P2697",
+   "warnings": []
+  },
+  "4f629497": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1975-06-07",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shane Bond",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shane_Bond",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:36326->wikidata:P2697",
+   "warnings": []
+  },
+  "50250426": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1986-01-28",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Asad Shafiq",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Asad_Shafiq",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:316397->wikidata:P2697",
+   "warnings": []
+  },
+  "5056011d": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1982-09-07",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "George Bailey (cricketer, born 1982)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/George_Bailey_%28cricketer%2C_born_1982%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:4451->wikidata:P2697",
+   "warnings": []
+  },
+  "508a1ea7": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1983-07-09",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shaun Marsh",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shaun_Marsh",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:6683->wikidata:P2697",
+   "warnings": []
+  },
+  "53597be1": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1986-02-06",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Brendan Taylor",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Brendan_Taylor",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:55814->wikidata:P2697",
+   "warnings": []
+  },
+  "5531248e": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1982-07-22",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dilruwan Perera",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dilruwan_Perera",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:49920->wikidata:P2697",
+   "warnings": []
+  },
+  "5574750c": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1995-04-01",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jofra Archer",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jofra_Archer",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:669855->wikidata:P2697",
+   "warnings": []
+  },
+  "57ee1fde": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1990-07-23",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Yuzvendra Chahal",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Yuzvendra_Chahal",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:430246->wikidata:P2697",
+   "warnings": []
+  },
+  "57efa3be": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": null,
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Scott Styris",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Scott_Styris",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:38407->wikidata:P2697",
+   "warnings": []
+  },
+  "58043739": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1985-02-28",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Tim Bresnan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Tim_Bresnan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:9310->wikidata:P2697",
+   "warnings": []
+  },
+  "59ea70a4": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1999-12-06",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Harry Tector",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Harry_Tector",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:961407->wikidata:P2697",
+   "warnings": []
+  },
+  "5a37ec26": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1982-04-25",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Monty Panesar",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Monty_Panesar",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:18655->wikidata:P2697",
+   "warnings": []
+  },
+  "5bb1a1c4": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1988-09-02",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ishant Sharma",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ishant_Sharma",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:236779->wikidata:P2697",
+   "warnings": []
+  },
+  "5bb5a915": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1984-10-06",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Morné Morkel",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Morn%C3%A9_Morkel",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:46538->wikidata:P2697",
+   "warnings": []
+  },
+  "5bbabe59": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1991-02-28",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Tendai Chatara",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Tendai_Chatara",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:425639->wikidata:P2697",
+   "warnings": []
+  },
+  "5bdcdb72": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1976-10-14",
+    "playing_role": "All-rounder / Wicketkeeper",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Tillakaratne Dilshan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Tillakaratne_Dilshan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:48472->wikidata:P2697",
+   "warnings": []
+  },
+  "5d1e7582": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1995-02-02",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kusal Mendis",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kusal_Mendis",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:629074->wikidata:P2697",
+   "warnings": []
+  },
+  "5f26f677": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1994-10-17",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ben Duckett",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ben_Duckett",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:521637->wikidata:P2697",
+   "warnings": []
+  },
+  "5fa06777": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1984-10-27",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Irfan Pathan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Irfan_Pathan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:32685->wikidata:P2697",
+   "warnings": []
+  },
+  "5fbe14fc": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1987-02-02",
+    "playing_role": "Batter / Wicketkeeper",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Imrul Kayes",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Imrul_Kayes",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:280734->wikidata:P2697",
+   "warnings": []
+  },
+  "641ac5ff": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1992-10-31",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ish Sodhi",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ish_Sodhi",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:559066->wikidata:P2697",
+   "warnings": []
+  },
+  "64c34cd0": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1982-02-01",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shoaib Malik",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shoaib_Malik",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:42657->wikidata:P2697",
+   "warnings": []
+  },
+  "64d43928": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1984-12-12",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sohail Tanvir",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sohail_Tanvir",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:43265->wikidata:P2697",
+   "warnings": []
+  },
+  "6843a783": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1989-10-14",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shan Masood",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shan_Masood",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:233901->wikidata:P2697",
+   "warnings": []
+  },
+  "68c56d09": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1994-12-30",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kyle Jamieson",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kyle_Jamieson",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:625960->wikidata:P2697",
+   "warnings": []
+  },
+  "69762509": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1971-10-21",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Damien Martyn",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Damien_Martyn",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:6513->wikidata:P2697",
+   "warnings": []
+  },
+  "69d03465": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1991-08-27",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Alex Carey",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Alex_Carey",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:326434->wikidata:P2697",
+   "warnings": []
+  },
+  "6a26221c": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1994-10-04",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Aiden Markram",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Aiden_Markram",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:600498->wikidata:P2697",
+   "warnings": []
+  },
+  "6b19d823": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1982-11-24",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Amit Mishra",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Amit_Mishra",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:31107->wikidata:P2697",
+   "warnings": []
+  },
+  "6b71e6cf": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1977-10-27",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kumar Sangakkara",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kumar_Sangakkara",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:50710->wikidata:P2697",
+   "warnings": []
+  },
+  "6b8eb6e5": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1983-02-06",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "S. Sreesanth",
+   "profile_source_url": "https://en.wikipedia.org/wiki/S._Sreesanth",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:34274->wikidata:P2697",
+   "warnings": []
+  },
+  "6c19c6e5": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "2001-12-28",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Yashasvi Jaiswal",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Yashasvi_Jaiswal",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1151278->wikidata:P2697",
+   "warnings": []
+  },
+  "6c6591ab": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1986-09-05",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Pragyan Ojha",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Pragyan_Ojha",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:32130->wikidata:P2697",
+   "warnings": []
+  },
+  "6e1b1ec0": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1974-10-29",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Michael Vaughan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Michael_Vaughan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:22182->wikidata:P2697",
+   "warnings": []
+  },
+  "6e3f5a5c": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1997-12-29",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Richard Ngarava",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Richard_Ngarava",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:806241->wikidata:P2697",
+   "warnings": []
+  },
+  "6ef13460": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1990-12-28",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Andrew Balbirnie",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Andrew_Balbirnie",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:303423->wikidata:P2697",
+   "warnings": []
+  },
+  "6f02fe2a": {
+   "fields": {
+    "country": "United Arab Emirates",
+    "date_of_birth": "1996-02-12",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Muhammad Waseem (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Muhammad_Waseem_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1241277->wikidata:P2697",
+   "warnings": []
+  },
+  "725529bc": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1972-07-08",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sourav Ganguly",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sourav_Ganguly",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:28779->wikidata:P2697",
+   "warnings": []
+  },
+  "72861603": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1981-02-01",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Graeme Smith",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Graeme_Smith",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:47270->wikidata:P2697",
+   "warnings": []
+  },
+  "732c038e": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1997-06-29",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Charith Asalanka",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Charith_Asalanka",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:784367->wikidata:P2697",
+   "warnings": []
+  },
+  "740742ef": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1987-04-30",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Rohit Sharma",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Rohit_Sharma",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:34102->wikidata:P2697",
+   "warnings": []
+  },
+  "75de770f": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1983-05-14",
+    "playing_role": "Wicketkeeper",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Tatenda Taibu",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Tatenda_Taibu",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:55805->wikidata:P2697",
+   "warnings": []
+  },
+  "78adc879": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1986-03-13",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Neil Wagner",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Neil_Wagner",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:233713->wikidata:P2697",
+   "warnings": []
+  },
+  "78eb4223": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1988-06-30",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kemar Roach",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kemar_Roach",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:230553->wikidata:P2697",
+   "warnings": []
+  },
+  "7a80ddf2": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1985-11-06",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Devendra Bishoo",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Devendra_Bishoo",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:341593->wikidata:P2697",
+   "warnings": []
+  },
+  "7ca5e05d": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1985-05-04",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ravi Bopara",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ravi_Bopara",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:10582->wikidata:P2697",
+   "warnings": []
+  },
+  "7d415ea5": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1974-12-19",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ricky Ponting",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ricky_Ponting",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:7133->wikidata:P2697",
+   "warnings": []
+  },
+  "7d5af2ea": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1992-12-01",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kraigg Brathwaite",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kraigg_Brathwaite",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:348024->wikidata:P2697",
+   "warnings": []
+  },
+  "7d608e12": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1991-09-06",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dhananjaya de Silva",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dhananjaya_de_Silva",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:465793->wikidata:P2697",
+   "warnings": []
+  },
+  "7dc35884": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1987-03-24",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shakib Al Hasan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shakib_Al_Hasan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:56143->wikidata:P2697",
+   "warnings": []
+  },
+  "7eae4418": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1974-05-28",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Misbah-ul-Haq",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Misbah-ul-Haq",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:41378->wikidata:P2697",
+   "warnings": []
+  },
+  "7ed9fd56": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1985-02-02",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Upul Tharanga",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Upul_Tharanga",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:50747->wikidata:P2697",
+   "warnings": []
+  },
+  "7f048519": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1990-02-28",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "David Willey (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/David_Willey_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:308251->wikidata:P2697",
+   "warnings": []
+  },
+  "7fb32e5b": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1979-03-15",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kyle Mills",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kyle_Mills",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:37740->wikidata:P2697",
+   "warnings": []
+  },
+  "7fca84b7": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1994-12-16",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Brandon King (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Brandon_King_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:670035->wikidata:P2697",
+   "warnings": []
+  },
+  "808f425a": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1990-04-29",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "James Faulkner (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/James_Faulkner_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:270484->wikidata:P2697",
+   "warnings": []
+  },
+  "81c36ee9": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "2000-05-01",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Marco Jansen",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Marco_Jansen",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:696401->wikidata:P2697",
+   "warnings": []
+  },
+  "84dc72db": {
+   "fields": {
+    "country": "United Arab Emirates",
+    "date_of_birth": "1992-12-06",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Junaid Siddique (United Arab Emirates cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Junaid_Siddique_%28United_Arab_Emirates_cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1203754->wikidata:P2697",
+   "warnings": []
+  },
+  "85d8110a": {
+   "fields": {
+    "country": "Scotland",
+    "date_of_birth": "1984-04-14",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kyle Coetzer",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kyle_Coetzer",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:25446->wikidata:P2697",
+   "warnings": []
+  },
+  "85ec8e33": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1994-12-06",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shreyas Iyer",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shreyas_Iyer",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:642519->wikidata:P2697",
+   "warnings": []
+  },
+  "86dc8f2e": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1975-10-16",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jacques Kallis",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jacques_Kallis",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:45789->wikidata:P2697",
+   "warnings": []
+  },
+  "87e562a9": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1983-10-07",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dwayne Bravo",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dwayne_Bravo",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:51439->wikidata:P2697",
+   "warnings": []
+  },
+  "881a9bdd": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1974-08-16",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shivnarine Chanderpaul",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shivnarine_Chanderpaul",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:51469->wikidata:P2697",
+   "warnings": []
+  },
+  "888e32bf": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1982-06-15",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Abdur Razzak (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Abdur_Razzak_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:56283->wikidata:P2697",
+   "warnings": []
+  },
+  "88fccd6c": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1973-07-16",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shaun Pollock",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shaun_Pollock",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:46774->wikidata:P2697",
+   "warnings": []
+  },
+  "896d78ad": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1987-06-02",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Angelo Mathews",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Angelo_Mathews",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:49764->wikidata:P2697",
+   "warnings": []
+  },
+  "89c16049": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1993-11-23",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Salman Ali Agha",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Salman_Ali_Agha",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:623977->wikidata:P2697",
+   "warnings": []
+  },
+  "89f64c19": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1985-01-25",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Lendl Simmons",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Lendl_Simmons",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:53116->wikidata:P2697",
+   "warnings": []
+  },
+  "8a75e999": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1994-10-15",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Babar Azam",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Babar_Azam",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:348144->wikidata:P2697",
+   "warnings": []
+  },
+  "8afe73e2": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1992-11-22",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Will Young (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Will_Young_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:547749->wikidata:P2697",
+   "warnings": []
+  },
+  "8b261d84": {
+   "fields": {
+    "country": "Scotland",
+    "date_of_birth": "1992-10-15",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Matthew Cross (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Matthew_Cross_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:417268->wikidata:P2697",
+   "warnings": []
+  },
+  "8b5b6769": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1980-07-03",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Harbhajan Singh",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Harbhajan_Singh",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:29264->wikidata:P2697",
+   "warnings": []
+  },
+  "8ba8195d": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1978-10-20",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Virender Sehwag",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Virender_Sehwag",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:35263->wikidata:P2697",
+   "warnings": []
+  },
+  "8cf9814c": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1990-09-03",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mohammed Shami",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mohammed_Shami",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:481896->wikidata:P2697",
+   "warnings": []
+  },
+  "8d2c70ad": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1994-12-14",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm wrist spin"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kuldeep Yadav",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kuldeep_Yadav",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:559235->wikidata:P2697",
+   "warnings": []
+  },
+  "8d92a2c3": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1990-01-11",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mark Wood (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mark_Wood_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:351588->wikidata:P2697",
+   "warnings": []
+  },
+  "8dd02a98": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1989-11-18",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dinesh Chandimal",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dinesh_Chandimal",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:300628->wikidata:P2697",
+   "warnings": []
+  },
+  "8ee36b18": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1998-05-18",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Pathum Nissanka",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Pathum_Nissanka",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1028655->wikidata:P2697",
+   "warnings": []
+  },
+  "8fd1a8f5": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1983-06-27",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dale Steyn",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dale_Steyn",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:47492->wikidata:P2697",
+   "warnings": []
+  },
+  "9061a703": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1999-11-01",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Josh Little",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Josh_Little",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:928067->wikidata:P2697",
+   "warnings": []
+  },
+  "919a3be2": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1997-10-04",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Rishabh Pant",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Rishabh_Pant",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:931581->wikidata:P2697",
+   "warnings": []
+  },
+  "91a4a398": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1978-10-08",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Zaheer Khan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Zaheer_Khan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:30102->wikidata:P2697",
+   "warnings": []
+  },
+  "9219eff0": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1990-09-17",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "James Neesham",
+   "profile_source_url": "https://en.wikipedia.org/wiki/James_Neesham",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:355269->wikidata:P2697",
+   "warnings": []
+  },
+  "922e1b19": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1998-02-03",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Zak Crawley",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Zak_Crawley",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:665053->wikidata:P2697",
+   "warnings": []
+  },
+  "928670cc": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1985-07-09",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "BJ Watling",
+   "profile_source_url": "https://en.wikipedia.org/wiki/BJ_Watling",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:38924->wikidata:P2697",
+   "warnings": []
+  },
+  "92aeac25": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1989-01-03",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Alex Hales",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Alex_Hales",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:249866->wikidata:P2697",
+   "warnings": []
+  },
+  "95a5e066": {
+   "fields": {
+    "country": "Namibia",
+    "date_of_birth": "1995-04-11",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Gerhard Erasmus",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Gerhard_Erasmus",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:519070->wikidata:P2697",
+   "warnings": []
+  },
+  "96a6a7ad": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1987-11-20",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Nathan Lyon",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Nathan_Lyon",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:272279->wikidata:P2697",
+   "warnings": []
+  },
+  "96fd40ae": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1979-04-29",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ashish Nehra",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ashish_Nehra",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:31820->wikidata:P2697",
+   "warnings": []
+  },
+  "97bdec3d": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1995-03-29",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Gudakesh Motie",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Gudakesh_Motie",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:670045->wikidata:P2697",
+   "warnings": []
+  },
+  "9948e262": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1989-02-07",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Rassie van der Dussen",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Rassie_van_der_Dussen",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:337790->wikidata:P2697",
+   "warnings": []
+  },
+  "99b75528": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1990-09-08",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jos Buttler",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jos_Buttler",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:308967->wikidata:P2697",
+   "warnings": []
+  },
+  "99cddc5e": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1992-07-22",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "George Dockrell",
+   "profile_source_url": "https://en.wikipedia.org/wiki/George_Dockrell",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:348034->wikidata:P2697",
+   "warnings": []
+  },
+  "9a46c4e5": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1996-12-06",
+    "playing_role": "Wicketkeeper-batter / All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Glenn Phillips (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Glenn_Phillips_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:823509->wikidata:P2697",
+   "warnings": []
+  },
+  "9a963804": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1985-04-06",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Liam Plunkett",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Liam_Plunkett",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:19264->wikidata:P2697",
+   "warnings": []
+  },
+  "9ab63e7b": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1980-10-17",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mohammad Hafeez",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mohammad_Hafeez",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:41434->wikidata:P2697",
+   "warnings": []
+  },
+  "9c9af282": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "2003-02-15",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Naseem Shah",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Naseem_Shah",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1158088->wikidata:P2697",
+   "warnings": []
+  },
+  "9d1d34bd": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1992-02-07",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Taijul Islam",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Taijul_Islam",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:401057->wikidata:P2697",
+   "warnings": []
+  },
+  "9d430b40": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1988-05-26",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sunil Narine",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sunil_Narine",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:230558->wikidata:P2697",
+   "warnings": []
+  },
+  "9dca07d7": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1978-01-15",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ryan Sidebottom",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ryan_Sidebottom",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:20187->wikidata:P2697",
+   "warnings": []
+  },
+  "9de62878": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1998-10-04",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shadab Khan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shadab_Khan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:922943->wikidata:P2697",
+   "warnings": []
+  },
+  "9e52a414": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "2000-12-04",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Towhid Hridoy",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Towhid_Hridoy",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:990031->wikidata:P2697",
+   "warnings": []
+  },
+  "9f0270e0": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1986-09-19",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Graeme Cremer",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Graeme_Cremer",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:55346->wikidata:P2697",
+   "warnings": []
+  },
+  "9ffd1ac1": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1990-05-17",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Temba Bavuma",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Temba_Bavuma",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:372116->wikidata:P2697",
+   "warnings": []
+  },
+  "a03bba42": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1990-02-18",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm wrist spin"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Tabraiz Shamsi",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Tabraiz_Shamsi",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:379145->wikidata:P2697",
+   "warnings": []
+  },
+  "a089f93f": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1990-03-10",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mohammad Abbas (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mohammad_Abbas_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:389666->wikidata:P2697",
+   "warnings": []
+  },
+  "a12e1d51": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1983-08-28",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Lasith Malinga",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Lasith_Malinga",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:49758->wikidata:P2697",
+   "warnings": []
+  },
+  "a343262c": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1990-12-30",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Joe Root",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Joe_Root",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:303669->wikidata:P2697",
+   "warnings": []
+  },
+  "a386e91b": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1976-05-26",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Paul Collingwood",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Paul_Collingwood",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:10772->wikidata:P2697",
+   "warnings": []
+  },
+  "a3bfec5d": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1975-09-28",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Stuart Clark",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Stuart_Clark",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:4582->wikidata:P2697",
+   "warnings": []
+  },
+  "a757b0d8": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1987-05-12",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kieron Pollard",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kieron_Pollard",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:230559->wikidata:P2697",
+   "warnings": []
+  },
+  "a7c226e1": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1982-02-06",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Fidel Edwards",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Fidel_Edwards",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:51782->wikidata:P2697",
+   "warnings": []
+  },
+  "a818c1be": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1989-07-22",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Trent Boult",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Trent_Boult",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:277912->wikidata:P2697",
+   "warnings": []
+  },
+  "a94e08ea": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1987-05-09",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mushfiqur Rahim",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mushfiqur_Rahim",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:56029->wikidata:P2697",
+   "warnings": []
+  },
+  "a97c8ec2": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1997-07-29",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Wanindu Hasaranga",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Wanindu_Hasaranga",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:784379->wikidata:P2697",
+   "warnings": []
+  },
+  "ab6b1c45": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1996-03-03",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Andile Phehlukwayo",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Andile_Phehlukwayo",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:540316->wikidata:P2697",
+   "warnings": []
+  },
+  "ab89348d": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1984-09-07",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Farveez Maharoof",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Farveez_Maharoof",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:49638->wikidata:P2697",
+   "warnings": []
+  },
+  "abb7c76c": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1998-09-11",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Abrar Ahmed",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Abrar_Ahmed",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:734459->wikidata:P2697",
+   "warnings": []
+  },
+  "abb83e27": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1989-09-26",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jonny Bairstow",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jonny_Bairstow",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:297433->wikidata:P2697",
+   "warnings": []
+  },
+  "ac7fa28f": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1981-04-22",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jonathan Trott",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jonathan_Trott",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:47623->wikidata:P2697",
+   "warnings": []
+  },
+  "acdc62f5": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1993-11-16",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Anrich Nortje",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Anrich_Nortje",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:481979->wikidata:P2697",
+   "warnings": []
+  },
+  "acee4cc4": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1979-03-27",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Imran Tahir",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Imran_Tahir",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:40618->wikidata:P2697",
+   "warnings": []
+  },
+  "ad9c32a2": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1987-09-03",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Dawid Malan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Dawid_Malan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:236489->wikidata:P2697",
+   "warnings": []
+  },
+  "afa7e784": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1987-12-26",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Matthew Wade",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Matthew_Wade",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:230193->wikidata:P2697",
+   "warnings": []
+  },
+  "afe57f7a": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1986-09-26",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sean Williams (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sean_Williams_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:55870->wikidata:P2697",
+   "warnings": []
+  },
+  "b0946605": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1996-11-20",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Alzarri Joseph",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Alzarri_Joseph",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:670031->wikidata:P2697",
+   "warnings": []
+  },
+  "b0c772ee": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1977-10-23",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Brad Haddin",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Brad_Haddin",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:5560->wikidata:P2697",
+   "warnings": []
+  },
+  "b17e2f24": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1992-04-18",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "KL Rahul",
+   "profile_source_url": "https://en.wikipedia.org/wiki/KL_Rahul",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:422108->wikidata:P2697",
+   "warnings": []
+  },
+  "b3118300": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1985-06-28",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Wahab Riaz",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Wahab_Riaz",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:43590->wikidata:P2697",
+   "warnings": []
+  },
+  "b410bd3d": {
+   "fields": {
+    "country": "Nepal",
+    "date_of_birth": "2000-08-02",
+    "playing_role": null,
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sandeep Lamichhane",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sandeep_Lamichhane",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:960361->wikidata:P2697",
+   "warnings": []
+  },
+  "b4b99816": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1999-09-08",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shubman Gill",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shubman_Gill",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1070173->wikidata:P2697",
+   "warnings": []
+  },
+  "b59db04f": {
+   "fields": {
+    "country": "Netherlands",
+    "date_of_birth": "1996-08-23",
+    "playing_role": "Wicketkeeper",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Scott Edwards (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Scott_Edwards_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1127317->wikidata:P2697",
+   "warnings": []
+  },
+  "b61a3e1a": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1984-03-08",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ross Taylor",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ross_Taylor",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:38699->wikidata:P2697",
+   "warnings": []
+  },
+  "b681e71e": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1988-10-14",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Glenn Maxwell",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Glenn_Maxwell",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:325026->wikidata:P2697",
+   "warnings": []
+  },
+  "b68d14a9": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1977-03-02",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Andrew Strauss",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Andrew_Strauss",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:20387->wikidata:P2697",
+   "warnings": []
+  },
+  "b699df47": {
+   "fields": {
+    "country": "Netherlands",
+    "date_of_birth": "1994-03-04",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Max O'Dowd",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Max_O%27Dowd",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:643197->wikidata:P2697",
+   "warnings": []
+  },
+  "b80dd12c": {
+   "fields": {
+    "country": "Oman",
+    "date_of_birth": "1989-03-05",
+    "playing_role": "Batter / Wicketkeeper",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jatinder Singh",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jatinder_Singh",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:307756->wikidata:P2697",
+   "warnings": []
+  },
+  "b8a55852": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1981-09-27",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium, Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Brendon McCullum",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Brendon_McCullum",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:37737->wikidata:P2697",
+   "warnings": []
+  },
+  "b8cc58c9": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1989-08-14",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Reeza Hendricks",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Reeza_Hendricks",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:269280->wikidata:P2697",
+   "warnings": []
+  },
+  "b8d490fd": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1986-11-17",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Aaron Finch",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Aaron_Finch",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:5334->wikidata:P2697",
+   "warnings": []
+  },
+  "ba5e1069": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1999-11-18",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Rachin Ravindra",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Rachin_Ravindra",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:959767->wikidata:P2697",
+   "warnings": []
+  },
+  "ba607b88": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1988-11-05",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Virat Kohli",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Virat_Kohli",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:253802->wikidata:P2697",
+   "warnings": []
+  },
+  "bb134e5c": {
+   "fields": {
+    "country": "Namibia",
+    "date_of_birth": "1995-11-10",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "JJ Smit",
+   "profile_source_url": "https://en.wikipedia.org/wiki/JJ_Smit",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:553821->wikidata:P2697",
+   "warnings": []
+  },
+  "bb18be76": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1969-09-13",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shane Warne",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shane_Warne",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:8166->wikidata:P2697",
+   "warnings": []
+  },
+  "bb345e0b": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1981-10-14",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Gautam Gambhir",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Gautam_Gambhir",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:28763->wikidata:P2697",
+   "warnings": []
+  },
+  "bb34fd31": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "2001-06-03",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shoriful Islam",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shoriful_Islam",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:990039->wikidata:P2697",
+   "warnings": []
+  },
+  "bb351c23": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1987-06-18",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Moeen Ali",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Moeen_Ali",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:8917->wikidata:P2697",
+   "warnings": []
+  },
+  "bbd41817": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1988-04-29",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Andre Russell",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Andre_Russell",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:276298->wikidata:P2697",
+   "warnings": []
+  },
+  "bcce309e": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1974-01-27",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Chaminda Vaas",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Chaminda_Vaas",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:50804->wikidata:P2697",
+   "warnings": []
+  },
+  "bd0a4a7d": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1990-04-04",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Craig Young (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Craig_Young_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:364343->wikidata:P2697",
+   "warnings": []
+  },
+  "bd77eb62": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1975-06-09",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Andrew Symonds",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Andrew_Symonds",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:7702->wikidata:P2697",
+   "warnings": []
+  },
+  "bd93fea4": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1984-11-25",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Peter Siddle",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Peter_Siddle",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:7898->wikidata:P2697",
+   "warnings": []
+  },
+  "bf1d7d3e": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1986-02-04",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mahmudullah",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mahmudullah",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:56025->wikidata:P2697",
+   "warnings": []
+  },
+  "c03c6200": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1983-12-20",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Daren Sammy",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Daren_Sammy",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:53115->wikidata:P2697",
+   "warnings": []
+  },
+  "c16d2e28": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1978-10-23",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Steve Harmison",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Steve_Harmison",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:14054->wikidata:P2697",
+   "warnings": []
+  },
+  "c3d1402f": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1985-12-06",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "R. P. Singh",
+   "profile_source_url": "https://en.wikipedia.org/wiki/R._P._Singh",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:35280->wikidata:P2697",
+   "warnings": []
+  },
+  "c4487b84": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1984-02-17",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "AB de Villiers",
+   "profile_source_url": "https://en.wikipedia.org/wiki/AB_de_Villiers",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:44936->wikidata:P2697",
+   "warnings": []
+  },
+  "c58b0108": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1997-10-25",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mehidy Hasan Miraz",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mehidy_Hasan_Miraz",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:629063->wikidata:P2697",
+   "warnings": []
+  },
+  "c5928dec": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1989-08-09",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Lahiru Thirimanne",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Lahiru_Thirimanne",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:301236->wikidata:P2697",
+   "warnings": []
+  },
+  "c8a3f688": {
+   "fields": {
+    "country": "United States",
+    "date_of_birth": "1991-10-16",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Saurabh Netravalkar",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Saurabh_Netravalkar",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:398513->wikidata:P2697",
+   "warnings": []
+  },
+  "c96311d4": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1985-08-19",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Craig Ervine",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Craig_Ervine",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:55412->wikidata:P2697",
+   "warnings": []
+  },
+  "cc1e8c68": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1987-10-25",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Umesh Yadav",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Umesh_Yadav",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:376116->wikidata:P2697",
+   "warnings": []
+  },
+  "ccdd8308": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1989-04-04",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Steven Finn",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Steven_Finn",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:210283->wikidata:P2697",
+   "warnings": []
+  },
+  "cf494ffe": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1990-09-03",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Paul Stirling",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Paul_Stirling",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:303427->wikidata:P2697",
+   "warnings": []
+  },
+  "cfe70281": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1985-06-24",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Vernon Philander",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Vernon_Philander",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:46945->wikidata:P2697",
+   "warnings": []
+  },
+  "d027ba9f": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1990-08-08",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kane Williamson",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kane_Williamson",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:277906->wikidata:P2697",
+   "warnings": []
+  },
+  "d094e7d1": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1980-03-01",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Abdur Rehman (cricketer, born 1980)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Abdur_Rehman_%28cricketer%2C_born_1980%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:39091->wikidata:P2697",
+   "warnings": []
+  },
+  "d12143bf": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1982-07-30",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "James Anderson (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/James_Anderson_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:8608->wikidata:P2697",
+   "warnings": []
+  },
+  "d1523761": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1985-03-13",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Denesh Ramdin",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Denesh_Ramdin",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:52917->wikidata:P2697",
+   "warnings": []
+  },
+  "d18f9182": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1977-05-27",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mahela Jayawardene",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mahela_Jayawardene",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:49289->wikidata:P2697",
+   "warnings": []
+  },
+  "d1988788": {
+   "fields": {
+    "country": "United Arab Emirates",
+    "date_of_birth": "1988-10-07",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Rohan Mustafa",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Rohan_Mustafa",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:307808->wikidata:P2697",
+   "warnings": []
+  },
+  "d1c36f5c": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1990-07-21",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jason Roy",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jason_Roy",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:298438->wikidata:P2697",
+   "warnings": []
+  },
+  "d2a6c0e6": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1986-09-10",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Eoin Morgan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Eoin_Morgan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:24598->wikidata:P2697",
+   "warnings": []
+  },
+  "d2babdd5": {
+   "fields": {
+    "country": "Zimbabwe",
+    "date_of_birth": "1986-03-14",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Elton Chigumbura",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Elton_Chigumbura",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:55343->wikidata:P2697",
+   "warnings": []
+  },
+  "d2c2b2d5": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1973-04-24",
+    "playing_role": null,
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sachin Tendulkar",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:35320->wikidata:P2697",
+   "warnings": []
+  },
+  "d2fcce2f": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1978-03-19",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Rangana Herath",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Rangana_Herath",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:49178->wikidata:P2697",
+   "warnings": []
+  },
+  "d3851cd8": {
+   "fields": {
+    "country": "Hong Kong",
+    "date_of_birth": "1984-12-27",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ehsan Khan (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ehsan_Khan_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:40082->wikidata:P2697",
+   "warnings": []
+  },
+  "d4f9dbd4": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1988-01-25",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Cheteshwar Pujara",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Cheteshwar_Pujara",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:32540->wikidata:P2697",
+   "warnings": []
+  },
+  "d5403021": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1969-05-02",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Brian Lara",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Brian_Lara",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:52337->wikidata:P2697",
+   "warnings": []
+  },
+  "d67d5f00": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1989-06-10",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "David Miller (South African cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/David_Miller_%28South_African_cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:321777->wikidata:P2697",
+   "warnings": []
+  },
+  "d68e7f48": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1984-10-15",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ravi Rampaul",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ravi_Rampaul",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:52912->wikidata:P2697",
+   "warnings": []
+  },
+  "d7c6af50": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1979-01-27",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Daniel Vettori",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Daniel_Vettori",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:38710->wikidata:P2697",
+   "warnings": []
+  },
+  "d8699ab7": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1971-10-29",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Matthew Hayden",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Matthew_Hayden",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:5616->wikidata:P2697",
+   "warnings": []
+  },
+  "d9609443": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1988-04-28",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Shannon Gabriel",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Shannon_Gabriel",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:446101->wikidata:P2697",
+   "warnings": []
+  },
+  "dadbdb68": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1994-08-02",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jacob Duffy",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jacob_Duffy",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:547766->wikidata:P2697",
+   "warnings": []
+  },
+  "db584dad": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1979-09-21",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Chris Gayle",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Chris_Gayle",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:51880->wikidata:P2697",
+   "warnings": []
+  },
+  "dbe50b21": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1993-10-11",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Hardik Pandya",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Hardik_Pandya",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:625371->wikidata:P2697",
+   "warnings": []
+  },
+  "dc0f5506": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1976-12-31",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Matthew Hoggard",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Matthew_Hoggard",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:14236->wikidata:P2697",
+   "warnings": []
+  },
+  "dcbea954": {
+   "fields": {
+    "country": "Nepal",
+    "date_of_birth": "2001-06-22",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Aasif Sheikh (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Aasif_Sheikh_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1058514->wikidata:P2697",
+   "warnings": []
+  },
+  "dcce6f09": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1986-10-27",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "David Warner (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/David_Warner_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:219889->wikidata:P2697",
+   "warnings": []
+  },
+  "dd09ff8e": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1976-11-08",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Brett Lee",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Brett_Lee",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:6278->wikidata:P2697",
+   "warnings": []
+  },
+  "ddc0828d": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1977-12-06",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Andrew Flintoff",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Andrew_Flintoff",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:12856->wikidata:P2697",
+   "warnings": []
+  },
+  "de0a3209": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1991-09-29",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mominul Haque",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mominul_Haque",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:373696->wikidata:P2697",
+   "warnings": []
+  },
+  "de3d549a": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1997-07-31",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Asitha Fernando",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Asitha_Fernando",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:786925->wikidata:P2697",
+   "warnings": []
+  },
+  "de8cce37": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1974-11-01",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "VVS Laxman",
+   "profile_source_url": "https://en.wikipedia.org/wiki/VVS_Laxman",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:30750->wikidata:P2697",
+   "warnings": []
+  },
+  "ded9240e": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1993-05-08",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Pat Cummins",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Pat_Cummins",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:489889->wikidata:P2697",
+   "warnings": []
+  },
+  "ded9ff1e": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "2001-09-10",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Jayden Seales",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Jayden_Seales",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1199304->wikidata:P2697",
+   "warnings": []
+  },
+  "df5a6881": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1991-07-08",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Devon Conway",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Devon_Conway",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:379140->wikidata:P2697",
+   "warnings": []
+  },
+  "e03b66ec": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1982-12-20",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mohammad Asif (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mohammad_Asif_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:41411->wikidata:P2697",
+   "warnings": []
+  },
+  "e087956b": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1991-06-04",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ben Stokes",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ben_Stokes",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:311158->wikidata:P2697",
+   "warnings": []
+  },
+  "e174dadd": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1992-04-13",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mohammad Amir",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mohammad_Amir",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:290948->wikidata:P2697",
+   "warnings": []
+  },
+  "e186f49c": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1983-10-05",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mashrafe Mortaza",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mashrafe_Mortaza",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:56007->wikidata:P2697",
+   "warnings": []
+  },
+  "e1d1b294": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1974-02-23",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Herschelle Gibbs",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Herschelle_Gibbs",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:45224->wikidata:P2697",
+   "warnings": []
+  },
+  "e21bc7f3": {
+   "fields": {
+    "country": "Scotland",
+    "date_of_birth": "1987-04-03",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Richie Berrington",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Richie_Berrington",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:25490->wikidata:P2697",
+   "warnings": []
+  },
+  "e237b28c": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1974-08-27",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mohammad Yousuf (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mohammad_Yousuf_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:43650->wikidata:P2697",
+   "warnings": []
+  },
+  "e3386c8a": {
+   "fields": {
+    "country": "Nepal",
+    "date_of_birth": "1997-01-22",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kushal Bhurtel",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kushal_Bhurtel",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:794713->wikidata:P2697",
+   "warnings": []
+  },
+  "e4a0deae": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1992-02-05",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mitchell Santner",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mitchell_Santner",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:502714->wikidata:P2697",
+   "warnings": []
+  },
+  "e62dd25d": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1995-05-25",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kagiso Rabada",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kagiso_Rabada",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:550215->wikidata:P2697",
+   "warnings": []
+  },
+  "e798611a": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1983-03-31",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Hashim Amla",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Hashim_Amla",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:43906->wikidata:P2697",
+   "warnings": []
+  },
+  "e824e6ee": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1992-04-02",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Tom Latham (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Tom_Latham_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:388802->wikidata:P2697",
+   "warnings": []
+  },
+  "e84ac20c": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1991-12-14",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Matt Henry (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Matt_Henry_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:506612->wikidata:P2697",
+   "warnings": []
+  },
+  "e85d03d6": {
+   "fields": {
+    "country": "Namibia",
+    "date_of_birth": "1990-10-03",
+    "playing_role": null,
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Bernard Scholtz",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Bernard_Scholtz",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:330223->wikidata:P2697",
+   "warnings": []
+  },
+  "e94915e6": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1998-06-03",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sam Curran",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sam_Curran",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:662973->wikidata:P2697",
+   "warnings": []
+  },
+  "e94bc520": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1998-01-02",
+    "playing_role": "Batter / Wicketkeeper",
+    "batting_style": "Right-hand bat",
+    "bowling_style": null
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ollie Pope",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ollie_Pope",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:887207->wikidata:P2697",
+   "warnings": []
+  },
+  "ea0cdc12": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1985-03-11",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ajantha Mendis",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ajantha_Mendis",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:268739->wikidata:P2697",
+   "warnings": []
+  },
+  "ea42ddb9": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1975-12-25",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Marcus Trescothick",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Marcus_Trescothick",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:21585->wikidata:P2697",
+   "warnings": []
+  },
+  "eaa76d3c": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1999-06-03",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Cameron Green",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Cameron_Green",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1076713->wikidata:P2697",
+   "warnings": []
+  },
+  "eade4650": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1991-05-20",
+    "playing_role": "Batting all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Daryl Mitchell (New Zealand cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Daryl_Mitchell_%28New_Zealand_cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:381743->wikidata:P2697",
+   "warnings": []
+  },
+  "eba6a852": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1986-06-24",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Stuart Broad",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Stuart_Broad",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:10617->wikidata:P2697",
+   "warnings": []
+  },
+  "ec02b798": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1984-09-06",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "William Porterfield",
+   "profile_source_url": "https://en.wikipedia.org/wiki/William_Porterfield",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:24611->wikidata:P2697",
+   "warnings": []
+  },
+  "ee7d0c82": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1970-02-09",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Glenn McGrath",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Glenn_McGrath",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:6565->wikidata:P2697",
+   "warnings": []
+  },
+  "eea6b7f1": {
+   "fields": {
+    "country": "New Zealand",
+    "date_of_birth": "1973-04-01",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium-slow"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Stephen Fleming",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Stephen_Fleming",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:37000->wikidata:P2697",
+   "warnings": []
+  },
+  "ef18b66e": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1995-04-03",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Taskin Ahmed",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Taskin_Ahmed",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:538506->wikidata:P2697",
+   "warnings": []
+  },
+  "f0e293b0": {
+   "fields": {
+    "country": "United Arab Emirates",
+    "date_of_birth": "1989-05-25",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Zahoor Khan",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Zahoor_Khan",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:384525->wikidata:P2697",
+   "warnings": []
+  },
+  "f21043a5": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1990-08-17",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kusal Perera",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kusal_Perera",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:300631->wikidata:P2697",
+   "warnings": []
+  },
+  "f233bbb4": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "1969-06-30",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Sanath Jayasuriya",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Sanath_Jayasuriya",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:49209->wikidata:P2697",
+   "warnings": []
+  },
+  "f24c6701": {
+   "fields": {
+    "country": "Sri Lanka",
+    "date_of_birth": "2000-08-01",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Maheesh Theekshana",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Maheesh_Theekshana",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:1138316->wikidata:P2697",
+   "warnings": []
+  },
+  "f2800ef3": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1986-05-02",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Yasir Shah",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Yasir_Shah",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:43685->wikidata:P2697",
+   "warnings": []
+  },
+  "f3171936": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1983-03-15",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ben Hilfenhaus",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ben_Hilfenhaus",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:5941->wikidata:P2697",
+   "warnings": []
+  },
+  "f3cb53a1": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1976-12-03",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mark Boucher",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mark_Boucher",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:44111->wikidata:P2697",
+   "warnings": []
+  },
+  "f41598c1": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1984-12-25",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm slow seam"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Alastair Cook",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Alastair_Cook",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:11728->wikidata:P2697",
+   "warnings": []
+  },
+  "f43dd8c2": {
+   "fields": {
+    "country": "Scotland",
+    "date_of_birth": "1991-05-24",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Safyaan Sharif",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Safyaan_Sharif",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:414970->wikidata:P2697",
+   "warnings": []
+  },
+  "f5180fe6": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1981-11-02",
+    "playing_role": "Bowler",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mitchell Johnson",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mitchell_Johnson",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:6033->wikidata:P2697",
+   "warnings": []
+  },
+  "f53b3e1d": {
+   "fields": {
+    "country": "Nepal",
+    "date_of_birth": "1991-10-10",
+    "playing_role": "Bowling all-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Karan KC",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Karan_KC",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:800675->wikidata:P2697",
+   "warnings": []
+  },
+  "f56cd097": {
+   "fields": {
+    "country": "Bangladesh",
+    "date_of_birth": "1990-01-01",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Rubel Hossain",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Rubel_Hossain",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:300619->wikidata:P2697",
+   "warnings": []
+  },
+  "f708a0bc": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1971-02-06",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm wrist spin"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Brad Hogg",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Brad_Hogg",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:5681->wikidata:P2697",
+   "warnings": []
+  },
+  "f834dcfc": {
+   "fields": {
+    "country": "South Africa",
+    "date_of_birth": "1996-03-29",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Lungi Ngidi",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Lungi_Ngidi",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:542023->wikidata:P2697",
+   "warnings": []
+  },
+  "f842c2cf": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1981-04-02",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Michael Clarke (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Michael_Clarke_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:4578->wikidata:P2697",
+   "warnings": []
+  },
+  "f846de6a": {
+   "fields": {
+    "country": "West Indies",
+    "date_of_birth": "1981-02-05",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Marlon Samuels",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Marlon_Samuels",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:52983->wikidata:P2697",
+   "warnings": []
+  },
+  "f8fd6e3f": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1991-11-23",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ahmad Shahzad",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ahmad_Shahzad",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:259410->wikidata:P2697",
+   "warnings": []
+  },
+  "fa433be6": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1994-06-22",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium-fast, Right-arm leg break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Marnus Labuschagne",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Marnus_Labuschagne",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:787987->wikidata:P2697",
+   "warnings": []
+  },
+  "fc55ec67": {
+   "fields": {
+    "country": "Ireland",
+    "date_of_birth": "1996-03-27",
+    "playing_role": "All-rounder",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Mark Adair",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Mark_Adair",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:526441->wikidata:P2697",
+   "warnings": []
+  },
+  "fd2bf2a0": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1990-05-26",
+    "playing_role": "Batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm off break"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Umar Akmal",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Umar_Akmal",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:317273->wikidata:P2697",
+   "warnings": []
+  },
+  "fdedb37c": {
+   "fields": {
+    "country": "Australia",
+    "date_of_birth": "1975-08-21",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm wrist spin"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Simon Katich",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Simon_Katich",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:6128->wikidata:P2697",
+   "warnings": []
+  },
+  "fe93fd9d": {
+   "fields": {
+    "country": "India",
+    "date_of_birth": "1988-12-06",
+    "playing_role": "All-rounder",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Left-arm orthodox"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ravindra Jadeja",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ravindra_Jadeja",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:234675->wikidata:P2697",
+   "warnings": []
+  },
+  "ff014c34": {
+   "fields": {
+    "country": "Scotland",
+    "date_of_birth": "1993-02-21",
+    "playing_role": "Batter",
+    "batting_style": "Left-hand bat",
+    "bowling_style": "Right-arm medium-fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "George Munsey",
+   "profile_source_url": "https://en.wikipedia.org/wiki/George_Munsey",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:671805->wikidata:P2697",
+   "warnings": []
+  },
+  "ff077124": {
+   "fields": {
+    "country": "Pakistan",
+    "date_of_birth": "1982-01-13",
+    "playing_role": "Wicketkeeper-batter",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Kamran Akmal",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Kamran_Akmal",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:41028->wikidata:P2697",
+   "warnings": []
+  },
+  "ff6a7ab5": {
+   "fields": {
+    "country": "Namibia",
+    "date_of_birth": "1998-02-01",
+    "playing_role": null,
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Left-arm fast"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Ruben Trumpelmann",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Ruben_Trumpelmann",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:698317->wikidata:P2697",
+   "warnings": []
+  },
+  "ffe699c0": {
+   "fields": {
+    "country": "England",
+    "date_of_birth": "1988-10-04",
+    "playing_role": "Bowler",
+    "batting_style": "Right-hand bat",
+    "bowling_style": "Right-arm fast-medium"
+   },
+   "profile_source": "en.wikipedia.org",
+   "profile_source_id": "Chris Jordan (cricketer)",
+   "profile_source_url": "https://en.wikipedia.org/wiki/Chris_Jordan_%28cricketer%29",
+   "profile_verified_at": "2026-12-22T15:28:25+00:00",
+   "identity_resolution": "cricsheet->cricinfo:288992->wikidata:P2697",
+   "warnings": []
+  }
+ },
+ "unmatched": [
+  {
+   "player_id": "596982e6",
+   "source_names": [
+    "Ali Dawood"
+   ],
+   "reason": "no unambiguous English Wikipedia article for ESPNcricinfo id",
+   "cricinfo_id": "593296"
+  },
+  {
+   "player_id": "dcdb87f2",
+   "source_names": [
+    "Bilal Khan"
+   ],
+   "reason": "no unambiguous English Wikipedia article for ESPNcricinfo id",
+   "cricinfo_id": "460180"
+  },
+  {
+   "player_id": "e741ed8f",
+   "source_names": [
+    "Rizwan Butt"
+   ],
+   "reason": "no unambiguous English Wikipedia article for ESPNcricinfo id",
+   "cricinfo_id": "1344829"
+  }
+ ],
+ "ambiguous": [],
+ "skipped_non_cricket": []
+}

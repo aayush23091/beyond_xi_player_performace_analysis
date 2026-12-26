@@ -10,11 +10,14 @@ from pymongo.errors import PyMongoError
 
 from app.api.routes.health import router as health_router
 from app.api.routes.matches import router as matches_router
+from app.api.routes.overview import router as overview_router
 from app.api.routes.players import router as players_router
 from app.api.routes.player_statistics import router as player_statistics_router
+from app.api.routes.player_comparison import router as player_comparison_router
 from app.api.routes.predictions import router as predictions_router
 from app.core.config import Settings
 from app.core.logging import configure_logging
+from app.data.parquet_catalog import initialize_parquet_catalog
 from app.db.mongodb import (
     close_mongodb,
     initialize_mongodb,
@@ -69,6 +72,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     raise
                 logger.warning("Continuing startup without model registry (non-production)")
 
+            try:
+                initialize_parquet_catalog(settings=resolved_settings)
+                logger.info("Parquet catalog initialized successfully")
+            except Exception as error:
+                logger.error(
+                    "Parquet catalog initialization failed (%s)", type(error).__name__
+                )
+                if resolved_settings.beyond_xi_env == "production":
+                    raise
+                logger.warning("Continuing startup without Parquet catalog (non-production)")
+
             yield
         finally:
             model_service.shutdown()
@@ -89,6 +103,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     application.include_router(health_router, prefix="/api/v1")
     application.include_router(matches_router, prefix="/api/v1")
+    application.include_router(overview_router, prefix="/api/v1")
+    application.include_router(player_comparison_router, prefix="/api/v1")
     application.include_router(players_router, prefix="/api/v1")
     application.include_router(player_statistics_router, prefix="/api/v1")
     application.include_router(predictions_router, prefix="/api/v1")
