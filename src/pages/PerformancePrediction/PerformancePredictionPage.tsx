@@ -1,8 +1,12 @@
-import { useCallback, useRef, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, Beaker, Check, ChevronDown, LoaderCircle, Play } from 'lucide-react'
 import { ApiError, NetworkError, TimeoutError } from '../../lib/apiClient'
 import PlayerPicker from '../PlayerComparison/components/PlayerPicker'
 import type { ComparisonPlayerOption } from '../PlayerComparison/components/PlayerPicker'
+import {
+  normalizeContextPlayerId,
+  resolveContextPlayer,
+} from '../PlayerComparison/playerContext'
 import {
   formatPredictionFormat,
   predictionFormats,
@@ -16,6 +20,17 @@ import { buildShapFeatureImpacts } from './shapExplanation'
 import ShapFeatureChart from './ShapFeatureChart'
 
 type LoadStatus = 'idle' | 'loading' | 'success' | 'error'
+
+interface PerformancePredictionPageProps {
+  /** Optional canonical player_id supplied by a contextual entry point (e.g. Player Profile → Predict). */
+  initialPlayerId?: string | null
+}
+
+interface ContextPlayerState {
+  key: string
+  status: 'instant' | 'loading' | 'resolved' | 'invalid' | 'error'
+  error?: unknown
+}
 
 function isValidIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -56,7 +71,10 @@ function formatErrorMessage(error: unknown): string {
   return 'Unable to generate a prediction. Please try again.'
 }
 
-function PerformancePredictionPage() {
+function PerformancePredictionPage({
+  initialPlayerId = null,
+}: PerformancePredictionPageProps = {}) {
+  const contextPlayerId = normalizeContextPlayerId(initialPlayerId)
   const [selectedPlayer, setSelectedPlayer] = useState<ComparisonPlayerOption | null>(null)
   const [format, setFormat] = useState<PredictionFormat>('test')
   const [matchStartDate, setMatchStartDate] = useState('')
@@ -64,7 +82,52 @@ function PerformancePredictionPage() {
   const [prediction, setPrediction] = useState<PredictionResponse | null>(null)
   const [errorMessage, setErrorMessage] = useState('')
   const [submitErrors, setSubmitErrors] = useState<string[]>([])
+  const [contextPlayer, setContextPlayer] = useState<ContextPlayerState | null>(null)
+  const [contextRetryToken, setContextRetryToken] = useState(0)
   const lastRequest = useRef<PredictionRequest | null>(null)
+
+  // When the same canonical id that is already selected arrives (for example after
+  // a refresh or a parent re-render), treat the current selection as already
+  // resolved. This keeps the correct player shown without re-fetching and without
+  // clobbering the display name with the raw id while a lookup is in flight.
+  const matchedContextPlayerId =
+    contextPlayerId !== null && selectedPlayer?.player_id === contextPlayerId
+      ? contextPlayerId
+      : null
+
+  const contextLoading =
+    contextPlayerId !== null &&
+    matchedContextPlayerId === null &&
+    contextPlayer?.key !== contextPlayerId
+
+  // Resolve a contextual player id to the canonical option via the existing
+  // player detail endpoint. Invalid ids (404) and lookup failures are surfaced
+  // without blocking the normal prediction workflow; the user can still select a
+  // player manually and nothing is submitted automatically.
+  useEffect(() => {
+    if (contextPlayerId === null) return undefined
+    if (matchedContextPlayerId !== null) return undefined
+    let cancelled = false
+    resolveContextPlayer(contextPlayerId)
+      .then((option) => {
+        if (cancelled) return
+        if (!option) {
+          setContextPlayer({ key: contextPlayerId, status: 'invalid' })
+          return
+        }
+        setContextPlayer({ key: contextPlayerId, status: 'resolved' })
+        // Never overwrite a player the user has already chosen while the lookup
+        // was in flight.
+        setSelectedPlayer((current) => current ?? option)
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return
+        setContextPlayer({ key: contextPlayerId, status: 'error', error })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [contextPlayerId, contextRetryToken, matchedContextPlayerId])
 
   const playerId = selectedPlayer?.player_id ?? ''
   const canSubmit = selectedPlayer !== null && status !== 'loading'
@@ -219,6 +282,31 @@ function PerformancePredictionPage() {
         onSubmit={handleSubmit}
         className="surface-card grid grid-cols-4 gap-x-4 gap-y-4 p-4 max-[680px]:grid-cols-2 max-[420px]:grid-cols-1"
       >
+        {contextPlayerId !== null &&
+          matchedContextPlayerId === null &&
+          contextPlayer !== null &&
+          contextPlayer.key === contextPlayerId &&
+          contextPlayer.status !== 'resolved' && (
+            <div
+              role="alert"
+              className="col-span-full flex flex-wrap items-center justify-between gap-3 rounded-control border border-amber-200 bg-amber-50 px-3 py-2 text-caption text-amber-800"
+            >
+              <span>
+                {contextPlayer.status === 'invalid'
+                  ? `Player "${contextPlayerId}" could not be found. Select a player manually below.`
+                  : `Could not load player "${contextPlayerId}". Select a player manually below.`}
+              </span>
+              {contextPlayer.status === 'error' && (
+                <button
+                  type="button"
+                  onClick={() => setContextRetryToken((token) => token + 1)}
+                  className="rounded-control border border-amber-300 px-2 py-1 text-micro font-medium text-amber-900 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+                >
+                  Retry player lookup
+                </button>
+              )}
+            </div>
+          )}
         {submitErrors.length > 0 && (
           <div className="col-span-full rounded-control border border-red-200 bg-red-50 px-3 py-2 text-caption text-red-800 mb-3">
             <ul className="list-disc list-inside space-y-1 text-sm">
@@ -235,6 +323,11 @@ function PerformancePredictionPage() {
             excludedPlayerIds={[]}
             onSelect={setSelectedPlayer}
           />
+          {contextLoading && (
+            <p role="status" className="mt-1 text-[0.5625rem] text-muted">
+              Loading player...
+            </p>
+          )}
         </div>
         <label className="min-w-0">
           <span className="mb-1 block text-[0.625rem] font-semibold uppercase tracking-wide text-olive-slate">

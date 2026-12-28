@@ -6,6 +6,7 @@ vi.mock('../../services/players', async (importOriginal) => {
   return {
     ...actual,
     getPlayerDirectory: vi.fn(),
+    getPlayerDetail: vi.fn(),
   }
 })
 
@@ -13,7 +14,7 @@ vi.mock('./predictionService', () => ({
   requestPrediction: vi.fn(),
 }))
 
-import { getPlayerDirectory } from '../../services/players'
+import { getPlayerDetail, getPlayerDirectory } from '../../services/players'
 import { ApiError, NetworkError, TimeoutError } from '../../lib/apiClient'
 import { requestPrediction } from './predictionService'
 import PerformancePredictionPage from './PerformancePredictionPage'
@@ -21,6 +22,7 @@ import type { PlayerDirectoryResponse } from '../../types/api'
 import type { PredictionRequest, PredictionResponse } from './predictionTypes'
 
 const mockedGetPlayerDirectory = vi.mocked(getPlayerDirectory)
+const mockedGetPlayerDetail = vi.mocked(getPlayerDetail)
 const mockedRequestPrediction = vi.mocked(requestPrediction)
 
 const directoryResponse: PlayerDirectoryResponse = {
@@ -64,8 +66,8 @@ const predictionResponse: PredictionResponse = {
   },
 }
 
-function renderPage() {
-  return render(<PerformancePredictionPage />)
+function renderPage(options: { initialPlayerId?: string | null } = {}) {
+  return render(<PerformancePredictionPage initialPlayerId={options.initialPlayerId ?? null} />)
 }
 
 async function loadDirectory() {
@@ -125,6 +127,7 @@ function submit() {
 
 beforeEach(() => {
   mockedGetPlayerDirectory.mockReset()
+  mockedGetPlayerDetail.mockReset()
   mockedRequestPrediction.mockReset()
 })
 
@@ -505,5 +508,141 @@ describe('PerformancePredictionPage', () => {
     expect(screen.queryByText(/confidence/i)).toBeNull()
     expect(screen.queryByText(/training-pending/i)).toBeNull()
     expect(screen.queryByText(/illustrative/i)).toBeNull()
+  })
+})
+
+describe('PerformancePredictionPage contextual player selection', () => {
+  const kohliDetail = {
+    player_id: 'kohli-1',
+    source_names: ['V Kohli'],
+    country: 'India',
+  }
+
+  function primeDetailMock() {
+    mockedGetPlayerDetail.mockImplementation(async (playerId: string) => {
+      if (playerId === kohliDetail.player_id) return kohliDetail
+      throw new ApiError(404, 'Player not found')
+    })
+  }
+
+  it('prefills the supported player field from the contextual canonical id without auto-submitting', async () => {
+    primeDetailMock()
+    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
+    mockedRequestPrediction.mockResolvedValue(predictionResponse)
+
+    renderPage({ initialPlayerId: 'kohli-1' })
+
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: /player:\s*V Kohli/i }),
+      ).toBeInTheDocument(),
+    )
+    expect(mockedGetPlayerDetail).toHaveBeenCalledWith('kohli-1')
+    // No automatic submission.
+    expect(mockedRequestPrediction).not.toHaveBeenCalled()
+
+    // Other prediction fields stay at their existing defaults.
+    expect(screen.getByRole('combobox', { name: /format/i })).toHaveValue('test')
+    expect(screen.getByLabelText(/match start date/i)).toHaveValue('')
+  })
+
+  it('lets the user complete the remaining required inputs and keeps the request contract valid', async () => {
+    primeDetailMock()
+    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
+    mockedRequestPrediction.mockResolvedValue(predictionResponse)
+
+    renderPage({ initialPlayerId: 'kohli-1' })
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /player:\s*V Kohli/i })).toBeInTheDocument(),
+    )
+
+    selectFormat('odi')
+    setDate('2026-12-15')
+    submit()
+
+    await waitFor(() =>
+      expect(mockedRequestPrediction).toHaveBeenCalledWith(
+        expect.objectContaining({
+          player_id: 'kohli-1',
+          format: 'odi',
+          match_start_date: '2026-12-15',
+          innings_number: 1,
+          opposition_team_id: null,
+          venue_id: null,
+          venue_name: null,
+        }),
+      ),
+    )
+    const body = mockedRequestPrediction.mock.calls[0][0] as PredictionRequest
+    expect(body).toEqual({
+      player_id: 'kohli-1',
+      format: 'odi',
+      match_start_date: '2026-12-15',
+      innings_number: 1,
+      opposition_team_id: null,
+      venue_id: null,
+      venue_name: null,
+    })
+  })
+
+  it('handles an invalid contextual player id safely and keeps manual selection working', async () => {
+    primeDetailMock()
+    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
+
+    renderPage({ initialPlayerId: 'unknown-player' })
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent(/could not be found/i)
+    // Manual selection is still available and no prediction was submitted.
+    expect(screen.getByRole('button', { name: /player:\s*select player/i })).not.toBeDisabled()
+    await selectPlayer('V Kohli')
+    expect(screen.getByRole('button', { name: /player:\s*V Kohli/i })).toBeInTheDocument()
+    expect(mockedRequestPrediction).not.toHaveBeenCalled()
+  })
+
+  it('shows a retry on lookup failure and recovers the player when retried', async () => {
+    mockedGetPlayerDetail
+      .mockRejectedValueOnce(new NetworkError(new Error('lookup failed')))
+      .mockResolvedValueOnce(kohliDetail)
+
+    renderPage({ initialPlayerId: 'kohli-1' })
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent(/could not load player/i)
+
+    fireEvent.click(screen.getByRole('button', { name: /retry player lookup/i }))
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /player:\s*V Kohli/i })).toBeInTheDocument(),
+    )
+  })
+
+  it('does not overwrite a player the user selected while the lookup was in flight', async () => {
+    let resolveDetail!: (value: typeof kohliDetail) => void
+    mockedGetPlayerDetail.mockReturnValue(
+      new Promise((resolve) => {
+        resolveDetail = resolve
+      }),
+    )
+    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
+
+    renderPage({ initialPlayerId: 'kohli-1' })
+
+    // While the contextual lookup is in flight, the user picks another player.
+    await openPlayerPicker()
+    fireEvent.click(screen.getByRole('option', { name: /J Root/i }))
+    expect(screen.getByRole('button', { name: /player:\s*J Root/i })).toBeInTheDocument()
+
+    resolveDetail(kohliDetail)
+    await waitFor(() => expect(mockedGetPlayerDetail).toHaveBeenCalledWith('kohli-1'))
+    // The manual selection remains.
+    expect(screen.getByRole('button', { name: /player:\s*J Root/i })).toBeInTheDocument()
+  })
+
+  it('ignores a blank contextual id and behaves like a direct visit', async () => {
+    renderPage({ initialPlayerId: '   ' })
+
+    expect(mockedGetPlayerDetail).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: /player:\s*select player/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /generate prediction/i })).toBeDisabled()
   })
 })

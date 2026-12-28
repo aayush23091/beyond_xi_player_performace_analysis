@@ -1,5 +1,5 @@
 import { ArrowLeftRight, ArrowRight, UserRound } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError, NetworkError, TimeoutError } from '../../lib/apiClient'
 import { getPlayerComparison } from '../../services/playerComparison'
 import { getPlayerDirectory } from '../../services/players'
@@ -8,17 +8,31 @@ import type {
   PlayerComparisonResponse,
   PlayerFormat,
 } from '../../types/api'
-import { toDirectoryPlayer } from '../PlayerExplorer/playerIdentity'
 import { buildPlayerColorMap } from './playerColors'
 import ComparisonCharts from './components/ComparisonCharts'
 import PlayerPicker, { type ComparisonPlayerOption } from './components/PlayerPicker'
 import PlayerRecommendations from './components/PlayerRecommendations'
+import {
+  normalizeContextPlayerId,
+  resolveContextPlayer,
+  toComparisonPlayerOption,
+} from './playerContext'
 
 type MetricView = 'Batting Metrics' | 'Bowling Metrics' | 'Fielding Metrics'
 type LoadStatus = 'loading' | 'success' | 'error'
 
 interface PlayerComparisonPageProps {
   onNavigate: (page: string) => void
+  /** Optional canonical player_id supplied by a contextual entry point (e.g. Player Profile → Compare). */
+  initialPlayerId?: string | null
+}
+
+interface ContextPlayerState {
+  /** The contextual id this state was resolved for, so a new id re-resolves. */
+  key: string
+  status: 'resolved' | 'invalid' | 'error'
+  option: ComparisonPlayerOption | null
+  error?: unknown
 }
 
 const formats: { label: string; value: PlayerFormat }[] = [
@@ -189,10 +203,16 @@ function HeadToHeadTable({
   )
 }
 
-function PlayerComparisonPage({ onNavigate }: PlayerComparisonPageProps) {
+function PlayerComparisonPage({
+  onNavigate,
+  initialPlayerId = null,
+}: PlayerComparisonPageProps) {
+  const contextPlayerId = normalizeContextPlayerId(initialPlayerId)
   const [selectedOptions, setSelectedOptions] = useState<ComparisonPlayerOption[]>([])
   const [directoryStatus, setDirectoryStatus] = useState<LoadStatus>('loading')
   const [directoryError, setDirectoryError] = useState<unknown>(null)
+  const [contextPlayer, setContextPlayer] = useState<ContextPlayerState | null>(null)
+  const [contextRetryToken, setContextRetryToken] = useState(0)
   const [format, setFormat] = useState<PlayerFormat>('all')
   const [metricView, setMetricView] = useState<MetricView>('Batting Metrics')
   const [comparisonState, setComparisonState] = useState<{
@@ -204,33 +224,81 @@ function PlayerComparisonPage({ onNavigate }: PlayerComparisonPageProps) {
   const [retryToken, setRetryToken] = useState(0)
   const [directoryRetryToken, setDirectoryRetryToken] = useState(0)
 
+  // The contextual player (from Player Profile → Compare) is applied to Player A
+  // at most once per distinct id. This prevents a user's own selection from being
+  // overwritten if the parent re-renders with the same contextual parameter, while
+  // still applying a different id when navigating from another profile.
+  const appliedContextPlayerRef = useRef<string | null>(null)
+
   const selectedIds = useMemo(
     () => selectedOptions.map((option) => option.player_id),
     [selectedOptions],
   )
   const selectedIdsKey = selectedIds.join('|')
 
-  // Initial load only primes the selection with the first two directory entries.
+  const contextLoading = contextPlayerId !== null && contextPlayer?.key !== contextPlayerId
+  const contextSettled = contextPlayer !== null && contextPlayer.key === contextPlayerId
+  const contextResolvedOption = contextSettled ? contextPlayer.option : null
+
+  // Resolve the contextual player id to a canonical option via the existing
+  // player detail endpoint. Invalid ids (404) and lookup failures are surfaced
+  // without blocking the normal comparison workflow. The resolved player is
+  // placed as Player A before the default priming below runs, so the default
+  // Player B is never the contextual player itself.
+  useEffect(() => {
+    if (contextPlayerId === null) return undefined
+    let cancelled = false
+    resolveContextPlayer(contextPlayerId)
+      .then((option) => {
+        if (cancelled) return
+        setContextPlayer({
+          key: contextPlayerId,
+          status: option ? 'resolved' : 'invalid',
+          option,
+        })
+        if (option && appliedContextPlayerRef.current !== option.player_id) {
+          appliedContextPlayerRef.current = option.player_id
+          setSelectedOptions((current) => {
+            const rest = current.filter(
+              (candidate) => candidate.player_id !== option.player_id,
+            )
+            return [option, ...rest].slice(0, MAX_PLAYERS)
+          })
+        }
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return
+        setContextPlayer({ key: contextPlayerId, status: 'error', option: null, error })
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [contextPlayerId, contextRetryToken])
+
+  // Initial load only primes the selection: it fills the remaining slots with
+  // the first directory entries (a default Player B distinct from Player A).
   // All further searching/selection happens server-side inside the PlayerPicker.
   useEffect(() => {
+    if (contextLoading) return undefined
     let cancelled = false
-    // Preserve any extra players already selected while refreshing the defaults.
+    const contextId = contextResolvedOption?.player_id ?? null
     getPlayerDirectory({ limit: MIN_PLAYERS, offset: 0 })
       .then((response) => {
         if (cancelled) return
-        const defaults = response.items.map((item): ComparisonPlayerOption => {
-          const player = toDirectoryPlayer(item)
-          return {
-            player_id: player.player_id,
-            displayName: player.displayName,
-            source_names: player.source_names,
-          }
-        })
+        const defaults = response.items
+          .map(toComparisonPlayerOption)
+          .filter((option) => option.player_id !== contextId)
         setSelectedOptions((current) => {
           if (current.length >= MIN_PLAYERS) return current
           const existingIds = new Set(current.map((option) => option.player_id))
-          const additions = defaults.filter((option) => !existingIds.has(option.player_id))
-          return [...current, ...additions].slice(0, MAX_PLAYERS)
+          const next = [...current]
+          for (const option of defaults) {
+            if (next.length >= MIN_PLAYERS) break
+            if (existingIds.has(option.player_id)) continue
+            existingIds.add(option.player_id)
+            next.push(option)
+          }
+          return next.slice(0, MAX_PLAYERS)
         })
         setDirectoryError(null)
         setDirectoryStatus('success')
@@ -243,7 +311,7 @@ function PlayerComparisonPage({ onNavigate }: PlayerComparisonPageProps) {
     return () => {
       cancelled = true
     }
-  }, [directoryRetryToken])
+  }, [directoryRetryToken, contextLoading, contextResolvedOption])
 
   const comparisonRequestKey = `${selectedIdsKey}:${format}:${retryToken}`
 
@@ -338,6 +406,8 @@ function PlayerComparisonPage({ onNavigate }: PlayerComparisonPageProps) {
   const displayedPlayers = comparison?.players ?? []
   const visibleColorMap = buildPlayerColorMap(displayedPlayers.map((player) => player.player_id))
 
+  const initializationPending = contextLoading || directoryStatus === 'loading'
+
   return (
     <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-5">
       <div>
@@ -350,7 +420,31 @@ function PlayerComparisonPage({ onNavigate }: PlayerComparisonPageProps) {
       </div>
 
       <section aria-label="Select players and comparison options" className="surface-card p-5">
-        {directoryStatus === 'loading' ? (
+        {contextPlayerId !== null &&
+          contextPlayer !== null &&
+          contextPlayer.key === contextPlayerId &&
+          contextPlayer.status !== 'resolved' && (
+            <div
+              role="alert"
+              className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-control border border-amber-200 bg-amber-50 px-3 py-2 text-caption text-amber-800"
+            >
+              <span>
+                {contextPlayer.status === 'invalid'
+                  ? `Player "${contextPlayerId}" could not be found. Select players manually below.`
+                  : `Could not load player "${contextPlayerId}". Select players manually below.`}
+              </span>
+              {contextPlayer.status === 'error' && (
+                <button
+                  type="button"
+                  onClick={() => setContextRetryToken((token) => token + 1)}
+                  className="rounded-control border border-amber-300 px-2 py-1 text-micro font-medium text-amber-900 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+                >
+                  Retry player lookup
+                </button>
+              )}
+            </div>
+          )}
+        {initializationPending ? (
           <div role="status" className="flex min-h-24 flex-col items-center justify-center gap-2 text-center">
             <p className="text-caption font-medium text-ink">Loading player directory...</p>
             <p className="text-micro text-muted">Fetching canonical players from the backend.</p>

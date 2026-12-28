@@ -28,9 +28,9 @@ function DashboardApp() {
         ) : activePage === 'Player Profile' ? (
           <PlayerProfilePage playerId={playerId ?? ''} onNavigate={onNavigate} />
         ) : activePage === 'Player Comparison' ? (
-          <PlayerComparisonPage onNavigate={onNavigate} />
+          <PlayerComparisonPage onNavigate={onNavigate} initialPlayerId={playerId} />
         ) : activePage === 'Performance Prediction' ? (
-          <PerformancePredictionPage />
+          <PerformancePredictionPage initialPlayerId={playerId} />
         ) : activePage === 'Historical Analytics' ? (
           <HistoricalAnalyticsPage onNavigate={onNavigate} />
         ) : activePage === 'About the Project' ? (

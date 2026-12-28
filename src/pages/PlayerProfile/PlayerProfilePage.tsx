@@ -52,7 +52,7 @@ interface FormatStatisticsResource {
 
 interface PlayerProfilePageProps {
   playerId: string
-  onNavigate: (page: string) => void
+  onNavigate: (page: string, playerId?: string) => void
 }
 
 function getErrorMessage(error: unknown): string {
@@ -624,7 +624,7 @@ function PlayerProfilePage({ playerId, onNavigate }: PlayerProfilePageProps) {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => onNavigate('Player Comparison')}
+            onClick={() => onNavigate('Player Comparison', playerId)}
             className="control inline-flex h-9 items-center gap-2 px-3 text-caption font-medium text-ink hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
           >
             <ArrowLeftRight aria-hidden="true" size={14} />
@@ -632,7 +632,7 @@ function PlayerProfilePage({ playerId, onNavigate }: PlayerProfilePageProps) {
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('Performance Prediction')}
+            onClick={() => onNavigate('Performance Prediction', playerId)}
             style={{ color: 'var(--text-inverse)' }}
             className="inline-flex h-9 items-center gap-2 rounded-control bg-forest px-3 text-caption font-medium text-white hover:bg-olive-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
           >
@@ -1082,7 +1082,7 @@ function PlayerProfilePage({ playerId, onNavigate }: PlayerProfilePageProps) {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => onNavigate('Player Comparison')}
+              onClick={() => onNavigate('Player Comparison', playerId)}
               className="inline-flex h-9 items-center gap-2 rounded-control border border-white/15 bg-white/5 px-3 text-caption hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
             >
               <ArrowLeftRight aria-hidden="true" size={14} />
@@ -1090,7 +1090,7 @@ function PlayerProfilePage({ playerId, onNavigate }: PlayerProfilePageProps) {
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('Performance Prediction')}
+              onClick={() => onNavigate('Performance Prediction', playerId)}
               className="inline-flex h-9 items-center gap-2 rounded-control bg-bronze px-3 text-caption font-medium text-white hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
             >
               <ChartNoAxesCombined aria-hidden="true" size={14} />

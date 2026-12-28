@@ -848,9 +848,23 @@ describe('PlayerProfilePage', () => {
 
     await waitFor(() => expect(screen.getByText('V Kohli')).toBeInTheDocument())
     fireEvent.click(screen.getByRole('button', { name: /compare player/i }))
-    expect(onNavigate).toHaveBeenCalledWith('Player Comparison')
+    expect(onNavigate).toHaveBeenCalledWith('Player Comparison', 'ba607b88')
     fireEvent.click(screen.getByRole('button', { name: /predict performance/i }))
-    expect(onNavigate).toHaveBeenCalledWith('Performance Prediction')
+    expect(onNavigate).toHaveBeenCalledWith('Performance Prediction', 'ba607b88')
+  })
+
+  it('passes the canonical player id from both profile action areas', async () => {
+    const onNavigate = vi.fn()
+    mockYearly({ detail: detailResponse, career: careerResponse })
+
+    render(<PlayerProfilePage playerId="ba607b88" onNavigate={onNavigate} />)
+
+    await waitFor(() => expect(screen.getByText('V Kohli')).toBeInTheDocument())
+    // Continue analysis card actions.
+    fireEvent.click(screen.getByRole('button', { name: /open player comparison/i }))
+    expect(onNavigate).toHaveBeenCalledWith('Player Comparison', 'ba607b88')
+    fireEvent.click(screen.getByRole('button', { name: /explore performance prediction/i }))
+    expect(onNavigate).toHaveBeenCalledWith('Performance Prediction', 'ba607b88')
   })
 
   // -------------------------------------------------------------------------

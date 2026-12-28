@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError, NetworkError } from '../../lib/apiClient'
 import { getOverview } from '../../services/overview'
 import { getPlayerComparison } from '../../services/playerComparison'
-import { getPlayerDirectory } from '../../services/players'
+import { getPlayerDetail, getPlayerDirectory } from '../../services/players'
 import type {
   OverviewResponse,
   PlayerComparisonResponse,
@@ -17,12 +17,14 @@ vi.mock('../../services/playerComparison', () => ({
 }))
 vi.mock('../../services/players', () => ({
   getPlayerDirectory: vi.fn(),
+  getPlayerDetail: vi.fn(),
 }))
 vi.mock('../../services/overview', () => ({
   getOverview: vi.fn(),
 }))
 
 const mockedGetPlayerDirectory = vi.mocked(getPlayerDirectory)
+const mockedGetPlayerDetail = vi.mocked(getPlayerDetail)
 const mockedGetPlayerComparison = vi.mocked(getPlayerComparison)
 const mockedGetOverview = vi.mocked(getOverview)
 
@@ -123,6 +125,7 @@ function directoryPage(
 
 beforeEach(() => {
   mockedGetPlayerDirectory.mockReset()
+  mockedGetPlayerDetail.mockReset()
   mockedGetPlayerComparison.mockReset()
   mockedGetOverview.mockReset()
 
@@ -721,5 +724,168 @@ describe('PlayerComparisonPage graph colours', () => {
       PLAYER_COMPARISON_PALETTE[3],
       PLAYER_COMPARISON_PALETTE[4],
     ])
+  })
+})
+
+describe('PlayerComparisonPage contextual player selection', () => {
+  const kohli = {
+    player_id: 'ba607b88',
+    source_names: ['V Kohli'],
+    country: 'India',
+  }
+
+  function primeContextMocks() {
+    mockedGetPlayerDetail.mockImplementation(async (playerId: string) => {
+      if (playerId === kohli.player_id) return kohli
+      throw new ApiError(404, 'Player not found')
+    })
+  }
+
+  it('preselects the contextual canonical player as Player A and keeps Player B selectable', async () => {
+    primeContextMocks()
+
+    render(<PlayerComparisonPage onNavigate={vi.fn()} initialPlayerId="ba607b88" />)
+
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Player A: V Kohli/i })).toBeInTheDocument(),
+    )
+    expect(mockedGetPlayerDetail).toHaveBeenCalledWith('ba607b88')
+    // Player B is primed to the existing default (first directory entry not equal to Player A).
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Player B: Player One/i })).toBeInTheDocument(),
+    )
+    await waitFor(() =>
+      expect(mockedGetPlayerComparison).toHaveBeenLastCalledWith({
+        playerIds: ['ba607b88', 'p1'],
+        format: 'all',
+      }),
+    )
+  })
+
+  it('never resolves the contextual player as Player B when it is the default first entry', async () => {
+    mockedGetPlayerDirectory.mockImplementation(async (query = {}) => {
+      if (!query.q && (query.limit ?? 20) <= 2) {
+        return {
+          // Directory's first entry is the profile player itself.
+          items: [
+            { player_id: 'ba607b88', source_names: ['V Kohli'] },
+            { player_id: 'p2', source_names: ['Player Two'] },
+          ],
+          total_items: directory.total_items,
+          limit: query.limit ?? 20,
+          offset: query.offset ?? 0,
+        }
+      }
+      return directory
+    })
+    primeContextMocks()
+
+    render(<PlayerComparisonPage onNavigate={vi.fn()} initialPlayerId="ba607b88" />)
+
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Player A: V Kohli/i })).toBeInTheDocument(),
+    )
+    expect(screen.getByRole('button', { name: /Player B: Player Two/i })).toBeInTheDocument()
+    expect(mockedGetPlayerComparison).toHaveBeenLastCalledWith({
+      playerIds: ['ba607b88', 'p2'],
+      format: 'all',
+    })
+  })
+
+  it('keeps manual selection working after a contextual preselect without overwriting it', async () => {
+    primeContextMocks()
+
+    const { rerender } = render(
+      <PlayerComparisonPage onNavigate={vi.fn()} initialPlayerId="ba607b88" />,
+    )
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Player A: V Kohli/i })).toBeInTheDocument(),
+    )
+
+    // User changes Player B manually.
+    fireEvent.click(screen.getByRole('button', { name: /Player B: Player One/i }))
+    const listbox = await screen.findByRole('listbox', { name: /Player B players/i })
+    await waitFor(() =>
+      expect(within(listbox).getByRole('option', { name: /Player Three/i })).toBeInTheDocument(),
+    )
+    fireEvent.click(within(listbox).getByRole('option', { name: /Player Three/i }))
+
+    await waitFor(() =>
+      expect(mockedGetPlayerComparison).toHaveBeenLastCalledWith({
+        playerIds: ['ba607b88', 'p3'],
+        format: 'all',
+      }),
+    )
+
+    // A parent re-render with the same contextual id must not reset the manual choice.
+    rerender(<PlayerComparisonPage onNavigate={vi.fn()} initialPlayerId="ba607b88" />)
+    expect(screen.getByRole('button', { name: /Player B: Player Three/i })).toBeInTheDocument()
+    expect(mockedGetPlayerDetail).toHaveBeenCalledTimes(1)
+  })
+
+  it('handles an invalid contextual player id safely and keeps manual selection available', async () => {
+    primeContextMocks()
+
+    render(<PlayerComparisonPage onNavigate={vi.fn()} initialPlayerId="unknown-player" />)
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent(/could not be found/i)
+    // Default comparison still loads with the standard first two players.
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Player A: Player One/i })).toBeInTheDocument(),
+    )
+    expect(screen.getByRole('button', { name: /Player B: Player Two/i })).toBeInTheDocument()
+  })
+
+  it('handles a lookup failure with retry and still allows manual selection', async () => {
+    mockedGetPlayerDetail
+      .mockRejectedValueOnce(new NetworkError(new Error('lookup failed')))
+      .mockResolvedValueOnce(kohli)
+
+    render(<PlayerComparisonPage onNavigate={vi.fn()} initialPlayerId="ba607b88" />)
+
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent(/could not load player/i)
+    // Manual defaults are still available even though the lookup failed.
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Player A: Player One/i })).toBeInTheDocument(),
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: /retry player lookup/i }))
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Player A: V Kohli/i })).toBeInTheDocument(),
+    )
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('ignores blank contextual ids and behaves like a direct visit', async () => {
+    render(<PlayerComparisonPage onNavigate={vi.fn()} initialPlayerId="   " />)
+
+    await waitFor(() => expect(screen.getAllByText('P1').length).toBeGreaterThan(0))
+    expect(mockedGetPlayerDetail).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: /Player A: Player One/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Player B: Player Two/i })).toBeInTheDocument()
+  })
+
+  it('supports a different contextual player id on a subsequent navigation', async () => {
+    mockedGetPlayerDetail.mockImplementation(async (playerId: string) => {
+      if (playerId === kohli.player_id) return kohli
+      if (playerId === 'a343262c') {
+        return { player_id: 'a343262c', source_names: ['JE Root'], country: 'England' }
+      }
+      throw new ApiError(404, 'Player not found')
+    })
+
+    const { rerender } = render(
+      <PlayerComparisonPage onNavigate={vi.fn()} initialPlayerId="ba607b88" />,
+    )
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Player A: V Kohli/i })).toBeInTheDocument(),
+    )
+
+    rerender(<PlayerComparisonPage onNavigate={vi.fn()} initialPlayerId="a343262c" />)
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Player A: JE Root/i })).toBeInTheDocument(),
+    )
   })
 })

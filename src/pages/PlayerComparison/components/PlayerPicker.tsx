@@ -1,13 +1,12 @@
 import { Check, ChevronDown, LoaderCircle, Search } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { getPlayerDirectory } from '../../../services/players'
-import { toDirectoryPlayer } from '../../PlayerExplorer/playerIdentity'
+import {
+  toComparisonPlayerOption,
+  type ComparisonPlayerOption,
+} from '../playerContext'
 
-export interface ComparisonPlayerOption {
-  player_id: string
-  displayName: string
-  source_names: string[]
-}
+export type { ComparisonPlayerOption }
 
 interface PlayerPickerProps {
   label: string
@@ -23,15 +22,6 @@ type SearchStatus = 'idle' | 'loading' | 'success' | 'error'
 const SEARCH_PAGE_SIZE = 20
 /** Debounce window (ms) so rapid typing does not fire a request per keystroke. */
 export const PICKER_SEARCH_DEBOUNCE_MS = 300
-
-function toOption(item: { player_id: string; source_names: string[] }): ComparisonPlayerOption {
-  const directoryPlayer = toDirectoryPlayer(item)
-  return {
-    player_id: directoryPlayer.player_id,
-    displayName: directoryPlayer.displayName,
-    source_names: directoryPlayer.source_names,
-  }
-}
 
 function PlayerPicker({
   label,
@@ -71,7 +61,7 @@ function PlayerPicker({
         offset,
       })
       if (sequence !== requestSequence.current) return
-      const mapped = response.items.map(toOption)
+      const mapped = response.items.map(toComparisonPlayerOption)
       setResults((current) => (offset === 0 ? mapped : [...current, ...mapped]))
       setTotalItems(response.total_items)
       setNextOffset(
