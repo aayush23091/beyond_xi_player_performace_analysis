@@ -1,7 +1,8 @@
-import { ChevronDown, UserRound } from 'lucide-react'
+import { ChevronDown, Menu, UserRound } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import FormatSelector, { type CricketFormat } from './FormatSelector'
 import SearchBar from './SearchBar'
+import { useSidebarContext } from './sidebarState'
 
 interface HeaderProps {
   pageTitle: string
@@ -13,6 +14,7 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
   const [searchValue, setSearchValue] = useState('')
   const [profileOpen, setProfileOpen] = useState(false)
   const profileRef = useRef<HTMLDivElement>(null)
+  const { mobileOpen, setMobileOpen } = useSidebarContext()
   const isOverview = pageTitle === 'Overview'
   const isPlayerExplorer = pageTitle === 'Player Explorer'
   const isPlayerProfile = pageTitle === 'Player Profile'
@@ -46,34 +48,46 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
 
   return (
     <header className="relative z-10 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-border-subtle bg-white px-6 py-3 max-sm:px-4">
-      <div className="min-w-32">
-        <p className="text-micro tracking-wide text-muted">
-          {isPlayerPrediction ? (
-            <>
-              Overview <span className="px-1 text-stone">›</span> Performance Prediction
-            </>
-          ) : isPlayerProfile ? (
-            <>
-              Overview <span className="px-1 text-stone">›</span> Player Explorer
-              <span className="px-1 text-stone">›</span> Player Profile
-            </>
-          ) : isPlayerComparison ? (
-            <>
-              Overview <span className="px-1 text-stone">›</span> Player Comparison
-            </>
-          ) : isHistoricalAnalytics ? (
-            <>
-              Overview <span className="px-1 text-stone">›</span> Historical Analytics
-            </>
-          ) : (
-            <>
-              BEYOND XI <span className="px-1 text-stone">›</span> {pageTitle}
-            </>
-          )}
-        </p>
-        <h1 className="mt-0.5 font-heading text-title font-semibold leading-tight text-ink">
-          {pageTitle}
-        </h1>
+      <div className="flex min-w-32 items-start gap-3">
+        <button
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded={mobileOpen}
+          aria-controls="app-sidebar-mobile"
+          onClick={() => setMobileOpen(true)}
+          className="control flex size-9 shrink-0 items-center justify-center text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage md:hidden"
+        >
+          <Menu aria-hidden="true" size={18} strokeWidth={1.8} />
+        </button>
+        <div className="min-w-0">
+          <p className="text-micro tracking-wide text-muted">
+            {isPlayerPrediction ? (
+              <>
+                Overview <span className="px-1 text-stone">›</span> Performance Prediction
+              </>
+            ) : isPlayerProfile ? (
+              <>
+                Overview <span className="px-1 text-stone">›</span> Player Explorer
+                <span className="px-1 text-stone">›</span> Player Profile
+              </>
+            ) : isPlayerComparison ? (
+              <>
+                Overview <span className="px-1 text-stone">›</span> Player Comparison
+              </>
+            ) : isHistoricalAnalytics ? (
+              <>
+                Overview <span className="px-1 text-stone">›</span> Historical Analytics
+              </>
+            ) : (
+              <>
+                BEYOND XI <span className="px-1 text-stone">›</span> {pageTitle}
+              </>
+            )}
+          </p>
+          <h1 className="mt-0.5 font-heading text-title font-semibold leading-tight text-ink">
+            {pageTitle}
+          </h1>
+        </div>
       </div>
 
       <div className="flex flex-1 flex-wrap items-center justify-end gap-3">

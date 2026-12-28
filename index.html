@@ -9,6 +9,20 @@
       content="Beyond XI — understand international cricket performance beyond the numbers."
     />
     <title>Beyond XI | Cricket Intelligence</title>
+    <script>
+      // Pre-paint sidebar state: prevents an expanded -> collapsed flash on
+      // refresh when the user has chosen the compact sidebar. Mirrors
+      // src/components/layout/sidebarState.ts (key + value format).
+      (function () {
+        try {
+          if (window.localStorage.getItem('beyond-xi:sidebar-collapsed') === 'true') {
+            document.documentElement.classList.add('sidebar-collapsed')
+          }
+        } catch (e) {
+          /* storage unavailable: keep the expanded default */
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
