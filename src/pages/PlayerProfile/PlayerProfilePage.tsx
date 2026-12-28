@@ -1072,11 +1072,11 @@ function PlayerProfilePage({ playerId, onNavigate }: PlayerProfilePageProps) {
               Continue analysis
             </h2>
             <p className="mt-2 inline-flex rounded border border-white/15 bg-white/5 px-2 py-1 text-micro text-white/75">
-              ML Pipeline: Development — Model training pending
+              ML Pipeline: Live — models served by backend
             </p>
             <p className="mt-2 max-w-xl text-caption leading-relaxed text-white/70">
               Historical records are separate from predictive outputs. Compare peers
-              or preview planned ML projections.
+              or generate a real model-backed performance prediction.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

@@ -27,7 +27,8 @@ describe('Header', () => {
       <Header pageTitle="Performance Prediction" format="All Formats" onFormatChange={() => undefined} />,
     )
 
-    expect(screen.getByText(/Development — Model training pending/i)).toBeInTheDocument()
+    expect(screen.queryByText(/Model training pending/i)).not.toBeInTheDocument()
+    expect(screen.getByText('API-backed dataset')).toBeInTheDocument()
 
     rerender(<Header pageTitle="About the Project" format="All Formats" onFormatChange={() => undefined} />)
     expect(screen.getByText(/Methodology & Scope/i)).toBeInTheDocument()

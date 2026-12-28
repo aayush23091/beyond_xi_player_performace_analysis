@@ -1,0 +1,25 @@
+INFO:     Started server process [14348]
+INFO:     Waiting for application startup.
+2026-12-28 14:32:50,979 INFO app.main Prediction TTL index ensured
+2026-12-28 14:32:50,980 INFO app.data.model_loader Loading model registry from C:\Users\Aayush\Desktop\beyond_xi\data\processed\model_experiments\explainability\model_registry.json
+2026-12-28 14:32:51,016 INFO app.data.model_loader Format test: checksums verified (model=309d76163fabca44..., preproc=437bd37ebfcd7c1a...)
+2026-12-28 14:32:51,055 INFO app.data.model_loader Format odi: checksums verified (model=c28381931fb2b26e..., preproc=efc6c3d23b450054...)
+2026-12-28 14:32:51,078 INFO app.data.model_loader Format t20i: checksums verified (model=6ff3e5c13c53f390..., preproc=1495df70fefa2ae5...)
+2026-12-28 14:32:52,776 INFO app.data.model_loader Format test: loaded model (XGBRegressor) and preprocessor (ColumnTransformer)
+2026-12-28 14:32:52,797 INFO app.data.model_loader Format odi: loaded model (RandomForestRegressor) and preprocessor (ColumnTransformer)
+2026-12-28 14:32:52,803 INFO app.data.model_loader Format t20i: loaded model (XGBRegressor) and preprocessor (ColumnTransformer)
+2026-12-28 14:32:52,803 INFO app.data.model_loader Model registry loaded successfully for formats: ['test', 'odi', 't20i']
+2026-12-28 14:32:52,803 INFO app.services.model_registry Model registry service initialized with formats: ['test', 'odi', 't20i']
+2026-12-28 14:32:52,803 INFO app.main Model registry initialized successfully
+2026-12-28 14:32:52,804 INFO app.data.parquet_catalog Loading Parquet dataset snapshot from C:\Users\Aayush\Desktop\beyond_xi\data\processed\cricsheet
+2026-12-28 14:32:53,201 INFO app.data.parquet_catalog Loaded dataset matches: 7193 rows, 1798595 bytes
+2026-12-28 14:32:53,242 INFO app.data.parquet_catalog Loaded dataset innings: 15894 rows, 225264 bytes
+2026-12-28 14:32:54,728 INFO app.data.parquet_catalog Loaded dataset deliveries: 3960334 rows, 31246743 bytes
+2026-12-28 14:32:54,817 INFO app.data.parquet_catalog Loaded dataset wickets: 114434 rows, 2269635 bytes
+2026-12-28 14:32:55,014 INFO app.data.parquet_catalog Parquet dataset snapshot loaded (snapshot_id=84d0b59b396532bd7bc714987199b0cc2b4922153251aef65ad3f6897aec4383, datasets=matches, innings, deliveries, wickets)
+2026-12-28 14:32:55,025 INFO app.main Parquet catalog initialized successfully
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+2026-12-28 14:33:51,935 INFO app.services.explanation Created SHAP TreeExplainer for format odi (generation 0)
+2026-12-28 14:34:03,943 INFO app.services.explanation Created SHAP TreeExplainer for format test (generation 0)
+2026-12-28 14:34:12,451 INFO app.services.explanation Created SHAP TreeExplainer for format t20i (generation 0)

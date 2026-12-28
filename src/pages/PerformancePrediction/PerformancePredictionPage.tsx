@@ -1,24 +1,21 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { useCallback, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, Beaker, Check, ChevronDown, LoaderCircle, Play } from 'lucide-react'
 import { ApiError, NetworkError, TimeoutError } from '../../lib/apiClient'
-import { getPlayerDirectory } from '../../services/players'
+import PlayerPicker from '../PlayerComparison/components/PlayerPicker'
+import type { ComparisonPlayerOption } from '../PlayerComparison/components/PlayerPicker'
 import {
-  formatDirectoryPlayer,
   formatPredictionFormat,
   predictionFormats,
-  type DirectoryPlayer,
   type PredictionFormat,
   type PredictionRequest,
   type PredictionResponse,
 } from './predictionTypes'
 import { requestPrediction } from './predictionService'
 import { buildPredictionRequest } from './predictionRequest'
+import { buildShapFeatureImpacts } from './shapExplanation'
+import ShapFeatureChart from './ShapFeatureChart'
 
 type LoadStatus = 'idle' | 'loading' | 'success' | 'error'
-
-function formatPlayerName(player: DirectoryPlayer): string {
-  return formatDirectoryPlayer(player)
-}
 
 function isValidIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -60,58 +57,17 @@ function formatErrorMessage(error: unknown): string {
 }
 
 function PerformancePredictionPage() {
-  const [directoryStatus, setDirectoryStatus] = useState<LoadStatus>('loading')
-  const [directoryError, setDirectoryError] = useState<unknown>(null)
-  const [players, setPlayers] = useState<DirectoryPlayer[]>([])
-  const [playerId, setPlayerId] = useState('')
+  const [selectedPlayer, setSelectedPlayer] = useState<ComparisonPlayerOption | null>(null)
   const [format, setFormat] = useState<PredictionFormat>('test')
   const [matchStartDate, setMatchStartDate] = useState('')
-  const [inningsNumber, setInningsNumber] = useState(1)
-  const [opposition, setOpposition] = useState<string | null>(null)
-  const [venue, setVenue] = useState<{ id: string | null; name: string | null }>({
-    id: null,
-    name: null,
-  })
   const [status, setStatus] = useState<LoadStatus>('idle')
   const [prediction, setPrediction] = useState<PredictionResponse | null>(null)
   const [errorMessage, setErrorMessage] = useState('')
   const [submitErrors, setSubmitErrors] = useState<string[]>([])
   const lastRequest = useRef<PredictionRequest | null>(null)
 
-  useEffect(() => {
-    let cancelled = false
-
-    getPlayerDirectory()
-      .then((response) => {
-        if (cancelled) return
-        setPlayers(response.items.map((item) => ({
-          id: item.player_id,
-          displayName: item.source_names.length > 0
-            ? [...item.source_names].sort().join(' / ')
-            : item.player_id,
-          player_id: item.player_id,
-          source_names: item.source_names,
-        })))
-        setDirectoryStatus('success')
-      })
-      .catch((error: unknown) => {
-        if (cancelled) return
-        setDirectoryError(error)
-        setDirectoryStatus('error')
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
-  const directoryLoading = directoryStatus === 'loading'
-  const directoryFailed = directoryStatus === 'error'
-  const canSubmit = !directoryLoading && !directoryFailed && players.length > 0 && status !== 'loading'
-
-  function clearVenue() {
-    setVenue({ id: null, name: null })
-  }
+  const playerId = selectedPlayer?.player_id ?? ''
+  const canSubmit = selectedPlayer !== null && status !== 'loading'
 
   const handleSubmit = useCallback(
     async (event: FormEvent<HTMLFormElement>) => {
@@ -122,12 +78,9 @@ function PerformancePredictionPage() {
       setStatus('loading')
 
       const errors: string[] = []
-      if (!playerId) errors.push('Select a player.')
+      if (!selectedPlayer) errors.push('Select a player.')
       if (!isValidIsoDate(matchStartDate)) {
         errors.push('Enter a valid match start date (YYYY-MM-DD).')
-      }
-      if (!Number.isInteger(inningsNumber) || inningsNumber < 1) {
-        errors.push('Innings number must be at least 1.')
       }
 
       if (errors.length > 0) {
@@ -136,16 +89,21 @@ function PerformancePredictionPage() {
         return
       }
 
+      if (!selectedPlayer) return
+
       let request: PredictionRequest
       try {
+        // The backend contract still requires all 7 fields. Innings number,
+        // opposition and venue were removed from the form as they barely move
+        // the prediction, so they are submitted with neutral defaults.
         request = buildPredictionRequest({
-          player_id: playerId,
+          player_id: selectedPlayer.player_id,
           format,
           match_start_date: matchStartDate,
-          innings_number: inningsNumber,
-          opposition_team_id: opposition,
-          venue_id: venue.id,
-          venue_name: venue.name,
+          innings_number: 1,
+          opposition_team_id: null,
+          venue_id: null,
+          venue_name: null,
         })
       } catch (error) {
         setSubmitErrors([
@@ -166,7 +124,7 @@ function PerformancePredictionPage() {
         setErrorMessage(formatErrorMessage(error))
       }
     },
-    [playerId, format, matchStartDate, inningsNumber, opposition, venue],
+    [selectedPlayer, format, matchStartDate],
   )
 
   function retry() {
@@ -192,67 +150,42 @@ function PerformancePredictionPage() {
       return null
     }
     const { explanation } = prediction
+    const impacts = buildShapFeatureImpacts(explanation.contributions)
     return (
-      <section aria-label="Model explanation (SHAP)" className="surface-card min-w-0 p-4">
-        <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-4 sm:px-5">
+      <section
+        aria-label="Model explanation (SHAP)"
+        className="surface-card min-w-0 rounded-panel p-4 sm:p-5"
+      >
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="font-heading text-body font-semibold text-ink">Model explanation</h3>
-            <p className="text-micro text-muted">
-              SHAP contributions in predicted-run units
+            <p className="mt-1 text-micro text-muted">
+              SHAP contributions in predicted-run units · {explanation.method}
             </p>
           </div>
+          <div className="flex items-stretch gap-2 text-micro">
+            <div className="rounded-control bg-sand px-3 py-2 text-center">
+              <p className="uppercase tracking-wide text-muted">Expected value</p>
+              <p className="mt-0.5 text-caption font-bold tabular-nums text-ink">
+                {explanation.expected_value.toFixed(2)} runs
+              </p>
+            </div>
+            <div className="rounded-control bg-forest px-3 py-2 text-center">
+              <p className="uppercase tracking-wide text-white/60">Predicted</p>
+              <p className="mt-0.5 text-caption font-bold tabular-nums text-white">
+                {prediction.predicted_runs.toFixed(2)} runs
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="px-4 pb-4 sm:px-5">
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-micro">
-            <dt className="font-semibold text-ink">Expected value</dt>
-            <dd className="text-right text-caption font-bold text-ink">
-              {explanation.expected_value.toFixed(2)} runs
-            </dd>
-            <dt className="font-semibold text-ink">Predicted runs</dt>
-            <dd className="text-right text-caption font-bold text-ink">
-              {prediction.predicted_runs.toFixed(2)} runs
-            </dd>
-            <dt className="font-semibold text-ink">Method</dt>
-            <dd className="text-right text-caption text-muted">{explanation.method}</dd>
-            <dt className="font-semibold text-ink">Additivity residual</dt>
-            <dd className="text-right text-caption text-muted">
-              {explanation.additivity_residual.toExponential(2)}
-            </dd>
-          </dl>
-        </div>
-        <div className="border-t border-border-subtle">
-          <table className="w-full text-left text-micro">
-            <thead className="border-b border-border-subtle bg-subtle">
-              <tr>
-                <th scope="col" className="px-4 py-3 text-left font-semibold text-ink">Feature</th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold text-ink">Feature value</th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold text-ink">SHAP value</th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold text-ink">Direction</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border-subtle">
-              {explanation.contributions.map((contribution, index) => {
-                const sign = contribution.shap_value > 0 ? 'positive' : contribution.shap_value < 0 ? 'negative' : 'neutral'
-                return (
-                  <tr key={`${contribution.feature}-${index}`} className="last:border-0">
-                    <td className="px-4 py-3 text-caption font-medium text-ink">{contribution.feature}</td>
-                    <td className="px-4 py-3 text-right text-caption text-muted">{contribution.feature_value.toFixed(2)}</td>
-                    <td className={`px-4 py-3 text-right text-caption font-medium ${sign === 'positive' ? 'text-emerald-700' : sign === 'negative' ? 'text-red-700' : 'text-muted'}`}>
-                      {contribution.shap_value >= 0 ? '+' : ''}{contribution.shap_value.toFixed(2)}
-                    </td>
-                    <td className="px-4 py-3 text-right text-micro text-muted">
-                      {sign === 'positive' ? 'Increases prediction' : sign === 'negative' ? 'Decreases prediction' : 'No effect'}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-3 border-t border-border-subtle pt-3 px-4 pb-4 sm:px-5 text-caption leading-relaxed text-muted">
+        <ShapFeatureChart
+          impacts={impacts}
+          label="Grouped SHAP feature impact chart"
+        />
+        <p className="mt-4 border-t border-border-subtle pt-3 text-caption leading-relaxed text-muted">
           SHAP values describe how each feature moves the model&rsquo;s prediction, measured in
           predicted-run units. They are not causal effects, percentages, or guaranteed outcomes.
-          Positive values increase the predicted runs; negative values decrease them.
+          Additivity residual: {explanation.additivity_residual.toExponential(2)}.
         </p>
       </section>
     )
@@ -282,15 +215,6 @@ function PerformancePredictionPage() {
         </div>
       </section>
 
-      {directoryStatus === 'loading' && (
-        <p role="status" className="text-caption text-muted">Loading player directory&hellip;</p>
-      )}
-      {directoryFailed && (
-        <p className="rounded-control border border-red-200 bg-red-50 px-3 py-2 text-caption text-red-800">
-          The player directory could not be loaded. {directoryError instanceof Error ? directoryError.message : String(directoryError)}
-        </p>
-      )}
-
       <form
         onSubmit={handleSubmit}
         className="surface-card grid grid-cols-4 gap-x-4 gap-y-4 p-4 max-[680px]:grid-cols-2 max-[420px]:grid-cols-1"
@@ -304,28 +228,14 @@ function PerformancePredictionPage() {
             </ul>
           </div>
         )}
-        <label className="min-w-0">
-          <span className="mb-1 block text-[0.625rem] font-semibold uppercase tracking-wide text-olive-slate">
-            Player
-          </span>
-          <span className="relative block">
-            <select
-              required
-              disabled={directoryLoading || directoryFailed || players.length === 0}
-              value={playerId}
-              onChange={(event) => setPlayerId(event.target.value)}
-              className="control h-9 w-full appearance-none truncate px-2.5 pr-8 text-caption text-ink"
-            >
-              <option value="">Select player</option>
-              {players.map((player) => (
-                <option key={player.id} value={player.id}>
-                  {formatPlayerName(player)}
-                </option>
-              ))}
-            </select>
-            <ChevronDown aria-hidden="true" size={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted" />
-          </span>
-        </label>
+        <div className="min-w-0">
+          <PlayerPicker
+            label="Player"
+            player={selectedPlayer}
+            excludedPlayerIds={[]}
+            onSelect={setSelectedPlayer}
+          />
+        </div>
         <label className="min-w-0">
           <span className="mb-1 block text-[0.625rem] font-semibold uppercase tracking-wide text-olive-slate">
             Format
@@ -364,70 +274,10 @@ function PerformancePredictionPage() {
             earlier dates with a 422 error.
           </p>
         </label>
-        <label className="min-w-0">
-          <span className="mb-1 block text-[0.625rem] font-semibold uppercase tracking-wide text-olive-slate">
-            Innings number
-          </span>
-          <span className="relative block">
-            <input
-              type="number"
-              min="1"
-              required
-              value={inningsNumber}
-              onChange={(event) => setInningsNumber(Math.max(0, Number(event.target.value) || 0))}
-              className="control h-9 w-full px-2.5 text-caption text-ink"
-            />
-          </span>
-        </label>
-        <label className="col-span-full min-w-0">
-          <span className="mb-1 block text-[0.625rem] font-semibold uppercase tracking-wide text-olive-slate">
-            Opposition (optional)
-          </span>
-          <input
-            type="text"
-            value={opposition ?? ''}
-            onChange={(event) => setOpposition(event.target.value)}
-            className="control h-9 w-full px-2.5 text-caption text-ink"
-            placeholder="Source team name, e.g. Australia"
-          />
-          <p className="mt-1 text-[0.5625rem] text-muted">
-            Optional. Leave blank to omit opposition. Must match the source team naming
-            convention if provided.
-          </p>
-        </label>
-        <label className="col-span-full min-w-0">
-          <span className="mb-1 block text-[0.625rem] font-semibold uppercase tracking-wide text-olive-slate">
-            Venue (optional)
-          </span>
-          <span className="flex items-center gap-2">
-            <select
-              value={venue.id ?? ''}
-              onChange={() => {
-                clearVenue()
-              }}
-              className="control h-9 w-full px-2.5 text-caption text-ink"
-            >
-              <option value="">Not specified</option>
-            </select>
-            <button
-              type="button"
-              onClick={clearVenue}
-              className="shrink-0 rounded-control border border-border-subtle px-2.5 text-caption font-medium text-ink transition-colors hover:bg-subtle"
-            >
-              Clear venue
-            </button>
-          </span>
-          <p className="mt-1 text-[0.5625rem] text-muted">
-            No verified venue data is available. Venue is submitted as null for both
-            venue_id and venue_name.
-          </p>
-        </label>
         <div className="col-span-full flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-2.5">
           <p className="min-w-0 flex-1 text-caption text-muted">
-            Scenario: {formatPlayerName(players.find((item) => item.id === playerId) ?? { id: playerId, displayName: playerId, player_id: playerId, source_names: [] })} ·
-            {formatPredictionFormat(format)} ·
-            {opposition?.trim() ? opposition.trim() : 'opposition not specified'} ·
-            {venue.id === null || venue.name === null ? 'venue not specified' : `${venue.name} (${venue.id})`}
+            Scenario: {selectedPlayer ? selectedPlayer.displayName : 'no player selected'} ·
+            {formatPredictionFormat(format)} · {matchStartDate || 'date not set'}
           </p>
           <button
             type="submit"
@@ -506,57 +356,56 @@ function PerformancePredictionPage() {
             </article>
           </section>
 
-          <section className="grid grid-cols-[1.4fr_1fr] gap-4 max-md:grid-cols-1">
-            <article className="surface-card min-w-0 p-4">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h3 className="font-heading text-body font-semibold text-ink">Prediction detail</h3>
-                  <p className="text-micro text-muted">Model provenance and feature provenance</p>
-                </div>
+          <section className="grid grid-cols-1 gap-4">
+          <div className="surface-card min-w-0 rounded-panel p-5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 className="font-heading text-body font-semibold text-ink">Prediction detail</h3>
+                <p className="mt-1 text-micro text-muted">Model provenance and feature provenance</p>
               </div>
-              <dl className="mt-4 space-y-3 text-micro">
-                <div className="border-b border-border-subtle pb-2">
-                  <dt className="text-[0.5625rem] uppercase tracking-wide text-muted">Prediction ID</dt>
-                  <dd className="mt-0.5 text-caption font-semibold text-ink truncate">{prediction.prediction_id}</dd>
-                </div>
-                <div className="border-b border-border-subtle pb-2">
-                  <dt className="text-[0.5625rem] uppercase tracking-wide text-muted">Player</dt>
-                  <dd className="mt-0.5 text-caption font-semibold text-ink">{prediction.player_id}</dd>
-                </div>
-                <div className="border-b border-border-subtle pb-2">
-                  <dt className="text-[0.5625rem] uppercase tracking-wide text-muted">Format</dt>
-                  <dd className="mt-0.5 text-caption font-semibold text-ink">{formatPredictionFormat(prediction.format)}</dd>
-                </div>
-                <div className="border-b border-border-subtle pb-2">
-                  <dt className="text-[0.5625rem] uppercase tracking-wide text-muted">Model type</dt>
-                  <dd className="mt-0.5 text-caption font-semibold text-ink">{prediction.model.model_type}</dd>
-                </div>
-                <div className="border-b border-border-subtle pb-2">
-                  <dt className="text-[0.5625rem] uppercase tracking-wide text-muted">Model version</dt>
-                  <dd className="mt-0.5 text-caption font-semibold text-ink">{prediction.model.model_version}</dd>
-                </div>
-                <div className="border-b border-border-subtle pb-2">
-                  <dt className="text-[0.5625rem] uppercase tracking-wide text-muted">Artifact SHA-256</dt>
-                  <dd className="mt-0.5 text-caption font-semibold text-ink truncate">{prediction.model.artifact_sha256}</dd>
-                </div>
-                <div className="border-b border-border-subtle pb-2">
-                  <dt className="text-[0.5625rem] uppercase tracking-wide text-muted">Feature schema version</dt>
-                  <dd className="mt-0.5 text-caption font-semibold text-ink">{prediction.model.feature_schema_version}</dd>
-                </div>
-                <div className="border-b border-border-subtle pb-2">
-                  <dt className="text-[0.5625rem] uppercase tracking-wide text-muted">Source revision</dt>
-                  <dd className="mt-0.5 text-caption font-semibold text-ink">{prediction.feature_provenance.source_revision}</dd>
-                </div>
-                <div className="border-b border-border-subtle pb-2">
-                  <dt className="text-[0.5625rem] uppercase tracking-wide text-muted">History cutoff (exclusive)</dt>
-                  <dd className="mt-0.5 text-caption font-semibold text-ink">{prediction.feature_provenance.history_cutoff_exclusive}</dd>
-                </div>
-                <div>
-                  <dt className="text-[0.5625rem] uppercase tracking-wide text-muted">Prior format innings</dt>
-                  <dd className="mt-0.5 text-caption font-semibold text-ink">{prediction.feature_provenance.prior_format_innings}</dd>
-                </div>
-              </dl>
-            </article>
+              <span className="rounded-full bg-sand px-2 py-1 text-[9px] uppercase tracking-wide text-muted">
+                {prediction.model.model_version}
+              </span>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-control border border-border-subtle bg-subtle px-3 py-2.5">
+                <p className="text-[0.5625rem] uppercase tracking-wide text-muted">Player</p>
+                <p className="mt-1 truncate text-caption font-semibold text-ink">{prediction.player_id}</p>
+              </div>
+              <div className="rounded-control border border-border-subtle bg-subtle px-3 py-2.5">
+                <p className="text-[0.5625rem] uppercase tracking-wide text-muted">Format</p>
+                <p className="mt-1 text-caption font-semibold text-ink">{formatPredictionFormat(prediction.format)}</p>
+              </div>
+              <div className="rounded-control border border-border-subtle bg-subtle px-3 py-2.5">
+                <p className="text-[0.5625rem] uppercase tracking-wide text-muted">Model</p>
+                <p className="mt-1 truncate text-caption font-semibold text-ink">{prediction.model.model_type.split('.').pop()}</p>
+              </div>
+              <div className="rounded-control border border-border-subtle bg-subtle px-3 py-2.5">
+                <p className="text-[0.5625rem] uppercase tracking-wide text-muted">History cutoff</p>
+                <p className="mt-1 text-caption font-semibold text-ink">{prediction.feature_provenance.history_cutoff_exclusive}</p>
+              </div>
+              <div className="rounded-control border border-border-subtle bg-subtle px-3 py-2.5">
+                <p className="text-[0.5625rem] uppercase tracking-wide text-muted">Prior format innings</p>
+                <p className="mt-1 font-heading text-caption font-bold text-ink">{prediction.feature_provenance.prior_format_innings}</p>
+              </div>
+              <div className="rounded-control border border-border-subtle bg-subtle px-3 py-2.5">
+                <p className="text-[0.5625rem] uppercase tracking-wide text-muted">Source revision</p>
+                <p className="mt-1 font-heading text-caption font-bold text-ink">{prediction.feature_provenance.source_revision}</p>
+              </div>
+              <div className="rounded-control border border-border-subtle bg-subtle px-3 py-2.5">
+                <p className="text-[0.5625rem] uppercase tracking-wide text-muted">Feature schema</p>
+                <p className="mt-1 truncate text-caption font-semibold text-ink">{prediction.model.feature_schema_version}</p>
+              </div>
+              <div className="rounded-control border border-border-subtle bg-subtle px-3 py-2.5">
+                <p className="text-[0.5625rem] uppercase tracking-wide text-muted">Prediction ID</p>
+                <p className="mt-1 truncate text-caption font-mono text-ink">{prediction.prediction_id}</p>
+              </div>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border-subtle pt-3 text-micro text-muted">
+              <span>Artifact SHA-256: <span className="font-mono text-ink">{prediction.model.artifact_sha256}</span></span>
+              <span>Generated {new Date(prediction.generated_at).toLocaleString()}</span>
+            </div>
+          </div>
 
             {shapRows()}
           </section>

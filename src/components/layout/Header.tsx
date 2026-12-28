@@ -97,9 +97,7 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
           </span>
         ) : isSamplePage ? (
           <span className="rounded-control bg-sand px-2 py-1 text-micro text-muted">
-            {isPlayerPrediction
-              ? 'Development — Model training pending'
-              : 'API-backed dataset'}
+            API-backed dataset
           </span>
         ) : isOverview ? null : (
           <>

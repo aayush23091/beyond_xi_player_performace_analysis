@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 vi.mock('../../services/players', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../services/players')>()
@@ -70,14 +70,40 @@ function renderPage() {
 
 async function loadDirectory() {
   mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
+}
+
+async function openPlayerPicker() {
+  const trigger = screen.getByRole('button', { name: /player:\s*select player/i })
+  fireEvent.click(trigger)
   await waitFor(() =>
-    expect(screen.getByRole('option', { name: 'V Kohli' })).toBeInTheDocument(),
+    expect(screen.getByRole('option', { name: /V Kohli/i })).toBeInTheDocument(),
   )
 }
 
-function selectPlayer(value: string) {
-  const select = screen.getByRole('combobox', { name: /player/i })
-  fireEvent.change(select, { target: { value } })
+async function selectPlayer(name: string) {
+  if (!screen.queryByRole('listbox', { name: /player players/i })) {
+    await openPlayerPicker()
+  }
+  fireEvent.click(screen.getByRole('option', { name: new RegExp(name, 'i') }))
+}
+
+async function searchAndSelectPlayer(query: string, name: string) {
+  if (!screen.queryByRole('listbox', { name: /player players/i })) {
+    fireEvent.click(screen.getByRole('button', { name: /player:\s*select player/i }))
+  }
+  const searchInput = screen.getByLabelText(/search player players/i)
+  fireEvent.change(searchInput, { target: { value: query } })
+  await waitFor(
+    () =>
+      expect(mockedGetPlayerDirectory).toHaveBeenCalledWith(
+        expect.objectContaining({ q: query }),
+      ),
+    { timeout: 2000 },
+  )
+  await waitFor(() =>
+    expect(screen.getByRole('option', { name: new RegExp(name, 'i') })).toBeInTheDocument(),
+  )
+  fireEvent.click(screen.getByRole('option', { name: new RegExp(name, 'i') }))
 }
 
 function selectFormat(value: string) {
@@ -88,25 +114,6 @@ function selectFormat(value: string) {
 function setDate(value: string) {
   const input = screen.getByLabelText(/match start date/i)
   fireEvent.change(input, { target: { value } })
-}
-
-function setInnings(value: string) {
-  const input = screen.getByLabelText(/innings number/i)
-  fireEvent.change(input, { target: { value } })
-}
-
-function setOpposition(value: string) {
-  const input = screen.getByLabelText(/opposition/i)
-  fireEvent.change(input, { target: { value } })
-}
-
-function setVenue(value: string) {
-  const select = screen.getByLabelText(/venue/i)
-  fireEvent.change(select, { target: { value } })
-}
-
-function clearVenue() {
-  fireEvent.click(screen.getByRole('button', { name: /clear venue/i }))
 }
 
 function submit() {
@@ -126,36 +133,60 @@ afterEach(() => {
 })
 
 describe('PerformancePredictionPage', () => {
-  it('loads the real player directory and offers canonical player ids', async () => {
+  it('loads the player directory on picker open and offers canonical player ids', async () => {
     mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
     renderPage()
 
-    await loadDirectory()
-    expect(screen.getByRole('option', { name: 'J Root' })).toBeInTheDocument()
+    await openPlayerPicker()
+    expect(screen.getByRole('option', { name: /J Root/i })).toBeInTheDocument()
+    expect(mockedGetPlayerDirectory).toHaveBeenCalledWith(
+      expect.objectContaining({ limit: expect.any(Number), offset: 0 }),
+    )
   })
 
-  it('shows a loading state while the directory loads', async () => {
-    let resolveDirectory: (value: PlayerDirectoryResponse) => void
+  it('searches the full directory server-side rather than a fixed list', async () => {
+    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
+    renderPage()
+
+    await searchAndSelectPlayer('Kohli', 'V Kohli')
+    expect(mockedGetPlayerDirectory).toHaveBeenCalledWith(
+      expect.objectContaining({ q: 'Kohli' }),
+    )
+    expect(
+      screen.getByRole('button', { name: /player:\s*V Kohli/i }),
+    ).toBeInTheDocument()
+  })
+
+  it('shows a searching state while a query is in flight', async () => {
+    let resolveSearch: (value: PlayerDirectoryResponse) => void
     mockedGetPlayerDirectory.mockReturnValue(
       new Promise((resolve) => {
-        resolveDirectory = resolve
+        resolveSearch = resolve
       }),
     )
     renderPage()
-    expect(screen.getByText(/loading player directory/i)).toBeInTheDocument()
-    resolveDirectory!(directoryResponse)
+
+    fireEvent.click(screen.getByRole('button', { name: /player:\s*select player/i }))
+    await waitFor(
+      () => expect(screen.getByText(/searching players/i)).toBeInTheDocument(),
+      { timeout: 2000 },
+    )
+    resolveSearch!(directoryResponse)
     await waitFor(() =>
-      expect(screen.getByRole('option', { name: 'V Kohli' })).toBeInTheDocument(),
+      expect(screen.getByRole('option', { name: /V Kohli/i })).toBeInTheDocument(),
     )
   })
 
-  it('disables submit when the directory fails to load', async () => {
-    mockedGetPlayerDirectory.mockRejectedValue(new Error('down'))
+  it('keeps submit disabled until a player is actually selected', async () => {
+    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
     renderPage()
-    await waitFor(() =>
-      expect(screen.getByText(/the player directory could not be loaded/i)).toBeInTheDocument(),
-    )
+
+    await openPlayerPicker()
+    // Opening the picker alone must not enable submission.
     expect(screen.getByRole('button', { name: /generate prediction/i })).toBeDisabled()
+    await selectPlayer('V Kohli')
+    setDate('2026-12-15')
+    expect(screen.getByRole('button', { name: /generate prediction/i })).not.toBeDisabled()
   })
 
   it('submits the exact backend request contract', async () => {
@@ -164,10 +195,9 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     submit()
 
     await waitFor(() =>
@@ -202,7 +232,7 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('test')
     setDate('2026-12-15')
     submit()
@@ -214,12 +244,12 @@ describe('PerformancePredictionPage', () => {
     )
   })
 
-  it('requires date and innings fields before calling the API', async () => {
+  it('requires a valid date before calling the API', async () => {
     mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     submit()
 
@@ -227,147 +257,39 @@ describe('PerformancePredictionPage', () => {
       expect(screen.getByText(/enter a valid match start date/i)).toBeInTheDocument(),
     )
     expect(mockedRequestPrediction).not.toHaveBeenCalled()
-
-    setDate('2026-12-15')
-    setInnings('0')
-    submit()
-
-    await waitFor(() =>
-      expect(screen.getByText(/innings number must be at least 1/i)).toBeInTheDocument(),
-    )
-    expect(mockedRequestPrediction).not.toHaveBeenCalled()
   })
 
-  it('sends a null venue pair when both venue fields are blank', async () => {
+  it('does not render the removed innings, opposition or venue inputs', async () => {
+    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
+    renderPage()
+
+    await loadDirectory()
+
+    expect(screen.queryByLabelText(/innings number/i)).toBeNull()
+    expect(screen.queryByLabelText(/opposition/i)).toBeNull()
+    expect(screen.queryByLabelText(/venue/i)).toBeNull()
+    expect(screen.queryByRole('button', { name: /clear venue/i })).toBeNull()
+  })
+
+  it('submits neutral defaults for the removed fields so the 7-field contract holds', async () => {
     mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
     mockedRequestPrediction.mockResolvedValue(predictionResponse)
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     submit()
 
     await waitFor(() =>
       expect(mockedRequestPrediction).toHaveBeenCalledWith(
-        expect.objectContaining({ venue_id: null, venue_name: null }),
-      ),
-    )
-  })
-
-  it('defaults venue submission to null for both fields', async () => {
-    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
-    mockedRequestPrediction.mockResolvedValue(predictionResponse)
-    renderPage()
-
-    await loadDirectory()
-    selectPlayer('kohli-1')
-    selectFormat('odi')
-    setDate('2026-12-15')
-    setInnings('1')
-    submit()
-
-    await waitFor(() =>
-      expect(mockedRequestPrediction).toHaveBeenCalledWith(
-        expect.objectContaining({ venue_id: null, venue_name: null }),
-      ),
-    )
-  })
-
-  it('clears venue selection to null for both fields', async () => {
-    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
-    mockedRequestPrediction.mockResolvedValue(predictionResponse)
-    renderPage()
-
-    await loadDirectory()
-    selectPlayer('kohli-1')
-    selectFormat('odi')
-    setDate('2026-12-15')
-    setInnings('1')
-    setVenue('')
-    clearVenue()
-    submit()
-
-    await waitFor(() =>
-      expect(mockedRequestPrediction).toHaveBeenCalledWith(
-        expect.objectContaining({ venue_id: null, venue_name: null }),
-      ),
-    )
-  })
-
-  it('does not expose arbitrary free-text venue inputs', async () => {
-    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
-    mockedRequestPrediction.mockResolvedValue(predictionResponse)
-    renderPage()
-
-    await loadDirectory()
-
-    expect(screen.queryByPlaceholderText(/canonical venue ID/i)).toBeNull()
-    expect(screen.queryByPlaceholderText(/canonical venue name/i)).toBeNull()
-
-    const venueSelect = screen.getByLabelText(/venue/i)
-    expect(within(venueSelect).getAllByRole('option')).toHaveLength(1)
-    expect(within(venueSelect).getByRole('option', { name: /not specified/i })).toBeInTheDocument()
-  })
-
-  it('does not submit an arbitrary venue value', async () => {
-    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
-    mockedRequestPrediction.mockResolvedValue(predictionResponse)
-    renderPage()
-
-    await loadDirectory()
-    selectPlayer('kohli-1')
-    selectFormat('odi')
-    setDate('2026-12-15')
-    setInnings('1')
-    setVenue('arbitrary-venue-id')
-    submit()
-
-    await waitFor(() =>
-      expect(mockedRequestPrediction).toHaveBeenCalledWith(
-        expect.objectContaining({ venue_id: null, venue_name: null }),
-      ),
-    )
-  })
-
-  it('trims opposition whitespace before submission', async () => {
-    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
-    mockedRequestPrediction.mockResolvedValue(predictionResponse)
-    renderPage()
-
-    await loadDirectory()
-    selectPlayer('kohli-1')
-    selectFormat('odi')
-    setDate('2026-12-15')
-    setInnings('1')
-    setOpposition('  India  ')
-    submit()
-
-    await waitFor(() =>
-      expect(mockedRequestPrediction).toHaveBeenCalledWith(
-        expect.objectContaining({ opposition_team_id: 'India' }),
-      ),
-    )
-  })
-
-  it('submits null for empty or whitespace-only opposition', async () => {
-    mockedGetPlayerDirectory.mockResolvedValue(directoryResponse)
-    mockedRequestPrediction.mockResolvedValue(predictionResponse)
-    renderPage()
-
-    await loadDirectory()
-    selectPlayer('kohli-1')
-    selectFormat('odi')
-    setDate('2026-12-15')
-    setInnings('1')
-    setOpposition('   ')
-    submit()
-
-    await waitFor(() =>
-      expect(mockedRequestPrediction).toHaveBeenCalledWith(
-        expect.objectContaining({ opposition_team_id: null }),
+        expect.objectContaining({
+          innings_number: 1,
+          opposition_team_id: null,
+          venue_id: null,
+          venue_name: null,
+        }),
       ),
     )
   })
@@ -378,10 +300,9 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     submit()
 
     await waitFor(() =>
@@ -411,18 +332,21 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     submit()
 
     await waitFor(() => expect(screen.getByText(/expected value/i)).toBeInTheDocument())
     expect(screen.getByText(/27\.10 runs/)).toBeInTheDocument()
-    expect(screen.getByText(/runs_mean_last_5/)).toBeInTheDocument()
-    expect(screen.getByText(/34\.20/)).toBeInTheDocument()
-    expect(screen.getByText(/increases prediction/i)).toBeInTheDocument()
-    expect(screen.getByText(/decreases prediction/i)).toBeInTheDocument()
+    // The chart folds transformed SHAP columns back into human-readable raw predictors.
+    expect(screen.getByText('Runs mean · last 5')).toBeInTheDocument()
+    expect(screen.getByText('Career average')).toBeInTheDocument()
+    expect(screen.getByText('+3.80')).toBeInTheDocument()
+    expect(screen.getByText('−1.20')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /grouped shap feature impact chart/i })).toBeInTheDocument()
+    expect(screen.getByText(/raises prediction/i)).toBeInTheDocument()
+    expect(screen.getByText(/lowers prediction/i)).toBeInTheDocument()
     expect(screen.getByText(/not causal effects/i)).toBeInTheDocument()
     expect(screen.getAllByText(/predicted-run units/i).length).toBeGreaterThanOrEqual(1)
   })
@@ -438,10 +362,9 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     submit()
 
     await waitFor(() =>
@@ -467,10 +390,9 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     submit()
 
     await waitFor(() => expect(screen.getByText(messageMatcher)).toBeInTheDocument())
@@ -485,10 +407,9 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     submit()
 
     await waitFor(() =>
@@ -502,10 +423,9 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     submit()
 
     await waitFor(() => expect(screen.getByText(/the request timed out/i)).toBeInTheDocument())
@@ -522,10 +442,9 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     const button = submit()
 
     expect(button).toBeDisabled()
@@ -546,10 +465,9 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     submit()
 
     await waitFor(() =>
@@ -571,10 +489,9 @@ describe('PerformancePredictionPage', () => {
     renderPage()
 
     await loadDirectory()
-    selectPlayer('kohli-1')
+    await selectPlayer('V Kohli')
     selectFormat('odi')
     setDate('2026-12-15')
-    setInnings('1')
     submit()
 
     await waitFor(() =>

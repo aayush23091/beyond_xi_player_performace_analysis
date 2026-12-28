@@ -64,13 +64,23 @@ afterEach(() => {
 })
 
 describe('requestPrediction', () => {
-  it('submits the exact backend request contract to /api/v1/predictions', async () => {
+  it('submits the exact backend request contract to the /predictions endpoint relative to the API base URL', async () => {
     mockedPost.mockResolvedValue(predictionResponse)
 
     await requestPrediction(baseRequest)
 
     expect(mockedPost).toHaveBeenCalledTimes(1)
-    expect(mockedPost).toHaveBeenCalledWith('/api/v1/predictions', baseRequest)
+    expect(mockedPost).toHaveBeenCalledWith('/predictions', baseRequest)
+  })
+
+  it('does not duplicate the API prefix already present in the base URL', async () => {
+    mockedPost.mockResolvedValue(predictionResponse)
+
+    await requestPrediction(baseRequest)
+
+    const path = mockedPost.mock.calls[0][0] as string
+    expect(path.startsWith('/api/v1')).toBe(false)
+    expect(path).toBe('/predictions')
   })
 
   it('sends the format in lowercase as required by the backend', async () => {
@@ -79,7 +89,7 @@ describe('requestPrediction', () => {
     await requestPrediction({ ...baseRequest, format: 'test' })
 
     expect(mockedPost).toHaveBeenCalledWith(
-      '/api/v1/predictions',
+      '/predictions',
       expect.objectContaining({ format: 'test' }),
     )
   })
