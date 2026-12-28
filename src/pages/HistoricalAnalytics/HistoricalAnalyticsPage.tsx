@@ -247,11 +247,6 @@ function HistoricalAnalyticsPage({ onNavigate }: HistoricalAnalyticsPageProps) {
     setEndYear(value)
   }
 
-  function resetYears() {
-    setStartYear('')
-    setEndYear('')
-  }
-
   function retryTrends() {
     setTrendsRetryToken((token) => token + 1)
   }
@@ -364,14 +359,6 @@ function HistoricalAnalyticsPage({ onNavigate }: HistoricalAnalyticsPageProps) {
             className="control h-8 w-28 px-2 text-caption text-ink"
           />
         </div>
-        <button
-          type="button"
-          onClick={resetYears}
-          disabled={!hasYearRange}
-          className="control h-8 px-3 text-caption text-muted hover:bg-subtle disabled:opacity-50"
-        >
-          Reset years
-        </button>
         <p className="max-w-xl text-[10px] leading-relaxed text-muted">
           Year filters apply to both the historical trends and dismissal endpoints.
         </p>

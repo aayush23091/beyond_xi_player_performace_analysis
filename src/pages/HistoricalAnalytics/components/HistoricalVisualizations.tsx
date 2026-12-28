@@ -139,65 +139,106 @@ function LoadingChart({ label }: { label: string }) {
 /* ------------------------------------------------------------------ */
 
 type TrendMetricKey =
-  | 'batting_strike_rate'
+  | 'runs'
   | 'batting_average'
-  | 'bowling_economy_rate'
+  | 'batting_strike_rate'
+  | 'wickets'
   | 'bowling_average'
+  | 'bowling_economy_rate'
   | 'bowling_strike_rate'
+
+type TrendDisciplineKey = 'batting' | 'bowling'
 
 interface TrendMetricDefinition {
   key: TrendMetricKey
+  discipline: TrendDisciplineKey
   label: string
+  name: string
   description: string
   color: string
-  dashed?: boolean
+  digits: number
 }
 
 const trendMetrics: TrendMetricDefinition[] = [
   {
-    key: 'batting_strike_rate',
-    label: 'Batting SR',
-    description: 'Runs per 100 balls',
+    key: 'runs',
+    discipline: 'batting',
+    label: 'Runs',
+    name: 'Batting runs',
+    description: 'Total batting runs scored',
     color: 'var(--color-forest)',
+    digits: 0,
   },
   {
     key: 'batting_average',
+    discipline: 'batting',
     label: 'Batting Avg',
+    name: 'Batting average',
     description: 'Runs per dismissal',
     color: 'var(--color-bronze)',
-    dashed: true,
+    digits: 1,
   },
   {
-    key: 'bowling_economy_rate',
-    label: 'Bowling Econ',
-    description: 'Runs conceded per over',
+    key: 'batting_strike_rate',
+    discipline: 'batting',
+    label: 'Batting SR',
+    name: 'Batting strike rate',
+    description: 'Runs per 100 balls',
     color: 'var(--color-sage)',
+    digits: 1,
+  },
+  {
+    key: 'wickets',
+    discipline: 'bowling',
+    label: 'Wickets',
+    name: 'Wickets',
+    description: 'Bowling wickets credited',
+    color: 'var(--color-olive-slate)',
+    digits: 0,
   },
   {
     key: 'bowling_average',
+    discipline: 'bowling',
     label: 'Bowling Avg',
+    name: 'Bowling average',
     description: 'Runs conceded per wicket',
-    color: 'var(--color-olive-slate)',
-    dashed: true,
+    color: 'var(--color-bronze)',
+    digits: 1,
+  },
+  {
+    key: 'bowling_economy_rate',
+    discipline: 'bowling',
+    label: 'Bowling Econ',
+    name: 'Bowling economy rate',
+    description: 'Runs conceded per over',
+    color: 'var(--color-sage)',
+    digits: 2,
   },
   {
     key: 'bowling_strike_rate',
+    discipline: 'bowling',
     label: 'Bowling SR',
+    name: 'Bowling strike rate',
     description: 'Balls per wicket',
-    color: 'var(--color-stone)',
-    dashed: true,
+    color: 'var(--color-forest)',
+    digits: 1,
   },
+]
+
+const trendDisciplines: Array<{ key: TrendDisciplineKey; label: string }> = [
+  { key: 'batting', label: 'Batting' },
+  { key: 'bowling', label: 'Bowling' },
 ]
 
 function trendValue(point: HistoricalTrendPoint, key: TrendMetricKey): number | null {
   return point[key]
 }
 
-function buildTrendPoints(
-  points: HistoricalTrendPoint[],
-  key: TrendMetricKey,
-): Array<{ year: number; value: number | null }> {
-  return points.map((point) => ({ year: point.year, value: trendValue(point, key) }))
+interface TrendEntry {
+  index: number
+  year: number
+  value: number | null
+  partial: boolean
 }
 
 interface TrendSegment {
@@ -205,15 +246,7 @@ interface TrendSegment {
   x: number
   y: number
   value: number
-}
-
-interface TrendSeries {
-  metric: TrendMetricDefinition
-  path: string
-  segments: TrendSegment[]
-  bounds: { min: number; max: number }
-  yFor: (value: number) => number
-  valuesByYear: Map<number, number>
+  partial: boolean
 }
 
 function niceBounds(values: number[]): { min: number; max: number } {
@@ -250,13 +283,8 @@ export function TrendCard({
   errorMessage?: string
   onRetry: () => void
 }) {
-  const [visible, setVisible] = useState<Record<TrendMetricKey, boolean>>({
-    batting_strike_rate: true,
-    batting_average: true,
-    bowling_economy_rate: false,
-    bowling_average: false,
-    bowling_strike_rate: false,
-  })
+  const [discipline, setDiscipline] = useState<TrendDisciplineKey>('batting')
+  const [metricKey, setMetricKey] = useState<TrendMetricKey>('batting_strike_rate')
   const chartId = useId()
 
   if (loading) {
@@ -302,57 +330,58 @@ export function TrendCard({
     )
   }
 
-  const metricKeys = Object.keys(visible) as TrendMetricKey[]
-  const activeMetrics = metricKeys.filter((key) => visible[key])
-  const plainStrikePoints = buildTrendPoints(
-    points,
-    'batting_strike_rate',
-  ).filter((point): point is { year: number; value: number } => point.value != null)
+  const disciplineMetrics = trendMetrics.filter(
+    (metric) => metric.discipline === discipline,
+  )
+  const metric =
+    trendMetrics.find((item) => item.key === metricKey && item.discipline === discipline) ??
+    disciplineMetrics[0]
+
+  const entries: TrendEntry[] = points.map((point, index) => ({
+    index,
+    year: point.year,
+    value: trendValue(point, metric.key),
+    partial: point.partial || partialYears.includes(point.year),
+  }))
+  const definedEntries = entries.filter(
+    (entry): entry is TrendEntry & { value: number } => entry.value != null,
+  )
 
   const xForIndex = (index: number) => {
     if (points.length === 1) return (trendLeft + trendRight) / 2
     return trendLeft + (index / (points.length - 1)) * (trendRight - trendLeft)
   }
 
-  const seriesFor = (key: TrendMetricKey) => {
-    const metric = trendMetrics.find((item) => item.key === key)
-    const values = points
-      .map((point, index) => ({ index, value: trendValue(point, key) }))
-      .filter(
-        (entry): entry is { index: number; value: number } => entry.value != null,
-      )
-    if (values.length === 0 || !metric) return null
-    const bounds = niceBounds(values.map((entry) => entry.value))
-    const range = bounds.max - bounds.min || 1
-    const yFor = (value: number) =>
-      trendBottom - ((value - bounds.min) / range) * (trendBottom - trendTop)
-    const segments: TrendSegment[] = values.map((entry) => ({
-      year: points[entry.index].year,
-      x: xForIndex(entry.index),
-      y: yFor(entry.value),
-      value: entry.value,
-    }))
-    const path = segments
-      .map((segment, index) => `${index === 0 ? 'M' : 'L'} ${segment.x} ${segment.y}`)
-      .join(' ')
-    const valuesByYear = new Map<number, number>(
-      values.map((entry) => [points[entry.index].year, entry.value]),
-    )
-    return { metric, path, segments, bounds, yFor, valuesByYear }
-  }
+  const bounds = niceBounds(definedEntries.map((entry) => entry.value))
+  const range = bounds.max - bounds.min || 1
+  const yFor = (value: number) =>
+    trendBottom - ((value - bounds.min) / range) * (trendBottom - trendTop)
 
-  const rendered = activeMetrics
-    .map((key) => seriesFor(key))
-    .filter((item): item is TrendSeries => item !== null)
-
-  const primary = seriesFor(activeMetrics[0] ?? 'batting_strike_rate')
-
-  const yTicks = primary
-    ? Array.from({ length: 5 }, (_, index) => {
-      const bounds = primary.bounds
-      return bounds.min + ((bounds.max - bounds.min) * index) / 4
+  const segments: TrendSegment[] = definedEntries.map((entry) => ({
+    year: entry.year,
+    x: xForIndex(entry.index),
+    y: yFor(entry.value),
+    value: entry.value,
+    partial: entry.partial,
+  }))
+  const path = segments
+    .map((segment, index) => {
+      const previous = index > 0 ? segments[index - 1] : undefined
+      const continues = previous != null && segment.year - previous.year === 1
+      return `${index === 0 || !continues ? 'M' : 'L'} ${segment.x} ${segment.y}`
     })
-    : []
+    .join(' ')
+
+  const yTicks = Array.from({ length: 5 }, (_, index) =>
+    bounds.min + ((bounds.max - bounds.min) * index) / 4,
+  )
+
+  function selectDiscipline(next: TrendDisciplineKey) {
+    if (next === discipline) return
+    setDiscipline(next)
+    const firstMetric = trendMetrics.find((item) => item.discipline === next)
+    if (firstMetric) setMetricKey(firstMetric.key)
+  }
 
   return (
     <AnalyticsCard
@@ -361,44 +390,82 @@ export function TrendCard({
       badge="API"
       className="col-span-full"
     >
-      <div className="mb-2 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-        {trendMetrics.map((metric) => (
-          <button
-            key={metric.key}
-            type="button"
-            aria-pressed={visible[metric.key]}
-            onClick={() =>
-              setVisible((previous) => ({
-                ...previous,
-                [metric.key]: !previous[metric.key],
-              }))
-            }
-            style={{ color: 'var(--text-tertiary)' }}
-            className="inline-flex items-center gap-1.5 text-micro text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
-          >
-            <span
-              className="size-2 rounded-full"
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div
+          role="group"
+          aria-label="Metric discipline"
+          className="flex items-center rounded-control border border-border-default bg-white p-0.5"
+        >
+          {trendDisciplines.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              aria-pressed={discipline === item.key}
+              onClick={() => selectDiscipline(item.key)}
               style={{
-                backgroundColor: metric.color,
-                opacity: visible[metric.key] ? 1 : 0.3,
+                color: discipline === item.key ? 'var(--text-inverse)' : 'var(--text-tertiary)',
               }}
-            />
-            {metric.label}
-          </button>
-        ))}
+              className={`rounded px-2 py-1 text-[9px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+                discipline === item.key ? 'bg-forest' : 'hover:bg-sand'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <div
+          role="group"
+          aria-label="Trend metric"
+          className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2"
+        >
+          {disciplineMetrics.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              aria-pressed={metric.key === item.key}
+              onClick={() => setMetricKey(item.key)}
+              title={`${item.name} — ${item.description}`}
+              style={{
+                color:
+                  metric.key === item.key
+                    ? 'var(--text-primary)'
+                    : 'var(--text-tertiary)',
+              }}
+              className={`inline-flex items-center gap-1.5 rounded px-1.5 py-1 text-micro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage ${
+                metric.key === item.key ? 'font-medium' : 'hover:bg-sand'
+              }`}
+            >
+              <span
+                className="size-2 rounded-full"
+                style={{
+                  backgroundColor: item.color,
+                  opacity: metric.key === item.key ? 1 : 0.3,
+                }}
+              />
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {rendered.length === 0 ? (
-        <EmptyChart label="Select at least one metric to display the trend." />
+      {segments.length === 0 ? (
+        <EmptyChart
+          label={`No ${metric.name.toLowerCase()} values are available for this selection.`}
+        />
       ) : (
         <>
           <div className="mb-2 flex flex-wrap justify-between gap-2 px-1 text-[9px] text-muted">
-            <span>Active metrics use independent scales; hover a point for values.</span>
-            <span>{plainStrikePoints.length} years with batting strike rate</span>
+            <span>
+              {metric.name} ({metric.description.toLowerCase()}) · one metric at a time so
+              runs, wickets, averages and rates never share a misleading scale
+            </span>
+            <span>
+              {definedEntries.length} of {points.length} years with a value
+            </span>
           </div>
           <svg
             role="img"
-            aria-label="Yearly historical trends for the selected metrics"
+            aria-label={`Yearly historical trend for ${metric.name}`}
             viewBox={`0 0 ${trendWidth} ${trendHeight}`}
             className="h-auto max-h-72 w-full"
           >
@@ -432,38 +499,34 @@ export function TrendCard({
                     fill="var(--text-tertiary)"
                     fontSize="9"
                   >
-                    {formatDecimal(tick, tick >= 10 ? 0 : 1)}
+                    {formatDecimal(tick, metric.digits)}
                   </text>
                 </g>
               )
             })}
             <g clipPath={`url(#${chartId})`}>
-              {rendered.map((series) => (
-                <g key={series.metric.key}>
-                  <path
-                    d={series.path}
-                    fill="none"
-                    stroke={series.metric.color}
-                    strokeWidth="2"
-                    strokeDasharray={series.metric.dashed ? '4 3' : undefined}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                  {series.segments.map((segment) => (
-                    <circle
-                      key={`${series.metric.key}-${segment.year}`}
-                      cx={segment.x}
-                      cy={segment.y}
-                      r="3"
-                      fill={series.metric.color}
-                    >
-                      <title>
-                        {segment.year}: {series.metric.label} ={' '}
-                        {formatDecimal(segment.value, 1)}
-                      </title>
-                    </circle>
-                  ))}
-                </g>
-              ))}
+              <g>
+                <path
+                  d={path}
+                  fill="none"
+                  stroke={metric.color}
+                  strokeWidth="2"
+                  vectorEffect="non-scaling-stroke"
+                />
+                {segments.map((segment) => (
+                  <circle
+                    key={`${metric.key}-${segment.year}`}
+                    cx={segment.x}
+                    cy={segment.y}
+                    r="3"
+                    fill={metric.color}
+                  >
+                    <title>
+                      {`${segment.year}${segment.partial ? ' (partial)' : ''} · ${metric.name}: ${formatDecimal(segment.value, metric.digits)}`}
+                    </title>
+                  </circle>
+                ))}
+              </g>
             </g>
             {(() => {
               // Thin the year labels so they never overlap on a long series.
@@ -509,6 +572,14 @@ export function TrendCard({
               })
             })()}
           </svg>
+          {points.length > definedEntries.length && (
+            <p className="mt-1 text-[10px] text-muted">
+              {points.length - definedEntries.length}{' '}
+              {points.length - definedEntries.length === 1 ? 'year has' : 'years have'} no{' '}
+              {metric.name.toLowerCase()} value and {points.length - definedEntries.length === 1 ? 'is' : 'are'}{' '}
+              left as a gap, never plotted as zero.
+            </p>
+          )}
           {points.some((point) => point.partial || partialYears.includes(point.year)) && (
             <p className="mt-1 text-[10px] text-muted">
               * Partial year — the dataset is only complete through its as-of date, so this

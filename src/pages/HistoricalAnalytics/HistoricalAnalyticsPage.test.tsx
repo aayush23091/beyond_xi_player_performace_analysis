@@ -163,7 +163,7 @@ describe('HistoricalAnalyticsPage', () => {
 
     // Trends chart labels the returned years.
     const chart = screen.getByRole('img', {
-      name: /Yearly historical trends/i,
+      name: /Yearly historical trend for/i,
     })
     expect(chart).toHaveTextContent('2024')
     expect(chart).toHaveTextContent('2025')
@@ -362,7 +362,7 @@ describe('HistoricalAnalyticsPage', () => {
     renderPage()
 
     const chart = await screen.findByRole('img', {
-      name: /Yearly historical trends/i,
+      name: /Yearly historical trend for/i,
     })
     expect(chart).toBeInTheDocument()
 
@@ -404,7 +404,7 @@ describe('HistoricalAnalyticsPage', () => {
 
     await waitFor(() =>
       expect(
-        screen.getByRole('img', { name: /Yearly historical trends/i }),
+        screen.getByRole('img', { name: /Yearly historical trend for/i }),
       ).toBeInTheDocument(),
     )
     expect(mockedTrends).toHaveBeenCalledTimes(2)
@@ -481,5 +481,167 @@ describe('HistoricalAnalyticsPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /Open Player Explorer/i }))
 
     expect(onNavigate).toHaveBeenCalledWith('Player Explorer')
+  })
+
+  it('removes the non-functional Reset years button while keeping both year inputs', async () => {
+    renderPage()
+    await waitFor(() => expect(mockedTrends).toHaveBeenCalled())
+
+    expect(screen.queryByRole('button', { name: /reset years/i })).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Start year')).toBeInTheDocument()
+    expect(screen.getByLabelText('End year')).toBeInTheDocument()
+  })
+
+  function trendCard() {
+    return screen
+      .getByText('Scoring evolution across years')
+      .closest('section') as HTMLElement
+  }
+
+  it('shows batting metrics by default and renders their actual values in tooltips', async () => {
+    renderPage()
+
+    const card = await screen.findByText('Scoring evolution across years').then(
+      (heading) => heading.closest('section') as HTMLElement,
+    )
+    const discipline = within(card).getByRole('group', { name: 'Metric discipline' })
+    expect(within(discipline).getByRole('button', { name: 'Batting' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    const metrics = within(card).getByRole('group', { name: 'Trend metric' })
+    expect(within(metrics).getByRole('button', { name: 'Runs' })).toBeInTheDocument()
+    expect(within(metrics).getByRole('button', { name: 'Batting Avg' })).toBeInTheDocument()
+    expect(within(metrics).getByRole('button', { name: 'Batting SR' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+
+    const chart = within(card).getByRole('img', {
+      name: 'Yearly historical trend for Batting strike rate',
+    })
+    expect(chart).toHaveTextContent('2024 · Batting strike rate: 72.4')
+    expect(chart).toHaveTextContent('2025 · Batting strike rate: 72.4')
+  })
+
+  it.each([
+    ['Wickets', 'Wickets', '2024 · Wickets: 3,200', 'Yearly historical trend for Wickets'],
+    [
+      'Bowling Avg',
+      'Bowling average',
+      '2024 · Bowling average: 28.9',
+      'Yearly historical trend for Bowling average',
+    ],
+    [
+      'Bowling Econ',
+      'Bowling economy rate',
+      '2024 · Bowling economy rate: 5.12',
+      'Yearly historical trend for Bowling economy rate',
+    ],
+    [
+      'Bowling SR',
+      'Bowling strike rate',
+      '2024 · Bowling strike rate: 33.8',
+      'Yearly historical trend for Bowling strike rate',
+    ],
+  ])(
+    'switches to the %s bowling metric and plots the API value',
+    async (buttonName, _metricName, tooltip, chartLabel) => {
+      renderPage()
+      await waitFor(() =>
+        expect(screen.getByRole('img', { name: /Yearly historical trend for/i })).toBeInTheDocument(),
+      )
+
+      const card = trendCard()
+      fireEvent.click(within(card).getByRole('button', { name: 'Bowling' }))
+      fireEvent.click(within(card).getByRole('button', { name: buttonName }))
+
+      const chart = within(card).getByRole('img', { name: chartLabel })
+      expect(chart).toHaveTextContent(tooltip)
+    },
+  )
+
+  it('shows a gap instead of zero when the selected bowling metric is null', async () => {
+    mockedTrends.mockResolvedValue(
+      makeTrends(
+        [
+          makePoint({ year: 2025 }),
+          makePoint({
+            year: 2026,
+            bowling_economy_rate: null,
+            bowling_average: null,
+            bowling_strike_rate: null,
+            partial: true,
+          }),
+        ],
+        makeCoverage({ first_year: 2025, last_year: 2026 }),
+      ),
+    )
+
+    renderPage()
+    await waitFor(() =>
+      expect(screen.getByRole('img', { name: /Yearly historical trend for/i })).toBeInTheDocument(),
+    )
+
+    const card = trendCard()
+    fireEvent.click(within(card).getByRole('button', { name: 'Bowling' }))
+    fireEvent.click(within(card).getByRole('button', { name: 'Bowling Econ' }))
+
+    const chart = within(card).getByRole('img', {
+      name: 'Yearly historical trend for Bowling economy rate',
+    })
+    // Only the defined 2025 point is plotted; the null 2026 value is not zero.
+    expect(within(chart).queryByText(/2026.*Bowling economy rate/)).not.toBeInTheDocument()
+    expect(chart).toHaveTextContent('2025 · Bowling economy rate: 5.12')
+    expect(chart).toHaveTextContent('2026*')
+    expect(within(card).getByText(/1 year has no bowling economy rate value/i)).toBeInTheDocument()
+    expect(within(card).getByText(/never plotted as zero/i)).toBeInTheDocument()
+    expect(within(card).getByText(/Partial year/i)).toBeInTheDocument()
+  })
+
+  it('refetches and re-renders the selected metric when the format changes', async () => {
+    mockedTrends.mockImplementation(async (query = {}) => {
+      if (query.format === 'odi') {
+        return makeTrends(
+          [
+            makePoint({
+              year: 2024,
+              format: 'odi',
+              wickets: 1500,
+              bowling_average: 24.5,
+              bowling_economy_rate: 4.9,
+              bowling_strike_rate: 30.2,
+            }),
+          ],
+          makeCoverage({ first_year: 2024, last_year: 2024, partial_years: [] }),
+        )
+      }
+      return makeTrends()
+    })
+
+    renderPage()
+    await waitFor(() =>
+      expect(screen.getByRole('img', { name: /Yearly historical trend for/i })).toBeInTheDocument(),
+    )
+
+    const card = trendCard()
+    fireEvent.click(within(card).getByRole('button', { name: 'Bowling' }))
+    fireEvent.click(within(card).getByRole('button', { name: 'Wickets' }))
+    expect(
+      within(card).getByRole('img', { name: 'Yearly historical trend for Wickets' }),
+    ).toHaveTextContent('2024 · Wickets: 3,200')
+
+    fireEvent.click(screen.getByRole('button', { name: 'ODI' }))
+
+    await waitFor(() =>
+      expect(mockedTrends).toHaveBeenLastCalledWith(
+        expect.objectContaining({ format: 'odi' }),
+      ),
+    )
+    await waitFor(() =>
+      expect(
+        within(trendCard()).getByRole('img', { name: 'Yearly historical trend for Wickets' }),
+      ).toHaveTextContent('2024 · Wickets: 1,500'),
+    )
   })
 })
