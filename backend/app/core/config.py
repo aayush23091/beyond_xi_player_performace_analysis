@@ -32,9 +32,9 @@ class Settings(BaseSettings):
         / "explainability"
         / "model_registry.json"
     )
-    cricsheet_data_root: Path = (
-        PROJECT_ROOT / "data" / "processed" / "cricsheet"
-    )
+    jwt_secret_key: SecretStr = SecretStr("dev-insecure-secret-change-in-production")
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
 
     @property
     def cors_origin_list(self) -> list[str]:
