@@ -349,3 +349,31 @@ export interface DismissalAnalyticsResponse {
 export interface HealthResponse {
   status: HealthStatus
 }
+
+export type UserRole = 'user' | 'admin'
+
+export interface UserResponse {
+  id: string
+  full_name: string
+  email: string
+  role: UserRole
+  created_at: string | null
+}
+
+export interface TokenResponse {
+  access_token: string
+  token_type: string
+  expires_in: number
+}
+
+export interface LoginRequest {
+  email: string
+  password: string
+}
+
+export interface RegisterRequest {
+  full_name: string
+  email: string
+  password: string
+  confirm_password: string
+}

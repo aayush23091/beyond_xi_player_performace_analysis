@@ -1,4 +1,6 @@
 import { BrowserRouter, Route, Routes, useSearchParams } from 'react-router-dom'
+import { AuthProvider } from './features/auth/AuthContext'
+import { RequireAuth } from './features/auth/RequireAuth'
 import DashboardLayout from './layouts/DashboardLayout'
 import OverviewPage from './pages/Overview/OverviewPage'
 import PlayerComparisonPage from './pages/PlayerComparison/PlayerComparisonPage'
@@ -8,6 +10,8 @@ import PerformancePredictionPage from './pages/PerformancePrediction/Performance
 import HistoricalAnalyticsPage from './pages/HistoricalAnalytics/HistoricalAnalyticsPage'
 import AboutProjectPage from './pages/AboutProject/AboutProjectPage'
 import LandingPage from './pages/Landing/LandingPage'
+import LoginPage from './pages/Login/LoginPage'
+import SignupPage from './pages/Signup/SignupPage'
 import NotFoundPage from './pages/NotFound/NotFoundPage'
 
 function DashboardApp() {
@@ -45,13 +49,24 @@ function DashboardApp() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/dashboard" element={<DashboardApp />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </BrowserRouter>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route
+            path="/dashboard"
+            element={
+              <RequireAuth>
+                <DashboardApp />
+              </RequireAuth>
+            }
+          />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
 
