@@ -646,3 +646,156 @@ describe('PerformancePredictionPage contextual player selection', () => {
     expect(screen.getByRole('button', { name: /generate prediction/i })).toBeDisabled()
   })
 })
+
+describe('PerformancePredictionPage role-aware prediction presentation', () => {
+  function directoryWithRole(role: string | null): PlayerDirectoryResponse {
+    return {
+      items: [{ player_id: 'player-1', source_names: ['R Test Player'], playing_role: role }],
+      total_items: 1,
+      limit: 20,
+      offset: 0,
+    }
+  }
+
+  async function selectPlayerById() {
+    fireEvent.click(screen.getByRole('button', { name: /player:\s*select player/i }))
+    await waitFor(() =>
+      expect(screen.getByRole('option', { name: /R Test Player/i })).toBeInTheDocument(),
+    )
+    fireEvent.click(screen.getByRole('option', { name: /R Test Player/i }))
+  }
+
+  async function generatePrediction() {
+    selectFormat('odi')
+    setDate('2026-12-15')
+    submit()
+    await waitFor(() =>
+      expect(mockedRequestPrediction).toHaveBeenCalledTimes(1),
+    )
+  }
+
+  it('keeps predicted runs as the primary result for a batter', async () => {
+    mockedGetPlayerDirectory.mockResolvedValue(directoryWithRole('Batter'))
+    mockedRequestPrediction.mockResolvedValue(predictionResponse)
+    renderPage()
+
+    await selectPlayerById()
+    await generatePrediction()
+
+    await waitFor(() =>
+      expect(screen.getAllByText(/34\.60 runs/).length).toBeGreaterThanOrEqual(1),
+    )
+    expect(screen.getByRole('heading', { name: /^Predicted Runs$/i })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /^Predicted Wickets$/i })).toBeNull()
+    expect(screen.getByText(/Verified playing role from player metadata · Batter/i)).toBeInTheDocument()
+    // No fabricated wicket metric for batters.
+    expect(screen.queryByText(/Not available yet/i)).toBeNull()
+  })
+
+  it('shows predicted wickets as the primary card for a bowler without fabricating a value', async () => {
+    mockedGetPlayerDirectory.mockResolvedValue(directoryWithRole('Bowler'))
+    mockedRequestPrediction.mockResolvedValue(predictionResponse)
+    renderPage()
+
+    await selectPlayerById()
+    await generatePrediction()
+
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: /^Predicted Wickets$/i })).toBeInTheDocument(),
+    )
+    // Wickets is the primary target and honestly marked unavailable.
+    expect(screen.getByText(/Not available yet/i)).toBeInTheDocument()
+    expect(
+      screen.getByText(/no wicket-prediction model is served by the backend/i),
+    ).toBeInTheDocument()
+    // The real runs model output is still shown, clearly labelled as secondary/batting only.
+    expect(screen.getAllByText(/34\.60 runs/).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getByText(/Batting output only · not a bowling estimate/i)).toBeInTheDocument()
+    // The runs model output must never be relabelled as predicted wickets.
+    expect(screen.queryByText(/34\.60 wickets/)).toBeNull()
+  })
+
+  it('shows both batting and bowling sections for an all-rounder', async () => {
+    mockedGetPlayerDirectory.mockResolvedValue(directoryWithRole('All-rounder'))
+    mockedRequestPrediction.mockResolvedValue(predictionResponse)
+    renderPage()
+
+    await selectPlayerById()
+    await generatePrediction()
+
+    await waitFor(() =>
+      expect(screen.getAllByText(/34\.60 runs/).length).toBeGreaterThanOrEqual(1),
+    )
+    expect(screen.getAllByRole('heading', { name: /^Predicted Runs$/i }).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByRole('heading', { name: /^Predicted Wickets$/i }).length).toBeGreaterThanOrEqual(1)
+    // The single runs model output is not duplicated as a wicket value: runs
+    // appears only in the batting card and the SHAP badge, never as wickets.
+    expect(screen.queryByText(/34\.60 wickets/)).toBeNull()
+    expect(screen.getAllByText(/34\.60 runs/).length).toBeLessThanOrEqual(2)
+    expect(screen.getByText(/Not available yet/i)).toBeInTheDocument()
+  })
+
+  it('uses the batting-focused prediction for a wicketkeeper', async () => {
+    mockedGetPlayerDirectory.mockResolvedValue(directoryWithRole('Wicketkeeper-batter'))
+    mockedRequestPrediction.mockResolvedValue(predictionResponse)
+    renderPage()
+
+    await selectPlayerById()
+    await generatePrediction()
+
+    await waitFor(() =>
+      expect(screen.getAllByText(/34\.60 runs/).length).toBeGreaterThanOrEqual(1),
+    )
+    expect(screen.getByRole('heading', { name: /^Predicted Runs$/i })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /^Predicted Wickets$/i })).toBeNull()
+    expect(screen.getByText(/Verified playing role from player metadata · Wicketkeeper-batter/i)).toBeInTheDocument()
+  })
+
+  it('preserves the runs default and discloses an unknown role when metadata is missing', async () => {
+    mockedGetPlayerDirectory.mockResolvedValue(directoryWithRole(null))
+    mockedRequestPrediction.mockResolvedValue(predictionResponse)
+    renderPage()
+
+    await selectPlayerById()
+    await generatePrediction()
+
+    await waitFor(() =>
+      expect(screen.getAllByText(/34\.60 runs/).length).toBeGreaterThanOrEqual(1),
+    )
+    expect(screen.getByRole('heading', { name: /^Predicted Runs$/i })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /^Predicted Wickets$/i })).toBeNull()
+    expect(screen.getAllByText(/Role unknown/i).length).toBeGreaterThanOrEqual(1)
+  })
+
+  it('does not auto-submit when a role-bearing player is selected', async () => {
+    mockedGetPlayerDirectory.mockResolvedValue(directoryWithRole('Bowler'))
+    renderPage()
+
+    await selectPlayerById()
+    expect(mockedRequestPrediction).not.toHaveBeenCalled()
+    // Role is already visible before generating a prediction.
+    expect(
+      screen.getByText((_, element) =>
+        element?.tagName === 'P' &&
+        /Scenario: R Test Player/.test(element.textContent ?? '') &&
+        /Bowler/.test(element.textContent ?? ''),
+      ),
+    ).toBeInTheDocument()
+  })
+
+  it('keeps SHAP explanations tied to the batting-runs output for a bowler', async () => {
+    mockedGetPlayerDirectory.mockResolvedValue(directoryWithRole('Bowler'))
+    mockedRequestPrediction.mockResolvedValue(predictionResponse)
+    renderPage()
+
+    await selectPlayerById()
+    await generatePrediction()
+
+    await waitFor(() => expect(screen.getByText(/expected value/i)).toBeInTheDocument())
+    expect(screen.getByText(/27\.10 runs/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/this explanation belongs to the batting-runs model output only/i),
+    ).toBeInTheDocument()
+    expect(screen.getAllByText(/34\.60 runs/).length).toBeGreaterThanOrEqual(1)
+  })
+})

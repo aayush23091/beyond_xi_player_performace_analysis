@@ -17,6 +17,7 @@ import {
 import { requestPrediction } from './predictionService'
 import { buildPredictionRequest } from './predictionRequest'
 import { buildShapFeatureImpacts } from './shapExplanation'
+import { normalizePlayerRole, planPredictionTargets } from './playerRole'
 import ShapFeatureChart from './ShapFeatureChart'
 
 type LoadStatus = 'idle' | 'loading' | 'success' | 'error'
@@ -131,6 +132,10 @@ function PerformancePredictionPage({
 
   const playerId = selectedPlayer?.player_id ?? ''
   const canSubmit = selectedPlayer !== null && status !== 'loading'
+  // Role comes only from verified player metadata. Unknown/missing roles keep
+  // the existing default (batting runs) and disclose that the role is unknown.
+  const roleInfo = normalizePlayerRole(selectedPlayer?.playing_role)
+  const targetPlan = planPredictionTargets(roleInfo)
 
   const handleSubmit = useCallback(
     async (event: FormEvent<HTMLFormElement>) => {
@@ -225,6 +230,12 @@ function PerformancePredictionPage({
             <p className="mt-1 text-micro text-muted">
               SHAP contributions in predicted-run units · {explanation.method}
             </p>
+            {targetPlan.primary === 'wickets' && (
+              <p className="mt-1 text-micro text-amber-700">
+                This explanation belongs to the batting-runs model output only; there is no
+                bowling explanation because no wicket model is served.
+              </p>
+            )}
           </div>
           <div className="flex items-stretch gap-2 text-micro">
             <div className="rounded-control bg-sand px-3 py-2 text-center">
@@ -370,7 +381,7 @@ function PerformancePredictionPage({
         <div className="col-span-full flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-2.5">
           <p className="min-w-0 flex-1 text-caption text-muted">
             Scenario: {selectedPlayer ? selectedPlayer.displayName : 'no player selected'} ·
-            {formatPredictionFormat(format)} · {matchStartDate || 'date not set'}
+            {roleInfo.label} · {formatPredictionFormat(format)} · {matchStartDate || 'date not set'}
           </p>
           <button
             type="submit"
@@ -410,19 +421,87 @@ function PerformancePredictionPage({
             Prediction generated for {formatPredictionFormat(format)}.
           </p>
 
-          <section className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
-            <article className="surface-card min-w-0 px-5 py-4">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-micro font-medium text-olive-slate">Predicted Runs</h3>
-                <span className="rounded bg-sand px-1.5 py-0.5 text-[0.5625rem] text-bronze">Model</span>
+          <section className="surface-card min-w-0 rounded-panel p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-heading text-body font-semibold text-ink">Role context</h3>
+                <p className="mt-1 text-micro text-muted">
+                  Verified playing role from player metadata · {roleInfo.label}
+                </p>
               </div>
-              <p className="mt-0.5 font-heading text-title font-bold leading-tight text-ink">
-                {prediction.predicted_runs.toFixed(2)} runs
-              </p>
-              <p className="mt-1 text-micro text-muted">
-                Generated {new Date(prediction.generated_at).toLocaleString()}
-              </p>
-            </article>
+              <span className="rounded-full bg-sand px-2 py-1 text-[9px] uppercase tracking-wide text-muted">
+                {roleInfo.hasVerifiedRole ? 'Verified role' : 'Role unknown'}
+              </span>
+            </div>
+            <p className="mt-3 text-caption leading-relaxed text-olive-slate">
+              {targetPlan.missingWicketPrediction
+                ? `${roleInfo.label} role: wickets are the primary metric for this role, but the connected backend currently exposes only a batting-runs model. No wicket estimate is fabricated or derived; any runs value shown is the only real model output.`
+                : `${roleInfo.label} role: the primary prediction metric is predicted runs from the connected model.`}
+            </p>
+          </section>
+
+          <section className="grid grid-cols-3 gap-3 max-sm:grid-cols-1">
+            {targetPlan.primary === 'wickets' ? (
+              <>
+                <article className="surface-card min-w-0 px-5 py-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-micro font-medium text-olive-slate">Predicted Wickets</h3>
+                    <span className="rounded bg-sand px-1.5 py-0.5 text-[0.5625rem] text-bronze">Primary</span>
+                  </div>
+                  <p className="mt-0.5 font-heading text-title font-bold leading-tight text-ink">
+                    Not available yet
+                  </p>
+                  <p className="mt-1 text-micro text-muted">
+                    No wicket-prediction model is served by the backend for this role, so no
+                    wicket estimate is fabricated.
+                  </p>
+                </article>
+                <article className="surface-card min-w-0 px-5 py-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-micro font-medium text-olive-slate">Predicted Runs</h3>
+                    <span className="rounded bg-sand px-1.5 py-0.5 text-[0.5625rem] text-muted">Secondary</span>
+                  </div>
+                  <p className="mt-0.5 font-heading text-title font-bold leading-tight text-ink">
+                    {prediction.predicted_runs.toFixed(2)} runs
+                  </p>
+                  <p className="mt-1 text-micro text-muted">
+                    Batting output only · not a bowling estimate
+                  </p>
+                </article>
+              </>
+            ) : (
+              <>
+                <article className="surface-card min-w-0 px-5 py-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-micro font-medium text-olive-slate">Predicted Runs</h3>
+                    <span className="rounded bg-sand px-1.5 py-0.5 text-[0.5625rem] text-bronze">
+                      {targetPlan.missingWicketPrediction ? 'Batting' : 'Model'}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 font-heading text-title font-bold leading-tight text-ink">
+                    {prediction.predicted_runs.toFixed(2)} runs
+                  </p>
+                  <p className="mt-1 text-micro text-muted">
+                    Generated {new Date(prediction.generated_at).toLocaleString()}
+                  </p>
+                </article>
+                {targetPlan.secondary === 'wickets' && (
+                  <article className="surface-card min-w-0 px-5 py-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-micro font-medium text-olive-slate">Predicted Wickets</h3>
+                      <span className="rounded bg-sand px-1.5 py-0.5 text-[0.5625rem] text-bronze">Bowling</span>
+                    </div>
+                    <p className="mt-0.5 font-heading text-title font-bold leading-tight text-ink">
+                      Not available yet
+                    </p>
+                    <p className="mt-1 text-micro text-muted">
+                      No wicket-prediction model is served by the backend for this role, so no
+                      bowling estimate is fabricated.
+                    </p>
+                  </article>
+                )}
+              </>
+            )}
             <article className="surface-card min-w-0 px-5 py-4">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-micro font-medium text-olive-slate">Model type</h3>

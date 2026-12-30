@@ -12,6 +12,8 @@ export interface ComparisonPlayerOption {
   player_id: string
   displayName: string
   source_names: string[]
+  /** Verified role metadata from the player API; null when the source has none. */
+  playing_role?: string | null
 }
 
 /**
@@ -39,6 +41,7 @@ export function toComparisonPlayerOption(
     player_id: directoryPlayer.player_id,
     displayName: directoryPlayer.displayName,
     source_names: directoryPlayer.source_names,
+    playing_role: directoryPlayer.playing_role ?? null,
   }
 }
 
