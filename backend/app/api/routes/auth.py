@@ -20,6 +20,11 @@ from app.services.auth import AuthService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
+# Logout is stateless: the endpoint discards the client's bearer token but does
+# not revoke an already-issued JWT. Access tokens remain valid until they expire
+# because there is no server-side token revocation or blocklist. Clients should
+# delete the token on logout; short access-token expiry limits the exposure.
+
 
 def _to_user_response(user: dict[str, Any]) -> UserResponse:
     return UserResponse(
