@@ -22,6 +22,7 @@ COLLECTION_NAMES = (
     "predictions",
     "model_metadata",
     "favorites",
+    "comparisons",
 )
 
 logger = logging.getLogger(__name__)
@@ -60,6 +61,17 @@ async def initialize_collections(
         unique=True,
     )
     await database["favorites"].create_index(
+        [("user_id", ASCENDING), ("created_at", ASCENDING)],
+    )
+    # Saved comparisons: one row per (owner, signature). The signature is a
+    # deterministic hash of the format and the *ordered* player selection, so
+    # a duplicate submission collides on this unique index instead of storing
+    # the same comparison twice, while [A, B] and [B, A] stay distinct.
+    await database["comparisons"].create_index(
+        [("user_id", ASCENDING), ("signature", ASCENDING)],
+        unique=True,
+    )
+    await database["comparisons"].create_index(
         [("user_id", ASCENDING), ("created_at", ASCENDING)],
     )
 
