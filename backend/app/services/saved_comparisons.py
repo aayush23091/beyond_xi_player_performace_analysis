@@ -24,6 +24,7 @@ from app.services.player_comparison import (
 logger = logging.getLogger(__name__)
 
 MAX_LABEL_LENGTH = 80
+RECENT_COMPARISONS_LIMIT = 5
 
 
 class SavedComparisonUnavailableError(Exception):
@@ -171,6 +172,39 @@ async def list_comparisons(
     except PyMongoError as error:
         logger.warning(
             "Saved comparison listing failed (%s)",
+            type(error).__name__,
+        )
+        raise SavedComparisonUnavailableError from error
+
+    if not documents:
+        return []
+
+    all_player_ids = [
+        player_id
+        for document in documents
+        for player_id in (document.get("player_ids") or [])
+    ]
+    name_map = await _current_player_names(database, all_player_ids)
+    return [_to_response(document, name_map) for document in documents]
+
+
+async def list_recent_comparisons(
+    database: AsyncDatabase[dict[str, Any]],
+    *,
+    user_id: Any,
+    limit: int = RECENT_COMPARISONS_LIMIT,
+) -> list[SavedComparisonResponse]:
+    """Return the ``limit`` newest saved comparisons for ``user_id``.
+
+    Mirrors :func:`list_comparisons` (same ordering, projection and batched
+    player-name resolution) but reads only the newest ``limit`` documents.
+    """
+    repository = ComparisonRepository(database)
+    try:
+        documents = await repository.list_recent_by_user(user_id, limit=limit)
+    except PyMongoError as error:
+        logger.warning(
+            "Recent saved comparison listing failed (%s)",
             type(error).__name__,
         )
         raise SavedComparisonUnavailableError from error

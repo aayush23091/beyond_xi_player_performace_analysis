@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, status, HTTPException
+from fastapi import APIRouter, Depends, Query, status, HTTPException
 from pymongo.asynchronous.database import AsyncDatabase
 
 from app.api.deps.auth import get_current_user, get_settings
@@ -15,11 +15,21 @@ from app.schemas.comparison import (
     SavedComparisonListResponse,
     SavedComparisonResponse,
 )
+from app.schemas.predictions import (
+    PredictionHistoryFormat,
+    PredictionHistoryResponse,
+)
 from app.services.auth import AuthService
 from app.services.player_comparison import (
     ComparisonValidationError,
     PlayerComparisonUnavailableError,
     UnknownPlayerError,
+)
+from app.services.prediction_history import (
+    DEFAULT_PAGE_SIZE,
+    MAX_PAGE_SIZE,
+    PredictionHistoryUnavailableError,
+    get_prediction_history,
 )
 from app.services.saved_comparisons import (
     SavedComparisonUnavailableError,
@@ -29,6 +39,8 @@ from app.services.saved_comparisons import (
 )
 from app.repositories.favorites import FavoriteRepository
 from app.repositories.players import player_exists
+from app.schemas.dashboard import DashboardResponse
+from app.services.dashboard import DashboardUnavailableError, get_dashboard
 
 logger = logging.getLogger(__name__)
 
@@ -104,6 +116,80 @@ async def delete_favorite(
     if not deleted:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Favorite not found")
     return None
+
+
+# ---------------------------------------------------------------------------
+# Personal dashboard
+# ---------------------------------------------------------------------------
+
+
+@router.get(
+    "/me/dashboard",
+    response_model=DashboardResponse,
+    responses={
+        401: {"description": "Not authenticated"},
+        503: {"description": "Dashboard data unavailable"},
+    },
+)
+async def get_my_dashboard(
+    current_user: Annotated[dict[str, Any], Depends(get_current_user)],
+    database: Annotated[AsyncDatabase[dict[str, Any]], Depends(get_database)],
+) -> DashboardResponse:
+    """Return the authenticated user's personal dashboard overview.
+
+    Every personal metric and recent-activity list is scoped to the token's
+    owner (``current_user['_id']``). No user identifier is accepted from the
+    query string or request body, and platform-wide statistics are never mixed
+    in -- those remain on the public ``/api/v1/overview`` endpoint.
+    """
+    try:
+        return await get_dashboard(database, current_user=current_user)
+    except DashboardUnavailableError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Dashboard data unavailable",
+        ) from error
+
+
+# ---------------------------------------------------------------------------
+# Prediction history
+# ---------------------------------------------------------------------------
+
+
+@router.get(
+    "/me/predictions",
+    response_model=PredictionHistoryResponse,
+    responses={
+        401: {"description": "Not authenticated"},
+        503: {"description": "Prediction history unavailable"},
+    },
+)
+async def list_my_predictions(
+    current_user: Annotated[dict[str, Any], Depends(get_current_user)],
+    database: Annotated[AsyncDatabase[dict[str, Any]], Depends(get_database)],
+    page: Annotated[int, Query(ge=1)] = 1,
+    page_size: Annotated[int, Query(ge=1, le=MAX_PAGE_SIZE)] = DEFAULT_PAGE_SIZE,
+    format: Annotated[PredictionHistoryFormat, Query()] = "all",
+) -> PredictionHistoryResponse:
+    """List the authenticated user's non-expired predictions, newest first.
+
+    Ownership is derived exclusively from ``current_user['_id']``; anonymous
+    predictions (stored with ``user_id: null``) and expired records are never
+    returned, even if TTL cleanup has not run yet.
+    """
+    try:
+        return await get_prediction_history(
+            database,
+            user_id=current_user["_id"],
+            page=page,
+            page_size=page_size,
+            format_filter=None if format == "all" else format,
+        )
+    except PredictionHistoryUnavailableError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Prediction history unavailable",
+        ) from error
 
 
 # ---------------------------------------------------------------------------

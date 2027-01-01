@@ -25,6 +25,28 @@ class FavoriteRepository:
         cursor = self._collection.find({"user_id": user_id}).sort("created_at", -1)
         return [self._normalize_created_at(doc) async for doc in cursor]
 
+    async def count_by_user(self, user_id: Any) -> int:
+        """Count favorites owned by ``user_id`` via a MongoDB count."""
+        return int(await self._collection.count_documents({"user_id": user_id}))
+
+    async def list_recent_by_user(
+        self,
+        user_id: Any,
+        *,
+        limit: int,
+    ) -> list[dict[str, Any]]:
+        """Return the ``limit`` newest favorites for ``user_id``.
+
+        Sorted newest-first on ``created_at`` with ``_id`` as a deterministic
+        tie-break, matching the listing order used by the dashboard.
+        """
+        cursor = (
+            self._collection.find({"user_id": user_id})
+            .sort([("created_at", -1), ("_id", -1)])
+            .limit(limit)
+        )
+        return [self._normalize_created_at(doc) async for doc in cursor]
+
     async def find_one(self, user_id: Any, player_id: str) -> dict[str, Any] | None:
         document = await self._collection.find_one(
             {"user_id": user_id, "player_id": player_id}

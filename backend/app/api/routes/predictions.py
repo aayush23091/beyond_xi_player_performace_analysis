@@ -2,17 +2,19 @@ from __future__ import annotations
 
 import uuid
 from datetime import date, datetime, timezone
+from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pymongo.asynchronous.database import AsyncDatabase
 
+from app.api.deps.auth import get_optional_current_user
 from app.data.parquet_catalog import (
     ParquetCacheError,
     get_parquet_catalog,
 )
 from app.data.model_loader import ModelMetadata, ModelRegistryError
 from app.db.mongodb import get_database
-from app.repositories.predictions import PredictionRepository
+from app.repositories.predictions import PredictionRepository, parse_user_object_id
 from app.schemas.predictions import (
     MatchFormat,
     ModelProvenance,
@@ -104,6 +106,7 @@ def _result_to_response(result: PredictionResult) -> PredictionResponse:
     response_model=PredictionResponse,
     status_code=status.HTTP_201_CREATED,
     responses={
+        401: {"description": "Supplied bearer token is invalid or expired"},
         404: {"description": "Player not found"},
         409: {"description": "No compatible model or feature schema for the requested format"},
         422: {"description": "Invalid prediction context"},
@@ -113,7 +116,10 @@ def _result_to_response(result: PredictionResult) -> PredictionResponse:
 )
 async def create_prediction(
     request: PredictionRequest,
-    database: AsyncDatabase[dict[str, any]] = Depends(get_database),
+    database: Annotated[AsyncDatabase[dict[str, Any]], Depends(get_database)],
+    current_user: Annotated[
+        dict[str, Any] | None, Depends(get_optional_current_user)
+    ] = None,
 ) -> PredictionResponse:
     try:
         catalog = get_parquet_catalog()
@@ -149,6 +155,14 @@ async def create_prediction(
 
     context = _build_prediction_context(request)
 
+    # Ownership comes exclusively from the validated bearer token; anonymous
+    # requests (no token) keep their existing behavior with no owner.
+    owner_id = (
+        parse_user_object_id(current_user["_id"])
+        if current_user is not None
+        else None
+    )
+
     try:
         service.validate_forward_only(context)
     except PredictionValidationError as error:
@@ -158,7 +172,7 @@ async def create_prediction(
         ) from error
 
     try:
-        result = await service.predict(context)
+        result = await service.predict(context, user_id=owner_id)
     except PredictionContextError as error:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

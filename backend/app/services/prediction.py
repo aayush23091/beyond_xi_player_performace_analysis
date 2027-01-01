@@ -147,7 +147,9 @@ class PredictionService:
         self._feature_builder.validate_forward_only(context)
 
     def build_prediction(
-        self, context: PredictionContext
+        self,
+        context: PredictionContext,
+        user_id: Any = None,
     ) -> tuple[PredictionResult, dict[str, Any]]:
         """Synchronous CPU-bound stage: build features, infer, explain, document.
 
@@ -155,6 +157,10 @@ class PredictionService:
         prediction document. Model inference and SHAP execution run here and are
         expected to be executed off the application event loop (e.g. via
         ``asyncio.to_thread``) by the caller.
+
+        ``user_id`` is the authenticated owner's MongoDB ``_id`` (already
+        normalized by the route via ``parse_user_object_id``) or ``None`` for
+        an anonymous prediction. It is never derived from the request body.
 
         Any failure in feature building, inference, or validation raises an
         application-level error. Explanation failures are recorded in the result
@@ -271,6 +277,10 @@ class PredictionService:
             "explanation_error_code": explanation_error_code,
             "explanation": self._serialize_explanation(explanation) if explanation else None,
         }
+        # Ownership: authenticated predictions store the user's ObjectId;
+        # anonymous predictions store an explicit null so the field is uniform
+        # and can be indexed/scanned without a missing-field special case.
+        prediction_doc["user_id"] = user_id
 
         result = PredictionResult(
             prediction_id=prediction_id,
@@ -301,7 +311,9 @@ class PredictionService:
         )
         return result, prediction_doc
 
-    async def predict(self, context: PredictionContext) -> PredictionResult:
+    async def predict(
+        self, context: PredictionContext, user_id: Any = None
+    ) -> PredictionResult:
         """Execute a full prediction asynchronously.
 
         Orchestrates the synchronous CPU-bound stage (feature building, model
@@ -309,13 +321,18 @@ class PredictionService:
         document by awaiting the async repository directly on the application
         event loop that owns the AsyncMongoClient.
 
+        ``user_id`` optionally associates the persisted document with an
+        authenticated owner. Defaults to ``None`` for anonymous predictions.
+
         The result is returned only after the prediction document has been
         acknowledged by MongoDB. Any failure in feature building, inference,
         validation, or persistence raises an application-level error.
         Explanation failures do not fail the prediction; they are recorded
         in the result with status "unavailable".
         """
-        result, document = await asyncio.to_thread(self.build_prediction, context)
+        result, document = await asyncio.to_thread(
+            self.build_prediction, context, user_id
+        )
 
         try:
             await self._repository.insert_prediction(document)

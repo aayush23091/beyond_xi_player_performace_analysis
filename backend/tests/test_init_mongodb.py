@@ -97,7 +97,7 @@ def test_initialization_is_idempotent_and_creates_requested_indexes() -> None:
         ("format", 1),
     )
     assert next(iter(database["player_statistics"].indexes))[1] == ()
-    assert len(database["predictions"].indexes) == 3
+    assert len(database["predictions"].indexes) == 5
     prediction_indexes = {
         keys: dict(options)
         for keys, options in database["predictions"].indexes
@@ -108,6 +108,11 @@ def test_initialization_is_idempotent_and_creates_requested_indexes() -> None:
         "name": "expires_at_ttl",
     }
     assert prediction_indexes[(("player_id", 1), ("format", 1))] == {}
+    # Owner-scoped prediction history indexes.
+    assert prediction_indexes[(("user_id", 1), ("generated_at", -1))] == {}
+    assert prediction_indexes[
+        (("user_id", 1), ("format", 1), ("generated_at", -1))
+    ] == {}
     assert len(database["model_metadata"].indexes) == 1
     assert next(iter(database["model_metadata"].indexes))[0] == (
         ("format", 1),

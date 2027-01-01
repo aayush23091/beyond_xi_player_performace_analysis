@@ -6,7 +6,7 @@ from typing import Any
 
 from fastapi import FastAPI
 from pydantic import ValidationError
-from pymongo import ASCENDING
+from pymongo import ASCENDING, DESCENDING
 from pymongo.asynchronous.database import AsyncDatabase
 
 from app.core.config import Settings
@@ -89,6 +89,14 @@ async def _ensure_predictions_indexes(
     await collection.create_index([("generated_at", ASCENDING)])
     await collection.create_index(
         [("player_id", ASCENDING), ("format", ASCENDING)],
+    )
+    # Personal prediction history: owner-scoped, newest-first, optional format
+    # filter. Anonymous documents store ``user_id: null`` and never match.
+    await collection.create_index(
+        [("user_id", ASCENDING), ("generated_at", DESCENDING)],
+    )
+    await collection.create_index(
+        [("user_id", ASCENDING), ("format", ASCENDING), ("generated_at", DESCENDING)],
     )
 
     ttl_name = "expires_at_ttl"

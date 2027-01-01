@@ -2,12 +2,13 @@ from __future__ import annotations
 
 from typing import Literal, Optional
 
-from datetime import date
+from datetime import date, datetime
 
 from pydantic import BaseModel, Field, field_validator
 
 
 MatchFormat = Literal["test", "odi", "t20i"]
+PredictionHistoryFormat = Literal["all", "test", "odi", "t20i"]
 
 
 class PredictionRequest(BaseModel):
@@ -118,3 +119,42 @@ class PredictionResponse(BaseModel):
                 },
             }
         }
+
+
+class PredictionHistoryItem(BaseModel):
+    """One persisted prediction as exposed in a user's personal history.
+
+    Only fields that exist in the stored prediction document are returned.
+    Internal fields (raw ``_id``, ``user_id``, model/provenance details,
+    SHAP explanation, feature schema hashes) are never part of this contract.
+    """
+
+    prediction_id: str
+    player_id: str
+    player_name: Optional[str] = None
+    format: MatchFormat
+    match_start_date: str
+    innings_number: int
+    opposition_team_id: Optional[str] = None
+    venue_id: Optional[str] = None
+    venue_name: Optional[str] = None
+    predicted_runs: float
+    generated_at: datetime
+    expires_at: datetime
+
+
+class PredictionHistorySummary(BaseModel):
+    """Dashboard-compatible summary of the user's active predictions."""
+
+    active_predictions: int
+    format_distribution: dict[str, int] = Field(default_factory=dict)
+    recent_predictions: list[PredictionHistoryItem] = Field(default_factory=list)
+
+
+class PredictionHistoryResponse(BaseModel):
+    items: list[PredictionHistoryItem]
+    total: int
+    page: int
+    page_size: int
+    total_pages: int
+    summary: PredictionHistorySummary

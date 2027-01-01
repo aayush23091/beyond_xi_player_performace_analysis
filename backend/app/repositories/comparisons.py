@@ -76,6 +76,38 @@ class ComparisonRepository:
             async for document in cursor
         ]
 
+    async def count_by_user(self, user_id: Any) -> int:
+        """Count saved comparisons owned by ``user_id`` via a MongoDB count."""
+        return int(
+            await self._collection.count_documents(
+                {"user_id": parse_user_object_id(user_id)}
+            )
+        )
+
+    async def list_recent_by_user(
+        self,
+        user_id: Any,
+        *,
+        limit: int,
+    ) -> list[dict[str, Any]]:
+        """Return the ``limit`` newest saved comparisons for ``user_id``.
+
+        Same ordering as :meth:`list_by_user` so the dashboard's recent list
+        is a prefix of the full listing.
+        """
+        cursor = (
+            self._collection.find(
+                {"user_id": parse_user_object_id(user_id)},
+                PROJECTION,
+            )
+            .sort([("created_at", -1), ("_id", -1)])
+            .limit(limit)
+        )
+        return [
+            self._normalize_timestamps(document)
+            async for document in cursor
+        ]
+
     async def find_by_signature(
         self,
         user_id: Any,
