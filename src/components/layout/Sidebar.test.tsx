@@ -2,13 +2,16 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import DashboardLayout from '../../layouts/DashboardLayout'
+import { AuthProvider } from '../../features/auth/AuthContext'
 import { SIDEBAR_STORAGE_KEY } from './sidebarState'
 
 function renderDashboard(initialPage?: string) {
   const entry = initialPage ? `/dashboard?page=${initialPage}` : '/dashboard'
   return render(
     <MemoryRouter initialEntries={[entry]}>
-      <DashboardLayout>{(activePage) => <div data-testid="page">{activePage}</div>}</DashboardLayout>
+      <AuthProvider>
+        <DashboardLayout>{(activePage) => <div data-testid="page">{activePage}</div>}</DashboardLayout>
+      </AuthProvider>
     </MemoryRouter>,
   )
 }

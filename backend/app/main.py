@@ -10,6 +10,7 @@ from pymongo.errors import PyMongoError
 
 from app.api.routes.analytics import router as analytics_router
 from app.api.routes.auth import router as auth_router
+from app.api.routes.users import router as users_router
 from app.api.routes.health import router as health_router
 from app.api.routes.matches import router as matches_router
 from app.api.routes.overview import router as overview_router
@@ -105,6 +106,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     application.include_router(health_router, prefix="/api/v1")
     application.include_router(auth_router, prefix="/api/v1")
+    application.include_router(users_router, prefix="/api/v1")
     application.include_router(analytics_router, prefix="/api/v1")
     application.include_router(matches_router, prefix="/api/v1")
     application.include_router(overview_router, prefix="/api/v1")

@@ -12,7 +12,7 @@ from app.core.security import (
     verify_password,
 )
 from app.repositories.users import UserRepository
-from app.schemas.auth import RegisterRequest, UserResponse
+from app.schemas.auth import ChangePasswordRequest, RegisterRequest, UpdateProfileRequest, UserResponse
 
 
 # Hash of a dummy password that is never a real user password. Used so that
@@ -55,6 +55,24 @@ class AuthService:
         if user is None or not password_ok:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
         return user
+
+    async def update_profile(self, user_id: str, full_name: str) -> dict[str, Any]:
+        user = await self._repo.find_by_id(user_id)
+        if user is None:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+        updated = await self._repo.update_full_name(user_id, full_name.strip())
+        return updated if updated is not None else user
+
+    async def change_password(self, user_id: str, payload: ChangePasswordRequest) -> None:
+        user = await self._repo.find_by_id(user_id)
+        if user is None:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+        if not verify_password(payload.current_password, user.get("password_hash", "")):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Current password is incorrect")
+        if payload.current_password == payload.new_password:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="New password must differ from current password")
+        new_hash = hash_password(payload.new_password)
+        await self._repo.update_password_hash(user_id, new_hash)
 
     async def get_user_by_id(self, user_id: str) -> dict[str, Any] | None:
         return await self._repo.find_by_id(user_id)

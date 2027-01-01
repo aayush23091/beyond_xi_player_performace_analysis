@@ -1,10 +1,11 @@
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
-import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useState, type FormEvent } from 'react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { AuthAlert } from '../../components/auth/AuthAlert'
 import { AuthField } from '../../components/auth/AuthField'
 import { AuthSubmit } from '../../components/auth/AuthSubmit'
 import { useAuth } from '../../features/auth/AuthContext'
+import { buildSafeRedirectPath } from '../../features/auth/redirectUtils'
 import { getApiErrorMessage } from '../../lib/apiErrors'
 import { AuthShell, AuthLoadingScreen } from '../Auth/AuthShell'
 
@@ -33,6 +34,8 @@ function validateLogin(email: string, password: string): LoginErrors {
 function LoginPage() {
   const { login, status } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const from = buildSafeRedirectPath(location.state?.from as string | null)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -40,11 +43,13 @@ function LoginPage() {
   const [formError, setFormError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
-  useEffect(() => {
-    if (status === 'authenticated') {
-      navigate('/dashboard', { replace: true })
-    }
-  }, [navigate, status])
+  if (status === 'authenticated') {
+    return <Navigate to={from} replace />
+  }
+
+  if (status === 'loading') {
+    return <AuthLoadingScreen />
+  }
 
   function updateEmail(value: string) {
     setEmail(value)
@@ -75,15 +80,11 @@ function LoginPage() {
     try {
       await login({ email: email.trim(), password })
       setSubmitting(false)
-      navigate('/dashboard', { replace: true })
+      navigate(from, { replace: true })
     } catch (error) {
       setSubmitting(false)
       setFormError(getApiErrorMessage(error))
     }
-  }
-
-  if (status === 'loading') {
-    return <AuthLoadingScreen />
   }
 
   return (

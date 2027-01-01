@@ -23,6 +23,7 @@ interface AuthContextValue {
   status: AuthStatus
   isAuthenticated: boolean
   isInitializing: boolean
+  isAdmin: boolean
   login: (credentials: LoginRequest) => Promise<UserResponse>
   signup: (payload: RegisterRequest) => Promise<UserResponse>
   logout: () => Promise<void>
@@ -147,6 +148,7 @@ export function AuthProvider({
     status,
     isAuthenticated: status === 'authenticated' && user !== null,
     isInitializing: status === 'loading',
+    isAdmin: status === 'authenticated' && user?.role === 'admin',
     login,
     signup,
     logout,

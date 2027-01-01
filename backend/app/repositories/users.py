@@ -34,6 +34,34 @@ class UserRepository:
         await self._collection.insert_one(document)
         return document
 
+    async def update_full_name(self, user_id: str, full_name: str) -> dict[str, Any] | None:
+        from bson import ObjectId
+
+        try:
+            oid = ObjectId(user_id)
+        except Exception:
+            oid = None
+        filt = {"_id": oid} if oid is not None else {"_id": user_id}
+        from datetime import datetime, timezone
+
+        await self._collection.update_one(
+            filt, {"$set": {"full_name": full_name, "updated_at": datetime.now(timezone.utc)}}
+        )
+        return await self.find_by_id(user_id)
+
+    async def update_password_hash(self, user_id: str, password_hash: str) -> None:
+        from bson import ObjectId
+        from datetime import datetime, timezone
+
+        try:
+            oid = ObjectId(user_id)
+        except Exception:
+            oid = None
+        filt = {"_id": oid} if oid is not None else {"_id": user_id}
+        await self._collection.update_one(
+            filt, {"$set": {"password_hash": password_hash, "updated_at": datetime.now(timezone.utc)}}
+        )
+
     async def create_user(
         self, *, full_name: str, email: str, password_hash: str
     ) -> dict[str, Any]:

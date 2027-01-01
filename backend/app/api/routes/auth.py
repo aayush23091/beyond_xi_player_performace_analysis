@@ -10,6 +10,7 @@ from app.core.config import Settings
 from app.core.security import create_access_token
 from app.db.mongodb import get_database
 from app.schemas.auth import (
+    ChangePasswordRequest,
     LoginRequest,
     LogoutResponse,
     RegisterRequest,
@@ -68,6 +69,16 @@ async def me(
     current_user: Annotated[dict[str, Any], Depends(get_current_user)],
 ) -> UserResponse:
     return _to_user_response(current_user)
+
+
+@router.post("/change-password", status_code=status.HTTP_204_NO_CONTENT)
+async def change_password(
+    payload: ChangePasswordRequest,
+    current_user: Annotated[dict[str, Any], Depends(get_current_user)],
+    database: Annotated[AsyncDatabase[dict[str, Any]], Depends(get_database)],
+) -> None:
+    service = AuthService(database)
+    await service.change_password(str(current_user["_id"]), payload)
 
 
 @router.post("/logout", response_model=LogoutResponse)

@@ -1,7 +1,14 @@
-import { ChevronDown, Menu, UserRound } from 'lucide-react'
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { ChevronDown, LogOut, Menu, UserRound } from 'lucide-react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import FormatSelector, { type CricketFormat } from './FormatSelector'
 import SearchBar from './SearchBar'
+import { useAuth } from '../../features/auth/AuthContext'
 import { useSidebarContext } from './sidebarState'
 
 interface HeaderProps {
@@ -10,7 +17,18 @@ interface HeaderProps {
   onFormatChange: (format: CricketFormat) => void
 }
 
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter((part) => part.length > 0)
+    .map((part) => part.charAt(0).toUpperCase())
+    .slice(0, 2)
+    .join('') || 'AR'
+}
+
 function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
+  const { user, status, logout } = useAuth()
+  const navigate = useNavigate()
   const [searchValue, setSearchValue] = useState('')
   const [profileOpen, setProfileOpen] = useState(false)
   const profileRef = useRef<HTMLDivElement>(null)
@@ -29,6 +47,10 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
     isPlayerPrediction ||
     isHistoricalAnalytics
 
+  const isAuthenticated = status === 'authenticated' && user !== null
+  const displayName = user?.full_name ?? 'Analyst'
+  const roleLabel = user?.role === 'admin' ? 'Administrator' : 'Analyst'
+
   useEffect(() => {
     function dismissProfile(event: PointerEvent) {
       if (!profileRef.current?.contains(event.target as Node)) {
@@ -44,6 +66,82 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
     if (event.key === 'Escape') {
       setProfileOpen(false)
     }
+  }
+
+  async function handleLogout(event: React.MouseEvent) {
+    event.preventDefault()
+    setProfileOpen(false)
+    try {
+      await logout()
+    } catch {
+      // Logout is stateless; the client session is cleared even if the request
+      // fails or the token is already invalid.
+    }
+    navigate('/', { replace: true })
+  }
+
+  function renderGuestControls() {
+    return (
+      <>
+        <Link
+          to="/login"
+          className="control inline-flex h-9 items-center gap-2 rounded-control px-3 text-caption text-ink hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+        >
+          Sign in
+        </Link>
+        <Link
+          to="/signup"
+          className="control inline-flex h-9 items-center gap-2 rounded-control bg-forest px-4 text-caption font-medium text-white hover:bg-olive-slate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+        >
+          Create account
+        </Link>
+      </>
+    )
+  }
+
+  function renderAccountControls() {
+    return (
+      <div ref={profileRef} className="relative" onKeyDown={handleProfileKeyDown}>
+        <button
+          type="button"
+          aria-expanded={profileOpen}
+          aria-haspopup="dialog"
+          onClick={() => setProfileOpen((open) => !open)}
+          className="control flex h-9 items-center gap-2 px-2 text-caption transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+        >
+          <span className="flex size-6 items-center justify-center rounded bg-forest text-micro font-medium text-white">
+            {initials(displayName)}
+          </span>
+          <span className="hidden sm:inline">{displayName}</span>
+          <ChevronDown aria-hidden="true" size={13} strokeWidth={1.8} />
+        </button>
+        {profileOpen && (
+          <div
+            role="dialog"
+            aria-label="Account"
+            className="absolute right-0 top-full mt-2 w-52 rounded-panel border border-border-default bg-white p-4 shadow-popover"
+          >
+            <div className="flex items-center gap-3">
+              <span className="flex size-9 items-center justify-center rounded-md bg-forest text-white">
+                <UserRound aria-hidden="true" size={17} strokeWidth={1.7} />
+              </span>
+              <div>
+                <p className="text-caption font-medium text-ink">{displayName}</p>
+                <p className="mt-0.5 text-micro text-muted">{roleLabel}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="control w-full flex items-center gap-2 rounded-control px-3 text-caption text-ink hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+            >
+              <LogOut aria-hidden="true" size={15} strokeWidth={1.8} />
+              Sign out
+            </button>
+          </div>
+        )}
+      </div>
+    )
   }
 
   return (
@@ -105,38 +203,7 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
             <FormatSelector value={format} onChange={onFormatChange} />
           </>
         )}
-        <div ref={profileRef} className="relative" onKeyDown={handleProfileKeyDown}>
-          <button
-            type="button"
-            aria-expanded={profileOpen}
-            aria-haspopup="dialog"
-            onClick={() => setProfileOpen((open) => !open)}
-            className="control flex h-9 items-center gap-2 px-2 text-caption transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
-          >
-            <span className="flex size-6 items-center justify-center rounded bg-forest text-micro font-medium text-white">
-              AR
-            </span>
-            <span className="hidden sm:inline">Analyst</span>
-            <ChevronDown aria-hidden="true" size={13} strokeWidth={1.8} />
-          </button>
-          {profileOpen && (
-            <div
-              role="dialog"
-              aria-label="Analyst profile"
-              className="absolute right-0 top-full mt-2 w-52 rounded-panel border border-border-default bg-white p-4 shadow-popover"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-md bg-forest text-white">
-                  <UserRound aria-hidden="true" size={17} strokeWidth={1.7} />
-                </span>
-                <div>
-                  <p className="text-caption font-medium text-ink">Analyst</p>
-                  <p className="mt-0.5 text-micro text-muted">Cricket Intelligence</p>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
+        {status === 'loading' ? null : isAuthenticated ? renderAccountControls() : renderGuestControls()}
       </div>
     </header>
   )

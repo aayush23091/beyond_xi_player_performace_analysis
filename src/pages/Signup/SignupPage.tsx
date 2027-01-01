@@ -1,10 +1,11 @@
 import { ArrowRight, Check, Eye, EyeOff, X } from 'lucide-react'
-import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useState, type FormEvent } from 'react'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { AuthAlert } from '../../components/auth/AuthAlert'
 import { AuthField } from '../../components/auth/AuthField'
 import { AuthSubmit } from '../../components/auth/AuthSubmit'
 import { AuthAccountCreatedError, useAuth } from '../../features/auth/AuthContext'
+import { buildSafeRedirectPath } from '../../features/auth/redirectUtils'
 import { getApiErrorMessage } from '../../lib/apiErrors'
 import { AuthShell, AuthLoadingScreen } from '../Auth/AuthShell'
 
@@ -143,6 +144,8 @@ function PasswordRules({
 function SignupPage() {
   const { signup, status } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const from = buildSafeRedirectPath(location.state?.from as string | null)
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -154,11 +157,9 @@ function SignupPage() {
   const [accountCreated, setAccountCreated] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
-  useEffect(() => {
-    if (status === 'authenticated') {
-      navigate('/dashboard', { replace: true })
-    }
-  }, [navigate, status])
+  if (status === 'authenticated') {
+    return <Navigate to={from} replace />
+  }
 
   if (status === 'loading') {
     return <AuthLoadingScreen />
@@ -224,7 +225,7 @@ function SignupPage() {
         confirm_password: confirmPassword,
       })
       setSubmitting(false)
-      navigate('/dashboard', { replace: true })
+      navigate(from, { replace: true })
     } catch (error) {
       setSubmitting(false)
       if (error instanceof AuthAccountCreatedError) {
