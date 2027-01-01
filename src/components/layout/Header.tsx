@@ -1,4 +1,4 @@
-import { ChevronDown, LogOut, Menu, UserRound } from 'lucide-react'
+import { ChevronDown, LogOut, Menu, Settings, UserRound } from 'lucide-react'
 import {
   useEffect,
   useRef,
@@ -39,6 +39,9 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
   const isPlayerComparison = pageTitle === 'Player Comparison'
   const isPlayerPrediction = pageTitle === 'Performance Prediction'
   const isHistoricalAnalytics = pageTitle === 'Historical Analytics'
+  const isProfile = pageTitle === 'Profile'
+  const isSettings = pageTitle === 'Settings'
+  const isAccountPage = isProfile || isSettings
   const isAboutProject = pageTitle === 'About the Project'
   const isSamplePage =
     isPlayerExplorer ||
@@ -130,6 +133,24 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
                 <p className="mt-0.5 text-micro text-muted">{roleLabel}</p>
               </div>
             </div>
+            <div className="mt-3 flex flex-col gap-1 border-t border-border-subtle pt-2">
+              <Link
+                to="/dashboard/profile"
+                onClick={() => setProfileOpen(false)}
+                className="flex items-center gap-2 rounded-control px-3 py-2 text-caption text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+              >
+                <UserRound aria-hidden="true" size={14} strokeWidth={1.8} />
+                Profile
+              </Link>
+              <Link
+                to="/dashboard/settings"
+                onClick={() => setProfileOpen(false)}
+                className="flex items-center gap-2 rounded-control px-3 py-2 text-caption text-ink transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+              >
+                <Settings aria-hidden="true" size={14} strokeWidth={1.8} />
+                Settings
+              </Link>
+            </div>
             <button
               type="button"
               onClick={handleLogout}
@@ -192,6 +213,10 @@ function Header({ pageTitle, format, onFormatChange }: HeaderProps) {
         {isAboutProject ? (
           <span className="rounded-control bg-sand px-2 py-1 text-micro text-muted">
             Methodology &amp; Scope
+          </span>
+        ) : isAccountPage ? (
+          <span className="rounded-control bg-sand px-2 py-1 text-micro text-muted">
+            Account
           </span>
         ) : isSamplePage ? (
           <span className="rounded-control bg-sand px-2 py-1 text-micro text-muted">

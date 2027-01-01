@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import type { CricketFormat } from '../components/layout/FormatSelector'
 import Header from '../components/layout/Header'
 import Sidebar from '../components/layout/Sidebar'
@@ -10,6 +10,8 @@ import {
 } from '../components/layout/sidebarState'
 
 interface DashboardLayoutProps {
+  /** Renders a dedicated account route instead of deriving the page from query params. */
+  activePageOverride?: string
   children?: (
     activePage: string,
     onNavigate: (page: string, playerId?: string) => void,
@@ -35,10 +37,13 @@ const slugPages: Record<string, string> = Object.fromEntries(
  * Used by every dashboard route (user, admin, coach, player/profile, workout,
  * analytics pages): the sidebar is rendered once here, not per page.
  */
-function DashboardLayout({ children }: DashboardLayoutProps) {
-  const [searchParams, setSearchParams] = useSearchParams()
+function DashboardLayout({ activePageOverride, children }: DashboardLayoutProps) {
+  const [searchParams] = useSearchParams()
+  const navigate = useNavigate()
   const requestedPage = searchParams.get('page')
-  const activePage = slugPages[requestedPage ?? ''] ??
+  const activePage =
+    activePageOverride ??
+    slugPages[requestedPage ?? ''] ??
     (requestedPage === 'about' ? 'About the Project' : 'Overview')
   const [format, setFormat] = useState<CricketFormat>('All Formats')
 
@@ -64,12 +69,18 @@ function DashboardLayout({ children }: DashboardLayoutProps) {
   const isPerformancePrediction = activePage === 'Performance Prediction'
 
   function navigateTo(page: string, playerId?: string) {
-    const nextParams = new URLSearchParams(searchParams)
-    if (page === 'Overview') nextParams.delete('page')
-    else nextParams.set('page', pageSlugs[page] ?? 'overview')
-    if (playerId) nextParams.set('player', playerId)
-    else if (page !== 'Player Profile') nextParams.delete('player')
-    setSearchParams(nextParams)
+    if (page === 'Profile') {
+      navigate('/dashboard/profile')
+    } else if (page === 'Settings') {
+      navigate('/dashboard/settings')
+    } else {
+      const nextParams = new URLSearchParams(searchParams)
+      if (page === 'Overview') nextParams.delete('page')
+      else nextParams.set('page', pageSlugs[page] ?? 'overview')
+      if (playerId) nextParams.set('player', playerId)
+      else if (page !== 'Player Profile') nextParams.delete('player')
+      navigate(`/dashboard${nextParams.toString() ? `?${nextParams.toString()}` : ''}`)
+    }
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 

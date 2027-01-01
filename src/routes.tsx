@@ -1,6 +1,9 @@
 import { Route, Routes } from 'react-router-dom'
 import { useSearchParams } from 'react-router-dom'
 import DashboardLayout from './layouts/DashboardLayout'
+import { RequireAuth } from './features/auth/RequireAuth'
+import ProfilePage from './pages/Profile/ProfilePage'
+import SettingsPage from './pages/Settings/SettingsPage'
 import OverviewPage from './pages/Overview/OverviewPage'
 import PlayerComparisonPage from './pages/PlayerComparison/PlayerComparisonPage'
 import PlayerExplorerPage from './pages/PlayerExplorer/PlayerExplorerPage'
@@ -53,6 +56,26 @@ export function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
       <Route path="/dashboard" element={<DashboardApp />} />
+      <Route
+        path="/dashboard/profile"
+        element={
+          <RequireAuth>
+            <DashboardLayout activePageOverride="Profile">
+              {() => <ProfilePage />}
+            </DashboardLayout>
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/dashboard/settings"
+        element={
+          <RequireAuth>
+            <DashboardLayout activePageOverride="Settings">
+              {() => <SettingsPage />}
+            </DashboardLayout>
+          </RequireAuth>
+        }
+      />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )

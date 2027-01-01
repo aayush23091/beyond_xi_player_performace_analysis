@@ -5,10 +5,12 @@ vi.mock('./env', () => ({
 }))
 
 import {
+  changePassword,
   getCurrentUser,
   loginUser,
   logoutUser,
   registerUser,
+  updateProfile,
 } from './auth'
 
 const baseUrl = 'http://127.0.0.1:8000/api/v1'
@@ -133,6 +135,71 @@ describe('auth API service', () => {
       role: 'user',
       created_at: null,
     })
+  })
+
+  it('updates the profile with the exact PATCH payload and returns the public user', async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({
+        id: 'user-1',
+        full_name: 'New Name',
+        email: 'aayush@example.com',
+        role: 'user',
+        created_at: '2026-12-30T00:00:00Z',
+      }),
+    )
+
+    const user = await updateProfile('token-123', { full_name: 'New Name' })
+
+    expect(user).toEqual({
+      id: 'user-1',
+      full_name: 'New Name',
+      email: 'aayush@example.com',
+      role: 'user',
+      created_at: '2026-12-30T00:00:00Z',
+    })
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(String(url)).toBe(`${baseUrl}/users/me`)
+    expect(init.method).toBe('PATCH')
+    expect(init.headers).toMatchObject({ Authorization: 'Bearer token-123' })
+    expect(JSON.parse(init.body as string)).toEqual({ full_name: 'New Name' })
+  })
+
+  it('changes the password with the exact request schema and accepts 204', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 204 }))
+
+    await expect(
+      changePassword('token-123', {
+        current_password: 'OldPass1!',
+        new_password: 'NewPass1!',
+        confirm_password: 'NewPass1!',
+      }),
+    ).resolves.toBeUndefined()
+
+    const [url, init] = fetchMock.mock.calls[0]
+    expect(String(url)).toBe(`${baseUrl}/auth/change-password`)
+    expect(init.method).toBe('POST')
+    expect(init.headers).toMatchObject({ Authorization: 'Bearer token-123' })
+    expect(JSON.parse(init.body as string)).toEqual({
+      current_password: 'OldPass1!',
+      new_password: 'NewPass1!',
+      confirm_password: 'NewPass1!',
+    })
+  })
+
+  it('rejects malformed update profile payloads instead of guessing', async () => {
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({
+        id: 'user-1',
+        full_name: 'Aayush Sharma',
+        email: 'aayush@example.com',
+        role: 'superuser',
+        created_at: null,
+      }),
+    )
+
+    await expect(updateProfile('token-123', { full_name: 'Name' })).rejects.toThrow(
+      'Unexpected response format: invalid user payload',
+    )
   })
 
   it('logs out with a bodyless POST', async () => {

@@ -35,6 +35,12 @@ describe('getApiErrorMessage', () => {
     )
   })
 
+  it('formats a 400 detail message', () => {
+    expect(
+      getApiErrorMessage(new ApiError(400, 'Current password is incorrect')),
+    ).toBe('Current password is incorrect')
+  })
+
   it('maps network and timeout failures', () => {
     expect(getApiErrorMessage(new NetworkError(new TypeError('offline')))).toBe(
       'Network error. Check your connection and try again.',

@@ -152,6 +152,12 @@ describe('network failures', () => {
 })
 
 describe('unexpected response formats', () => {
+  it('returns undefined for a successful 204 response', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 204 }))
+
+    await expect(post('/auth/change-password', {})).resolves.toBeUndefined()
+  })
+
   it('throws when the response is not JSON', async () => {
     fetchMock.mockResolvedValueOnce(
       new Response('not json', {

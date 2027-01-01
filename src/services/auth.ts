@@ -1,8 +1,10 @@
 import { get, post, request } from '../lib/apiClient'
 import type {
+  ChangePasswordRequest,
   LoginRequest,
   RegisterRequest,
   TokenResponse,
+  UpdateProfileRequest,
   UserResponse,
 } from '../types/api'
 
@@ -79,6 +81,29 @@ export async function getCurrentUser(
     headers: { Authorization: `Bearer ${accessToken}` },
   })
   return parseUserResponse(response)
+}
+
+export async function updateProfile(
+  accessToken: string,
+  payload: UpdateProfileRequest,
+): Promise<UserResponse> {
+  const response = await request<unknown>('/users/me', {
+    method: 'PATCH',
+    body: payload,
+    headers: { Authorization: `Bearer ${accessToken}` },
+  })
+  return parseUserResponse(response)
+}
+
+export async function changePassword(
+  accessToken: string,
+  payload: ChangePasswordRequest,
+): Promise<void> {
+  await request<void>('/auth/change-password', {
+    method: 'POST',
+    body: payload,
+    headers: { Authorization: `Bearer ${accessToken}` },
+  })
 }
 
 export async function logoutUser(): Promise<{ message: string }> {

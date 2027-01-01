@@ -37,6 +37,12 @@ export function getApiErrorMessage(error: unknown): string {
         return 'Invalid email or password.'
       case 409:
         return 'An account with this email already exists.'
+      case 400: {
+        if (typeof error.detail === 'string') {
+          return humanizeValidationDetail(error.detail)
+        }
+        return 'The request could not be completed. Please try again.'
+      }
       case 422:
         return humanizeValidationDetail(error.detail)
       case 429:

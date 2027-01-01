@@ -9,12 +9,20 @@ import {
   type ReactNode,
 } from 'react'
 import {
+  changePassword as changePasswordRequest,
   getCurrentUser,
   loginUser,
   logoutUser,
   registerUser,
+  updateProfile as updateProfileRequest,
 } from '../../services/auth'
-import type { LoginRequest, RegisterRequest, UserResponse } from '../../types/api'
+import { ApiError } from '../../lib/apiClient'
+import type {
+  ChangePasswordRequest,
+  LoginRequest,
+  RegisterRequest,
+  UserResponse,
+} from '../../types/api'
 
 type AuthStatus = 'loading' | 'authenticated' | 'unauthenticated'
 
@@ -27,6 +35,9 @@ interface AuthContextValue {
   login: (credentials: LoginRequest) => Promise<UserResponse>
   signup: (payload: RegisterRequest) => Promise<UserResponse>
   logout: () => Promise<void>
+  updateProfile: (fullName: string) => Promise<UserResponse>
+  changePassword: (payload: ChangePasswordRequest) => Promise<void>
+  resetSession: () => void
   getAccessToken: () => string | null
 }
 
@@ -59,7 +70,7 @@ export function AuthProvider({
   const tokenRef = useRef<string | null>(initialAccessToken)
   const initialTokenRef = useRef<string | null>(initialAccessToken)
 
-  const clearSession = useCallback(() => {
+  const resetSession = useCallback(() => {
     tokenRef.current = null
     setUser(null)
     setStatus('unauthenticated')
@@ -82,7 +93,7 @@ export function AuthProvider({
         setStatus('authenticated')
       } catch {
         if (cancelled) return
-        clearSession()
+        resetSession()
       }
     }
 
@@ -90,7 +101,7 @@ export function AuthProvider({
     return () => {
       cancelled = true
     }
-  }, [clearSession])
+  }, [resetSession])
 
   const login = useCallback(
     async (credentials: LoginRequest): Promise<UserResponse> => {
@@ -102,11 +113,11 @@ export function AuthProvider({
         setStatus('authenticated')
         return currentUser
       } catch (error) {
-        clearSession()
+        resetSession()
         throw error
       }
     },
-    [clearSession],
+    [resetSession],
   )
 
   const signup = useCallback(
@@ -124,11 +135,11 @@ export function AuthProvider({
         setStatus('authenticated')
         return currentUser
       } catch {
-        clearSession()
+        resetSession()
         throw new AuthAccountCreatedError()
       }
     },
-    [clearSession],
+    [resetSession],
   )
 
   const logout = useCallback(async () => {
@@ -138,8 +149,32 @@ export function AuthProvider({
       // Logout is stateless. The client-side session is authoritative, so it
       // is cleared even when the request fails or the token is already invalid.
     }
-    clearSession()
-  }, [clearSession])
+    resetSession()
+  }, [resetSession])
+
+  const updateProfile = useCallback(
+    async (fullName: string): Promise<UserResponse> => {
+      const accessToken = tokenRef.current
+      if (!accessToken) {
+        throw new ApiError(401, 'Unauthorized')
+      }
+      const updated = await updateProfileRequest(accessToken, { full_name: fullName })
+      setUser(updated)
+      return updated
+    },
+    [],
+  )
+
+  const changePassword = useCallback(
+    async (payload: ChangePasswordRequest): Promise<void> => {
+      const accessToken = tokenRef.current
+      if (!accessToken) {
+        throw new ApiError(401, 'Unauthorized')
+      }
+      await changePasswordRequest(accessToken, payload)
+    },
+    [],
+  )
 
   const getAccessToken = useCallback(() => tokenRef.current, [])
 
@@ -152,6 +187,9 @@ export function AuthProvider({
     login,
     signup,
     logout,
+    updateProfile,
+    changePassword,
+    resetSession,
     getAccessToken,
   }
 

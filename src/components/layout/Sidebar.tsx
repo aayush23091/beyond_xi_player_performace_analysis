@@ -6,6 +6,8 @@ import {
   LayoutDashboard,
   PanelLeftClose,
   PanelLeftOpen,
+  Settings,
+  UserRound,
   UsersRound,
   X,
 } from 'lucide-react'
@@ -18,6 +20,8 @@ const navigationItems = [
   { label: 'Player Comparison', icon: GitCompareArrows },
   { label: 'Performance Prediction', icon: ChartNoAxesCombined },
   { label: 'Historical Analytics', icon: History },
+  { label: 'Profile', icon: UserRound },
+  { label: 'Settings', icon: Settings },
 ] as const
 
 interface SidebarProps {
