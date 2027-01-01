@@ -21,6 +21,7 @@ COLLECTION_NAMES = (
     "player_statistics",
     "predictions",
     "model_metadata",
+    "favorites",
 )
 
 logger = logging.getLogger(__name__)
@@ -53,6 +54,13 @@ async def initialize_collections(
     await database["model_metadata"].create_index(
         [("format", ASCENDING), ("model_version", ASCENDING)],
         unique=True,
+    )
+    await database["favorites"].create_index(
+        [("user_id", ASCENDING), ("player_id", ASCENDING)],
+        unique=True,
+    )
+    await database["favorites"].create_index(
+        [("user_id", ASCENDING), ("created_at", ASCENDING)],
     )
 
 

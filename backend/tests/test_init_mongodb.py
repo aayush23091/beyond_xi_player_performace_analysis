@@ -78,7 +78,7 @@ def test_initialization_is_idempotent_and_creates_requested_indexes() -> None:
         assert asyncio.run(run_initialization(settings)) == 0
 
     assert database.created_collections == list(COLLECTION_NAMES)
-    assert len(database.collection_names) == 6
+    assert len(database.collection_names) == 7
     assert len(database["users"].indexes) == 1
     assert next(iter(database["users"].indexes))[0] == (("email", 1),)
     assert next(iter(database["users"].indexes))[1] == (("unique", True),)
